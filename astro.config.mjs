@@ -2,9 +2,9 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
-// Dirección gratuita de Cloudflare Pages. Si algún día compras un dominio, cámbiala aquí y en public/robots.txt.
+// Dirección gratuita de Cloudflare (workers.dev). Si algún día compras un dominio, cámbiala aquí y en public/robots.txt.
 export default defineConfig({
-  site: 'https://ikerroque.pages.dev',
+  site: 'https://iikerroque-web.ikroquesan.workers.dev',
   trailingSlash: 'ignore',
   i18n: {
     defaultLocale: 'es',

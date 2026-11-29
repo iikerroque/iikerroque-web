@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ikerroque.pages.dev/sitemap-index.xml
+Sitemap: https://iikerroque-web.ikroquesan.workers.dev/sitemap-index.xml

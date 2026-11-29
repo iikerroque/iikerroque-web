@@ -1,21 +1,11 @@
 # Portfolio de Iker Roque
 
 Web personal hecha con [Astro](https://astro.build). Gratis, sin anuncios y con la identidad visual completa.
-Dirección prevista: **https://ikerroque.pages.dev** (Cloudflare Pages).
+Dirección: **https://iikerroque-web.ikroquesan.workers.dev** (Cloudflare).
 
-## Publicar la web (una sola vez, unos 5 minutos)
+## Publicación
 
-1. Crea una cuenta gratuita en <https://dash.cloudflare.com/sign-up>.
-2. En el menú: **Workers & Pages → Create → Pages → Connect to Git**.
-3. Conecta tu cuenta de GitHub y elige el repositorio **iikerroque-web**.
-4. Configuración:
-   - **Project name:** `ikerroque` (de aquí sale la dirección `ikerroque.pages.dev`; si está cogido, elige otro y avísame para actualizarlo en la web)
-   - **Framework preset:** `Astro`
-   - **Build command:** `npm run build`
-   - **Build output directory:** `dist`
-5. **Save and Deploy**. En 1–2 minutos la web está en `https://ikerroque.pages.dev`.
-
-A partir de ahí, cada cambio (tuyo desde Pages CMS o de Claude Code) se publica solo en 1–2 minutos.
+La web está conectada a Cloudflare (proyecto **iikerroque-web**, plan gratuito). Cada cambio que llega a GitHub, tuyo desde Pages CMS o de Claude Code, se construye y publica solo en 1–2 minutos. El estado de cada publicación se ve en Cloudflare → **Workers & Pages → iikerroque-web → Deployments**.
 
 ## Editar sin código (Pages CMS)
 
@@ -44,7 +34,7 @@ Lo que aparece en la web resaltado en violeta está **pendiente de completar**: 
 1. En Pages CMS → **Páginas para agencias → Añadir** (o duplica `src/content/agencias/ejemplo.md`).
 2. Rellena el nombre de la agencia, un saludo, por qué te interesa y 2–3 ideas para ellos o para uno de sus clientes.
 3. Desmarca **Borrador** y guarda.
-4. Envía el enlace `https://ikerroque.pages.dev/para/nombre-del-archivo` en tu correo o mensaje de LinkedIn.
+4. Envía el enlace `https://iikerroque-web.ikroquesan.workers.dev/para/nombre-del-archivo` en tu correo o mensaje de LinkedIn.
 
 ## Estructura
 
