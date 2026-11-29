@@ -1,0 +1,103 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import perfil from '../data/perfil.json';
+
+const steps = [
+  { t: 'Me cuentas la marca', d: 'Tu agencia, un cliente o una marca que te guste. Con el nombre y el objetivo me basta.' },
+  { t: 'Investigo y pienso', d: 'Miro qué hace ahora en redes, a quién habla y dónde hay hueco.' },
+  { t: 'Recibes 3 ideas', d: 'Tres propuestas de contenido concretas, con formato y plataforma, en 48 horas laborables.' },
+];
+---
+<BaseLayout title="Pon a prueba mis ideas" description="Dame una marca y te envío 3 ideas de contenido en 48 horas. Sin compromiso.">
+  <section class="container head">
+    <p class="label" data-reveal><span class="dot" aria-hidden="true"></span>&nbsp; Sin compromiso · Gratis</p>
+    <h1 class="display" data-reveal style="--i:1">Pon a prueba<br><span class="serif accent">mis ideas</span></h1>
+    <p class="lead" data-reveal style="--i:2">
+      Un CV dice lo que he hecho. Esto te enseña cómo pienso: dame una marca y en 48 horas te envío 3 ideas de contenido pensadas para ella.
+    </p>
+  </section>
+
+  <section class="container grid body">
+    <ol class="steps" role="list">
+      {steps.map((s, i) => (
+        <li data-reveal style={`--i:${i}`}>
+          <span class="label n">{String(i + 1).padStart(2, '0')}</span>
+          <h2 class="h3">{s.t}</h2>
+          <p class="muted">{s.d}</p>
+        </li>
+      ))}
+    </ol>
+
+    <form class="form" data-reto data-email={perfil.email} data-reveal>
+      <div class="field">
+        <label for="brand">Marca o cliente *</label>
+        <input id="brand" name="brand" required autocomplete="off" placeholder="Ej.: una cafetería de especialidad en Las Palmas">
+      </div>
+      <div class="field">
+        <label for="goal">¿Qué quiere conseguir?</label>
+        <textarea id="goal" name="goal" rows="3" placeholder="Ej.: llegar a público joven en Instagram y TikTok"></textarea>
+      </div>
+      <div class="row">
+        <div class="field">
+          <label for="name">Tu nombre *</label>
+          <input id="name" name="name" required autocomplete="name">
+        </div>
+        <div class="field">
+          <label for="company">Agencia o empresa</label>
+          <input id="company" name="company" autocomplete="organization">
+        </div>
+      </div>
+      <button class="btn btn-primary" type="submit">Enviar reto <span class="arrow">→</span></button>
+      <p class="note">Se abrirá tu correo con el mensaje ya escrito para <strong>{perfil.email}</strong>. Si no se abre, escríbeme directamente a esa dirección.</p>
+    </form>
+  </section>
+</BaseLayout>
+
+<script>
+  document.addEventListener('astro:page-load', () => {
+    const form = document.querySelector<HTMLFormElement>('[data-reto]');
+    if (!form) return;
+    form.onsubmit = (e) => {
+      e.preventDefault();
+      const f = new FormData(form);
+      const v = (k: string) => String(f.get(k) ?? '').trim();
+      const subject = `Reto: 3 ideas para ${v('brand')}`;
+      const body = [
+        `Hola, Iker:`,
+        ``,
+        `Marca o cliente: ${v('brand')}`,
+        v('goal') ? `Objetivo: ${v('goal')}` : '',
+        ``,
+        `${v('name')}${v('company') ? ` (${v('company')})` : ''}`,
+      ].filter((l, i, a) => !(l === '' && a[i - 1] === '')).join('\n');
+      window.location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    };
+  });
+</script>
+
+<style>
+  .head { padding-block: clamp(3rem, 7vw, 6rem) clamp(2.5rem, 6vw, 4.5rem); }
+  .head .display { color: var(--navy); margin-block: 1.25rem 1.5rem; }
+  .body { align-items: start; row-gap: 3rem; }
+  .steps { grid-column: 1 / span 5; list-style: none; padding: 0; }
+  .steps li { border-top: 1px solid var(--line-strong); padding-block: 1.25rem 1.75rem; display: grid; gap: 0.6rem; }
+  .n { color: var(--violet); }
+  .form {
+    grid-column: 7 / -1; background: var(--white); border-radius: 6px; padding: clamp(1.5rem, 4vw, 2.5rem);
+    box-shadow: 0 0 0 1px var(--line), 0 30px 60px -40px rgb(23 37 84 / 0.4); display: grid; gap: 1.25rem;
+  }
+  .field { display: grid; gap: 0.45rem; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  label { font-size: 0.85rem; font-weight: 600; }
+  input, textarea {
+    width: 100%; padding: 0.85rem 1rem; border-radius: 4px; border: 1px solid var(--line); background: var(--paper);
+    transition: border-color 0.2s, box-shadow 0.2s; resize: vertical;
+  }
+  input:focus, textarea:focus { outline: none; border-color: var(--violet); box-shadow: 0 0 0 3px rgb(105 85 232 / 0.18); }
+  .form .btn { justify-self: start; }
+  .note { font-size: 0.85rem; color: var(--muted); }
+  @media (max-width: 860px) {
+    .steps, .form { grid-column: 1 / -1; }
+    .row { grid-template-columns: 1fr; }
+  }
+</style>

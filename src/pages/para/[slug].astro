@@ -1,0 +1,87 @@
+---
+/**
+ * Página privada para una agencia: /para/<nombre>.
+ * noindex, fuera del menú y del sitemap. Se crea un archivo por agencia en src/content/agencias/.
+ */
+import { getCollection, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import perfil from '../../data/perfil.json';
+import { getProjects, slugOf } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const all = await getCollection('agencias', (e) => import.meta.env.DEV || !e.data.draft);
+  return all.map((entry) => ({ params: { slug: entry.id.replace(/\.md$/, '') }, props: { entry } }));
+}
+const { entry } = Astro.props as { entry: CollectionEntry<'agencias'> };
+const d = entry.data;
+const projects = await getProjects('es');
+const picked = (d.projects.length ? d.projects.map((s) => projects.find((p) => slugOf(p.id) === s)).filter(Boolean) : projects.filter((p) => p.data.featured)).slice(0, 2) as typeof projects;
+---
+<BaseLayout title={`Para ${d.agency}`} description={`Una propuesta de ${perfil.name} para ${d.agency}.`} noindex>
+  <section class="container head">
+    <p class="label" data-reveal><span class="dot" aria-hidden="true"></span>&nbsp; Página preparada para {d.agency}</p>
+    <h1 class="display" data-reveal style="--i:1">Hola{d.contact ? `, ${d.contact}` : ''}<span class="accent">.</span></h1>
+    <p class="lead" data-reveal style="--i:2">{d.intro}</p>
+  </section>
+
+  <section class="container grid why">
+    <p class="label wl" data-reveal>Por qué {d.agency}</p>
+    <p class="h3 wt" data-reveal>{d.why}</p>
+  </section>
+
+  {d.ideas.length > 0 && (
+    <section class="ideas">
+      <div class="container">
+        <div class="section-head inverse" data-reveal>
+          <span class="label">{String(d.ideas.length).padStart(2, '0')} ideas</span>
+          <span class="label">Pensadas para vosotros</span>
+        </div>
+        <ol class="idea-grid" role="list">
+          {d.ideas.map((idea, i) => (
+            <li data-reveal style={`--i:${i}`}>
+              <span class="label n">{String(i + 1).padStart(2, '0')}{idea.format ? ` · ${idea.format}` : ''}</span>
+              <h2 class="h3">{idea.title}</h2>
+              <p>{idea.text}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  )}
+
+  <section class="container section">
+    <div class="section-head" data-reveal>
+      <span class="label" style="color:var(--ink)">Algunos de mis proyectos</span>
+      <a href="/proyectos" class="label link">Ver todos</a>
+    </div>
+    <div class="pgrid">
+      {picked.map((p) => <ProjectCard project={p} index={projects.indexOf(p) + 1} />)}
+    </div>
+    <div class="cta" data-reveal>
+      <a class="btn btn-primary" href={`mailto:${perfil.email}?subject=${encodeURIComponent(`Hablemos · ${d.agency}`)}`}>Escribirme <span class="arrow">→</span></a>
+      <a class="btn btn-ghost" href="/trayectoria">Ver mi CV</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .head { padding-block: clamp(3rem, 7vw, 6rem) clamp(2rem, 5vw, 4rem); }
+  .head .display { color: var(--navy); margin-block: 1.25rem 1.5rem; }
+  .why { padding-bottom: clamp(3rem, 7vw, 6rem); }
+  .wl { grid-column: 1 / span 3; padding-top: 0.5rem; }
+  .wt { grid-column: 4 / -1; color: var(--navy); font-weight: 500; line-height: 1.25; }
+  .ideas { background: var(--navy); color: var(--paper); padding-block: clamp(4rem, 8vw, 7rem); }
+  .section-head.inverse { border-top-color: rgb(255 255 255 / 0.5); }
+  .section-head.inverse .label { color: var(--lavender); }
+  .idea-grid { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gutter); }
+  .idea-grid li { border-top: 1px solid rgb(255 255 255 / 0.2); padding-top: 1.25rem; display: grid; gap: 0.9rem; align-content: start; }
+  .idea-grid .n { color: var(--lavender); }
+  .idea-grid p { color: rgb(248 249 252 / 0.78); }
+  .pgrid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gutter); }
+  .cta { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 3rem; }
+  @media (max-width: 860px) {
+    .wl, .wt { grid-column: 1 / -1; }
+    .idea-grid, .pgrid { grid-template-columns: 1fr; }
+  }
+</style>

@@ -1,85 +1,76 @@
-# Portfolio de Iker Roque · WordPress
+# Portfolio de Iker Roque
 
-La web completa preparada para **WordPress.com (plan gratuito)** con el tema **Twenty Twenty-Four**.
-Todo se carga de una vez con un archivo de importación: 7 páginas, 5 proyectos con página propia, un artículo de ejemplo, imágenes, cabecera y pie.
+Web personal hecha con [Astro](https://astro.build). Gratis, sin anuncios y con la identidad visual completa.
+Dirección prevista: **https://ikerroque.pages.dev** (Cloudflare Pages).
 
-```
-wordpress/
-  importar-en-wordpress.xml   ← EL ARCHIVO QUE SUBES A WORDPRESS
-  imagenes/                   ← portadas, logotipo, icono y retrato provisional
-  plantillas/                 ← código de la cabecera y el pie (por si hay que pegarlo a mano)
-  paginas/                    ← código de cada página (copia de seguridad / pegar a mano)
-  herramientas/               ← generador y validador (solo para cambios con Claude Code)
-docs/identidad/               ← manual de identidad visual (ábrelo en el navegador)
-```
+## Publicar la web (una sola vez, unos 5 minutos)
 
----
+1. Crea una cuenta gratuita en <https://dash.cloudflare.com/sign-up>.
+2. En el menú: **Workers & Pages → Create → Pages → Connect to Git**.
+3. Conecta tu cuenta de GitHub y elige el repositorio **iikerroque-web**.
+4. Configuración:
+   - **Project name:** `ikerroque` (de aquí sale la dirección `ikerroque.pages.dev`; si está cogido, elige otro y avísame para actualizarlo en la web)
+   - **Framework preset:** `Astro`
+   - **Build command:** `npm run build`
+   - **Build output directory:** `dist`
+5. **Save and Deploy**. En 1–2 minutos la web está en `https://ikerroque.pages.dev`.
 
-## Paso a paso (unos 15 minutos)
+A partir de ahí, cada cambio (tuyo desde Pages CMS o de Claude Code) se publica solo en 1–2 minutos.
 
-### 1. Crea el sitio
-1. Entra en <https://wordpress.com> y crea un sitio gratuito (por ejemplo `ikerroque.wordpress.com`).
-2. En el asistente, si te pide elegir diseño, elige **Twenty Twenty-Four**. Si no, después: **Apariencia → Temas →** busca *Twenty Twenty-Four* → **Activar**.
+## Editar sin código (Pages CMS)
 
-### 2. Importa el contenido
-1. Descarga el archivo [`wordpress/importar-en-wordpress.xml`](wordpress/importar-en-wordpress.xml) (botón *Download raw file* en GitHub).
-2. En tu escritorio de WordPress: **Herramientas → Importar → WordPress** → sube el archivo.
-3. Cuando pregunte, asigna el contenido a tu usuario y **marca «Descargar e importar archivos adjuntos»** (así se traen las imágenes desde GitHub).
+Entra en <https://app.pagescms.org> con GitHub y abre **iikerroque-web**:
 
-### 3. Ajustes
-1. **Ajustes → Lectura → La página de inicio muestra: Una página estática → Página de inicio: «Inicio»**. Guarda.
-2. **Ajustes → Generales**: título «Iker Roque», descripción «Creador de contenido · Marketing». Sube `icono-sitio.png` como *Icono del sitio*.
-3. Borra lo que WordPress crea de ejemplo: la página «Página de ejemplo» y la entrada «¡Hola, mundo!».
-4. Cuando lo tengas listo: **Lanzar sitio** (los sitios nuevos de WordPress.com empiezan en modo «Próximamente»).
-
-### 4. Comprueba la cabecera y el pie
-El archivo de importación incluye la cabecera (logo + menú) y el pie («¿Hablamos?») del tema.
-Si al abrir la web ves todavía la cabecera original de Twenty Twenty-Four:
-
-1. **Apariencia → Editor → Patrones → Partes de plantilla → Header**.
-2. Menú ⋮ (arriba a la derecha) → **Editor de código**.
-3. Borra todo y pega el contenido de [`wordpress/plantillas/cabecera.html`](wordpress/plantillas/cabecera.html). Guarda.
-4. Repite con **Footer** y [`wordpress/plantillas/pie.html`](wordpress/plantillas/pie.html).
-
-> Si alguna página se importa vacía o con errores, ábrela, menú ⋮ → **Editor de código** y pega el archivo correspondiente de `wordpress/paginas/`.
-
----
-
-## Cómo se edita después
-
-Todo se edita en el editor de bloques de WordPress, sin código.
-
-| Quiero… | Dónde |
+| Sección | Qué puedes hacer |
 |---|---|
-| Cambiar textos | **Páginas** → abre la página y escribe encima |
-| Añadir un proyecto | **Páginas → Proyectos → Euroverse** → menú ⋮ → **Duplicar**. Cambia título, textos, imagen y en *Atributos de página* deja «Proyectos» como superior. Luego añade su tarjeta en la página *Proyectos* (duplica una tarjeta existente) |
-| Cambiar una portada | Haz clic en la imagen → **Reemplazar** → sube la tuya (horizontal, unos 1600 × 1100 px) |
-| Publicar un artículo | **Entradas → Añadir** (aparece solo en la página *Ideas*). El de ejemplo está en borrador |
-| Cambiar el menú | **Apariencia → Editor → Navegación** |
+| **Proyectos** | Textos, portada, galería y **diapositivas del carrusel** (imágenes o vídeos verticales 4:5, unos 1080 × 1350 px) |
+| **Ideas (blog)** | Escribir artículos. Desmarca *Borrador* para publicarlos |
+| **Perfil y enlaces** | Email, redes, foto y **vídeo de presentación** (MP4 vertical, corto, < 10 MB) |
+| **Experiencia y formación** | El CV digital |
+| **Habilidades** | Áreas y herramientas |
+| **Páginas para agencias** | Páginas privadas personalizadas (ver abajo) |
 
-**Textos pendientes.** Lo que aparece resaltado en violeta (por ejemplo *Tu rol en el proyecto*, *Nombre de tu titulación*) está pendiente: sustitúyelo por información real y quita el resaltado (selecciona el texto → icono ▾ → *Resaltado* → borrar).
+Lo que aparece en la web resaltado en violeta está **pendiente de completar**: es texto entre `[corchetes]`.
 
-**Datos que conviene revisar:** el tipo de cada proyecto (Sahara Festival, Farray y Beach Sunset están marcados como *conceptuales*), tu foto (`retrato-provisional.jpg` es un marcador) y, si quieres, añadir Instagram o TikTok en la página *Contacto*. El email, LinkedIn y la ubicación ya están puestos (los que guardaste en Pages CMS).
+## Novedades del portfolio
 
----
+- **Casos en carrusel.** Cada proyecto se cuenta como un carrusel de redes: portada, reto, qué hice, proceso, tus diapositivas y un cierre. En móvil se pasa con el dedo.
+- **«Pon a prueba mis ideas»** (`/reto`). Quien visita la web te propone una marca y tú le envías 3 ideas en 48 h. El formulario abre su correo con el mensaje ya escrito para ti (no necesita servidor).
+- **Caso «Marca personal».** Tu identidad como caso de estudio.
+- **Vídeo de presentación.** Aparece en la portada en cuanto lo subas en *Perfil*.
+- **Páginas privadas para agencias** (`/para/nombre-agencia`). No salen en el menú, ni en Google, ni en el sitemap.
 
-## Qué cambia respecto al diseño original (límites del plan gratuito)
+### Cómo crear una página para una agencia
+1. En Pages CMS → **Páginas para agencias → Añadir** (o duplica `src/content/agencias/ejemplo.md`).
+2. Rellena el nombre de la agencia, un saludo, por qué te interesa y 2–3 ideas para ellos o para uno de sus clientes.
+3. Desmarca **Borrador** y guarda.
+4. Envía el enlace `https://ikerroque.pages.dev/para/nombre-del-archivo` en tu correo o mensaje de LinkedIn.
 
-El plan gratuito de WordPress.com no permite temas propios, CSS personalizado ni plugins, así que la web está construida solo con bloques estándar:
+## Estructura
 
-- **Tipografías:** Inter (titulares y texto) y Cardo cursiva (acentos), que son las del tema, en lugar de Instrument Sans e Instrument Serif. Colores, composición, logotipo y el punto violeta se mantienen.
-- **Sin** filtro de proyectos por tipo, animaciones de entrada ni transiciones entre páginas.
-- La dirección será `…wordpress.com` y WordPress.com muestra **publicidad** en los sitios gratuitos.
-- **Dominio propio** (`ikerroque.com`) y **email profesional**: necesitan un plan de pago de WordPress.com (Personal o superior).
+```
+src/content/proyectos/es/   ← un archivo por proyecto = una página y un carrusel
+src/content/ideas/es/       ← artículos del blog
+src/content/agencias/       ← páginas privadas para agencias
+src/data/                   ← perfil, trayectoria (CV) y habilidades
+src/pages/                  ← páginas de la web (reto, para/[agencia]…)
+public/uploads/             ← imágenes y vídeos subidos
+docs/identidad/             ← manual de identidad visual
+wordpress/                  ← versión alternativa para WordPress.com (no se usa en esta web)
+```
 
-## Para cambios grandes con Claude Code
-
-El contenido de partida se genera con `wordpress/herramientas/` usando la librería oficial de bloques de WordPress, y se valida bloque a bloque:
+## Desarrollo local (Claude Code)
 
 ```bash
-cd wordpress/herramientas && npm install && npm run generar && npm run validar
+npm install
+npm run dev       # http://localhost:4321  (muestra también los borradores)
+npm run build     # genera /dist
 ```
 
-Una vez importado, **la fuente de verdad es WordPress**: los cambios que hagas allí no vuelven a este repositorio. Para tener copia de seguridad: **Herramientas → Exportar** de vez en cuando.
+## Dominio propio (opcional, más adelante)
 
-La versión anterior (Astro) sigue en el historial de Git, en el commit `96d0eda`.
+Si compras un dominio (p. ej. `ikerroque.com`, ~10 €/año), se conecta en Cloudflare Pages → **Custom domains**. Después cambia `site` en `astro.config.mjs` y la URL de `public/robots.txt`.
+
+## Copias de seguridad
+
+Todo el contenido vive en este repositorio de GitHub, con el historial de cada cambio.

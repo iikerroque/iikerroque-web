@@ -1,0 +1,148 @@
+---
+/**
+ * El caso contado como un carrusel de redes (formato 4:5).
+ * Diapositivas automáticas a partir del proyecto + las propias (`slides`) + cierre.
+ */
+import Cover from './Cover.astro';
+import { isTodo, type Project } from '../lib/content';
+import { useTranslations } from '../i18n/ui';
+
+interface Props { project: Project; index: number }
+const { project, index } = Astro.props;
+const d = project.data;
+const t = useTranslations('es');
+
+type Slide = { kind: string; eyebrow?: string; title?: string; text?: string; list?: string[]; media?: string; alt?: string };
+const slides: Slide[] = [{ kind: 'cover' }];
+if (d.challenge && !isTodo(d.challenge)) slides.push({ kind: 'text', eyebrow: 'El reto', title: d.challenge });
+if (d.scope.length) slides.push({ kind: 'list', eyebrow: 'Qué hice', list: d.scope });
+d.process.forEach((s, i) => slides.push({ kind: 'text', eyebrow: `Proceso · ${String(i + 1).padStart(2, '0')}`, title: s.title, text: s.text }));
+d.slides.forEach((s) => slides.push({ kind: s.media ? 'media' : 'text', eyebrow: undefined, title: s.title, text: s.text, media: s.media, alt: s.alt }));
+if (d.results.length) slides.push({ kind: 'list', eyebrow: 'Resultados', list: d.results });
+else if (d.learnings && !isTodo(d.learnings)) slides.push({ kind: 'text', eyebrow: 'Aprendizaje', title: d.learnings });
+slides.push({ kind: 'end' });
+const total = slides.length;
+const isVideo = (s?: string) => !!s && /\.(mp4|webm|mov)$/i.test(s);
+---
+<section class="carousel" aria-roledescription="carrusel" aria-label={`Caso ${d.title} en ${total} diapositivas`} data-carousel>
+  <div class="track" data-track tabindex="0">
+    {slides.map((s, i) => (
+      <article class:list={['slide', `slide-${s.kind}`]} aria-roledescription="diapositiva" aria-label={`${i + 1} de ${total}`} data-tone={d.tone}>
+        <span class="count">{i + 1}/{total}</span>
+        {s.kind === 'cover' && (
+          <>
+            <div class="cover-wrap"><Cover title={d.title} cover={d.cover} alt={d.coverAlt} tone={d.tone} index={index} eager label={d.scope[0]} /></div>
+            <p class="hook">{d.summary}</p>
+            <span class="swipe" aria-hidden="true">Desliza →</span>
+          </>
+        )}
+        {s.kind === 'text' && (
+          <div class="inner">
+            {s.eyebrow && <p class="eyebrow">{s.eyebrow}</p>}
+            {s.title && <p class="big">{s.title}</p>}
+            {s.text && <p class="small">{s.text}</p>}
+          </div>
+        )}
+        {s.kind === 'list' && (
+          <div class="inner">
+            <p class="eyebrow">{s.eyebrow}</p>
+            <ol class="items">{s.list!.map((x) => <li>{x}</li>)}</ol>
+          </div>
+        )}
+        {s.kind === 'media' && (
+          <>
+            {isVideo(s.media)
+              ? <video class="media" src={s.media} muted loop playsinline preload="metadata" controls aria-label={s.alt ?? s.title}></video>
+              : <img class="media" src={s.media} alt={s.alt ?? s.title ?? ''} loading="lazy" decoding="async" />}
+            {(s.title || s.text) && <div class="caption">{s.title && <strong>{s.title}</strong>}{s.text && <span>{s.text}</span>}</div>}
+          </>
+        )}
+        {s.kind === 'end' && (
+          <div class="inner end">
+            <p class="eyebrow">¿Te encaja?</p>
+            <p class="big">Ponme a prueba con tu marca<span class="d" aria-hidden="true"></span></p>
+            <a class="btn btn-light" href="/reto">3 ideas en 48 h <span class="arrow">→</span></a>
+          </div>
+        )}
+      </article>
+    ))}
+  </div>
+  <div class="controls">
+    <button class="nav" data-prev aria-label="Diapositiva anterior">←</button>
+    <div class="dots" aria-hidden="true">{slides.map((_, i) => <span class:list={['dotc', { on: i === 0 }]}></span>)}</div>
+    <button class="nav" data-next aria-label="Diapositiva siguiente">→</button>
+  </div>
+</section>
+
+<script>
+  function initCarousels() {
+    document.querySelectorAll<HTMLElement>('[data-carousel]').forEach((root) => {
+      const track = root.querySelector<HTMLElement>('[data-track]')!;
+      const slides = [...track.children] as HTMLElement[];
+      const dots = [...root.querySelectorAll<HTMLElement>('.dotc')];
+      const step = () => slides[0].getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap || '0');
+      const current = () => Math.round(track.scrollLeft / step());
+      const go = (i: number) => track.scrollTo({ left: Math.max(0, Math.min(slides.length - 1, i)) * step(), behavior: 'smooth' });
+      root.querySelector<HTMLButtonElement>('[data-prev]')!.onclick = () => go(current() - 1);
+      root.querySelector<HTMLButtonElement>('[data-next]')!.onclick = () => go(current() + 1);
+      track.onkeydown = (e) => { if (e.key === 'ArrowRight') { e.preventDefault(); go(current() + 1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(current() - 1); } };
+      track.onscroll = () => { const c = current(); dots.forEach((d, i) => d.classList.toggle('on', i === c)); };
+    });
+  }
+  document.addEventListener('astro:page-load', initCarousels);
+</script>
+
+<style>
+  .carousel { position: relative; }
+  .track {
+    display: grid; grid-auto-flow: column; grid-auto-columns: min(400px, 82vw); column-gap: 16px;
+    overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter);
+    padding-inline: var(--gutter); padding-bottom: 4px; scrollbar-width: none; overscroll-behavior-x: contain;
+  }
+  .track::-webkit-scrollbar { display: none; }
+  .track:focus-visible { outline: 2px solid var(--violet); outline-offset: 4px; }
+  .slide {
+    scroll-snap-align: start; aspect-ratio: 4 / 5; border-radius: 6px; position: relative; overflow: hidden;
+    background: var(--navy); color: var(--paper); display: flex; flex-direction: column; padding: 28px;
+  }
+  .slide[data-tone='paper'], .slide[data-tone='lavender'] { background: #eceef6; color: var(--navy); }
+  .slide[data-tone='lavender'] { background: #dfe3fe; }
+  .slide[data-tone='ink'] { background: var(--ink); }
+  .slide[data-tone='violet'] { background: linear-gradient(160deg, var(--navy) 20%, #3b2f9e 130%); }
+  .count { position: absolute; top: 18px; right: 20px; font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.06em; opacity: 0.7; z-index: 2; }
+
+  .slide-cover { padding: 0; }
+  .cover-wrap :global(.cover) { aspect-ratio: 4 / 3; border-radius: 0; }
+  .cover-wrap :global(.gen-num), .cover-wrap :global(.gen-label) { display: none; }
+  .hook { padding: 20px 24px 0; font-size: 1rem; line-height: 1.4; font-weight: 500; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .swipe { margin-top: auto; padding: 0 24px 20px; font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.7; }
+
+  .inner { display: flex; flex-direction: column; height: 100%; }
+  .eyebrow { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--lavender); }
+  .slide[data-tone='paper'] .eyebrow, .slide[data-tone='lavender'] .eyebrow { color: var(--violet); }
+  .big { margin-top: auto; font-size: clamp(1.6rem, 1.2rem + 1.2vw, 2.1rem); font-weight: 600; letter-spacing: -0.035em; line-height: 1.1; text-wrap: balance; }
+  .small { margin-top: 1rem; opacity: 0.8; line-height: 1.5; }
+  .items { list-style: none; padding: 0; margin-top: auto; counter-reset: n; display: grid; gap: 0; }
+  .items li { counter-increment: n; display: grid; grid-template-columns: 2.2rem 1fr; padding-block: 0.7rem; border-top: 1px solid currentColor; border-color: rgb(127 127 160 / 0.35); font-size: 1.1rem; font-weight: 500; letter-spacing: -0.015em; }
+  .items li::before { content: counter(n, decimal-leading-zero); font-family: var(--font-mono); font-size: 0.75rem; padding-top: 0.3rem; color: var(--lavender); }
+  .slide[data-tone='paper'] .items li::before, .slide[data-tone='lavender'] .items li::before { color: var(--violet); }
+
+  .slide-media { padding: 0; background: var(--ink); }
+  .media { width: 100%; height: 100%; object-fit: cover; }
+  .caption { position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 22px 20px; background: linear-gradient(transparent, rgb(17 24 39 / 0.85)); color: var(--paper); display: grid; gap: 4px; }
+  .caption span { font-size: 0.9rem; opacity: 0.85; }
+
+  .slide-end { background: var(--violet) !important; color: var(--white); }
+  .end .eyebrow { color: rgb(255 255 255 / 0.8) !important; }
+  .end .big .d { display: inline-block; width: 0.22em; height: 0.22em; border-radius: 50%; background: var(--white); margin-left: 0.05em; }
+  .btn-light { background: var(--white); color: var(--navy); margin-top: 1.5rem; align-self: flex-start; }
+  .btn-light:hover { background: var(--navy); color: var(--white); }
+
+  .controls { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.25rem var(--gutter) 0; max-width: var(--max); margin-inline: auto; }
+  .nav { width: 2.75rem; height: 2.75rem; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--line-strong); font-size: 1rem; transition: background 0.3s, color 0.3s, box-shadow 0.3s; }
+  .nav:hover { background: var(--violet); color: var(--white); box-shadow: none; }
+  .dots { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
+  .dotc { width: 6px; height: 6px; border-radius: 50%; background: var(--line-strong); opacity: 0.25; transition: opacity 0.3s, background 0.3s, transform 0.3s; }
+  .dotc.on { opacity: 1; background: var(--violet); transform: scale(1.3); }
+  @media (min-width: 1440px) { .track { padding-inline: calc((100vw - var(--max)) / 2 + var(--gutter)); scroll-padding-inline: calc((100vw - var(--max)) / 2 + var(--gutter)); } }
+</style>

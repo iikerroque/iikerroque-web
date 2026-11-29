@@ -1,0 +1,72 @@
+{
+  "summary": "Técnico Superior en Gestión de Ventas y Espacios Comerciales, orientado al marketing digital, las redes sociales y la creación de contenido. Experiencia en agencia de marketing y atención al cliente, con conocimientos de SEO/SEM, organización de proyectos y análisis digital.",
+  "experience": [
+    {
+      "role": "Dependiente",
+      "org": "Primark",
+      "period": "Oct 2026 – Ene 2027",
+      "description": "Atención al cliente y apoyo en las operaciones de tienda. Reposición, organización de mercancía y mantenimiento del espacio comercial."
+    },
+    {
+      "role": "Asistente de Marketing",
+      "org": "Empyre Systems",
+      "period": "Mar 2026 – May 2026",
+      "description": "Apoyo en campañas de marketing digital, gestión de redes sociales y creación de contenido. Colaboración en tareas de SEO/SEM, documentación y seguimiento de proyectos."
+    },
+    {
+      "role": "Vendedor",
+      "org": "Intimissimi Uomo",
+      "period": "Ene 2025 – Feb 2025",
+      "description": "Atención personalizada, asesoramiento comercial y fidelización de clientes. Gestión de ventas, caja, reposición y organización de mercancía."
+    }
+  ],
+  "education": [
+    {
+      "title": "Técnico Superior en Gestión de Ventas y Espacios Comerciales",
+      "org": "",
+      "period": "Sep 2024 – May 2026",
+      "description": ""
+    }
+  ],
+  "courses": [
+    {
+      "title": "Claude Academy: Claude 101",
+      "org": "Anthropic",
+      "period": "2026"
+    },
+    {
+      "title": "Metricool Expert Certificate",
+      "org": "Metricool",
+      "period": "2026"
+    },
+    {
+      "title": "Fundamentos de Marketing Digital",
+      "org": "Google",
+      "period": "2026"
+    },
+    {
+      "title": "Potencia tus campañas de marketing",
+      "org": "Canva",
+      "period": "2026"
+    },
+    {
+      "title": "SEO, SEM, Social Media y Email Marketing",
+      "org": "UEMC",
+      "period": "2026"
+    }
+  ],
+  "languages": [
+    {
+      "name": "Español",
+      "level": "Nativo"
+    },
+    {
+      "name": "Inglés",
+      "level": "B1"
+    },
+    {
+      "name": "Italiano",
+      "level": "A2"
+    }
+  ]
+}
