@@ -2,6 +2,7 @@
 import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import CaseCarousel from '../../components/CaseCarousel.astro';
+import SocialStats from '../../components/SocialStats.astro';
 import Tag from '../../components/Tag.astro';
 import Field from '../../components/Field.astro';
 import habilidades from '../../data/habilidades.json';
@@ -73,7 +74,13 @@ const jsonLd = {
             <ul class="chips" role="list">{skills.map((s) => <li class="chip"><a href={`${r.skills}#${s.id}`}>{s.title}</a></li>)}</ul>
           </section>
         )}
-        {data.link && <a href={data.link} class="btn btn-primary" target="_blank" rel="noopener noreferrer">{t('project.link')} <span class="arrow">↗</span></a>}
+        {data.social && (
+          <section>
+            <h2 class="label">En redes</h2>
+            <SocialStats ids={[data.social]} />
+          </section>
+        )}
+        {data.link && !data.social && <a href={data.link} class="btn btn-primary" target="_blank" rel="noopener noreferrer">{t('project.link')} <span class="arrow">↗</span></a>}
       </aside>
 
       <div class="main">

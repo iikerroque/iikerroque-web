@@ -9,6 +9,8 @@ scope:
   - Comunicación digital
   - Gestión de redes sociales
 tools: []
+link: https://www.tiktok.com/@euroverse.oficial
+social: euroverse
 challenge: Construir desde cero un medio propio sobre Eurovisión, con una voz reconocible y contenido constante para una comunidad muy apasionada.
 process: []
 results: []

@@ -243,3 +243,49 @@ content:
           - { name: title, label: Título, type: string }
           - { name: text, label: Descripción, type: text }
           - { name: items, label: Herramientas / subhabilidades, type: string, list: true }
+
+  # ── HERRAMIENTAS ──────────────────────────────────────────
+  - name: herramientas
+    label: Herramientas
+    type: file
+    path: src/data/herramientas.json
+    format: json
+    fields:
+      - { name: intro, label: Introducción, type: text }
+      - name: categories
+        label: Categorías
+        type: object
+        list: true
+        fields:
+          - { name: name, label: Categoría, type: string }
+          - name: tools
+            label: Herramientas
+            type: object
+            list: true
+            fields:
+              - { name: name, label: Herramienta, type: string }
+              - { name: use, label: Para qué la uso, type: text }
+      - { name: platforms, label: Plataformas, type: string, list: true }
+
+  # ── REDES (cifras) ────────────────────────────────────────
+  - name: redes
+    label: Redes y cifras
+    type: file
+    path: src/data/redes.json
+    format: json
+    fields:
+      - { name: live, label: Cifras en directo (solo cuando la API de TikTok esté conectada), type: boolean, default: false }
+      - name: accounts
+        label: Cuentas
+        type: object
+        list: true
+        fields:
+          - { name: id, label: ID (no cambiar), type: string }
+          - { name: label, label: Nombre, type: string }
+          - { name: platform, label: Plataforma, type: string }
+          - { name: handle, label: Usuario (sin @), type: string }
+          - { name: url, label: Enlace al perfil, type: string }
+          - { name: followers, label: Seguidores, type: number }
+          - { name: likes, label: Me gusta totales, type: number }
+          - { name: videos, label: Vídeos, type: number }
+          - { name: updated, label: Fecha de los datos, type: date }

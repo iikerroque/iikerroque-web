@@ -1,0 +1,67 @@
+{
+  "intro": "Herramientas digitales que forman parte de mi proceso creativo y profesional.",
+  "categories": [
+    {
+      "name": "Diseño y creación",
+      "tools": [
+        {
+          "name": "Canva",
+          "use": "Diseño gráfico, carruseles y publicaciones para redes sociales."
+        },
+        {
+          "name": "CapCut",
+          "use": "Edición de vídeo, subtítulos y contenido audiovisual."
+        }
+      ]
+    },
+    {
+      "name": "Social media y analítica",
+      "tools": [
+        {
+          "name": "Metricool",
+          "use": "Planificación editorial, gestión de publicaciones y análisis de redes."
+        },
+        {
+          "name": "Google Analytics 4",
+          "use": "Análisis de tráfico y comportamiento de usuarios."
+        }
+      ]
+    },
+    {
+      "name": "Organización y productividad",
+      "tools": [
+        {
+          "name": "Notion",
+          "use": "Organización de proyectos, ideas y planificación de contenidos."
+        }
+      ]
+    },
+    {
+      "name": "Inteligencia artificial",
+      "tools": [
+        {
+          "name": "ChatGPT",
+          "use": "Ideación, copywriting y desarrollo de propuestas creativas."
+        },
+        {
+          "name": "Claude",
+          "use": "Investigación, análisis documental y apoyo en el desarrollo de proyectos."
+        }
+      ]
+    },
+    {
+      "name": "Publicidad digital",
+      "tools": [
+        {
+          "name": "Google Ads",
+          "use": "Planificación y análisis de campañas de publicidad digital."
+        }
+      ]
+    }
+  ],
+  "platforms": [
+    "Instagram",
+    "TikTok",
+    "LinkedIn"
+  ]
+}

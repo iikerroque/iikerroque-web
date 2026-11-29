@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Field from '../components/Field.astro';
 import habilidades from '../data/habilidades.json';
+import herramientas from '../data/herramientas.json';
 import { getProjects, slugOf } from '../lib/content';
 import { routes } from '../i18n/ui';
 
@@ -40,6 +41,35 @@ const projects = await getProjects('es');
       })}
     </ol>
   </section>
+
+  <section class="tools-band" aria-labelledby="tools-title">
+    <div class="container">
+      <div class="tools-head">
+        <p class="label tl" data-reveal>Herramientas</p>
+        <h2 id="tools-title" class="h1 tt" data-reveal>Con qué trabajo <span class="serif">y para qué</span></h2>
+        <p class="lead ti" data-reveal>{herramientas.intro}</p>
+      </div>
+      <ol class="cats" role="list">
+        {herramientas.categories.map((c, i) => (
+          <li class="cat" data-reveal style={`--i:${i % 3}`}>
+            <p class="label cn">{String(i + 1).padStart(2, '0')} · {c.name}</p>
+            <ul class="tools" role="list">
+              {c.tools.map((t) => (
+                <li>
+                  <span class="tname">{t.name}</span>
+                  <span class="tuse">{t.use}</span>
+                </li>
+              ))}
+            </ul>
+          </li>
+        ))}
+      </ol>
+      <p class="platforms" data-reveal>
+        <span class="label">Plataformas</span>
+        {herramientas.platforms.map((pl, i) => <><span class="pl">{pl}</span>{i < herramientas.platforms.length - 1 && <span class="sep" aria-hidden="true">·</span>}</>)}
+      </p>
+    </div>
+  </section>
 </BaseLayout>
 
 <style>
@@ -59,7 +89,26 @@ const projects = await getProjects('es');
   .s-body > p:first-child { color: var(--muted); }
   .used { text-transform: none; letter-spacing: 0.02em; font-size: 0.8rem; }
   .used a { color: var(--ink); }
+  .tools-band { background: var(--navy); color: var(--paper); margin-top: var(--section); padding-block: var(--section); }
+  .tools-head { display: grid; gap: 1.25rem; margin-bottom: clamp(3rem, 6vw, 5rem); }
+  .tl { color: var(--lavender); }
+  .tt { color: var(--paper); }
+  .tt .serif { color: var(--lavender); }
+  .ti { color: #c9cee0; max-width: 44ch; }
+  .cats { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 3rem var(--gutter); }
+  .cat { border-top: 1px solid rgb(255 255 255 / 0.25); padding-top: 1.25rem; }
+  .cn { color: var(--lavender); margin-bottom: 1.25rem; }
+  .tools { list-style: none; padding: 0; display: grid; gap: 1.25rem; }
+  .tools li { display: grid; gap: 0.3rem; }
+  .tname { font-size: var(--step-2); font-weight: 600; letter-spacing: -0.035em; line-height: 1.1; }
+  .tuse { color: #c9cee0; font-size: 0.98rem; line-height: 1.5; max-width: 36ch; }
+  .platforms { margin-top: clamp(3rem, 6vw, 5rem); padding-top: 1.25rem; border-top: 1px solid rgb(255 255 255 / 0.25); display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.75rem 1rem; }
+  .platforms .label { color: var(--lavender); margin-right: 1rem; }
+  .pl { font-size: var(--step-2); font-weight: 600; letter-spacing: -0.035em; }
+  .sep { color: var(--violet); font-size: var(--step-2); }
+  @media (max-width: 1000px) { .cats { grid-template-columns: 1fr 1fr; } }
   @media (max-width: 860px) {
+    .cats { grid-template-columns: 1fr; }
     .skills > li { grid-template-columns: 2.5rem 1fr; }
     .s-body { grid-column: 2; }
   }

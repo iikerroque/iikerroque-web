@@ -1,0 +1,20 @@
+---
+import LegalLayout from '../layouts/LegalLayout.astro';
+import perfil from '../data/perfil.json';
+---
+<LegalLayout title="Política de privacidad" description="Cómo trata los datos este portfolio." updated="29 de noviembre de 2026">
+  <p>Esta web es el portfolio personal de {perfil.name} ({perfil.location}). Contacto: <a href={`mailto:${perfil.email}`}>{perfil.email}</a>.</p>
+
+  <h2>Qué datos recogemos de quien visita la web</h2>
+  <p>Ninguno de forma directa. La web no usa cookies, ni herramientas de analítica, ni publicidad, y no tiene registro de usuarios.</p>
+  <p>El alojamiento lo presta Cloudflare, que puede tratar datos técnicos (como la dirección IP) para servir la web y protegerla frente a abusos, según su propia política de privacidad.</p>
+
+  <h2>Formulario «Pon a prueba mis ideas» y correos</h2>
+  <p>El formulario no envía datos a ningún servidor: abre tu programa de correo con el mensaje preparado. Si decides enviarlo, recibiré los datos que incluyas (nombre, empresa, marca y objetivo) y solo los usaré para responderte. Puedes pedirme que los borre escribiendo a {perfil.email}.</p>
+
+  <h2>Datos de TikTok</h2>
+  <p>La web muestra estadísticas públicas de mis propias cuentas de TikTok (como seguidores, «me gusta» y número de vídeos), obtenidas con la API oficial de TikTok tras autorizarlo yo mismo. No se accede a datos de otras personas ni de quienes visitan la web, y no se publica nada en su nombre.</p>
+
+  <h2>Tus derechos</h2>
+  <p>Puedes solicitar el acceso, la rectificación o la eliminación de tus datos escribiendo a {perfil.email}. También puedes reclamar ante la Agencia Española de Protección de Datos (aepd.es).</p>
+</LegalLayout>

@@ -40,12 +40,8 @@
     {
       "id": "herramientas",
       "title": "Herramientas digitales",
-      "text": "Herramientas con las que trabajo y en las que me he certificado.",
-      "items": [
-        "Metricool",
-        "Canva",
-        "Claude"
-      ]
+      "text": "Canva, CapCut, Metricool, Google Analytics 4, Notion, ChatGPT, Claude y Google Ads. Abajo explico para qué uso cada una.",
+      "items": []
     }
   ]
 }

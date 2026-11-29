@@ -1,0 +1,28 @@
+{
+  "_nota": "Rellena los números a mano y la fecha (AAAA-MM-DD). Cuando la API de TikTok esté conectada, pon live a true y la web los actualizará sola.",
+  "live": false,
+  "accounts": [
+    {
+      "id": "personal",
+      "label": "Mi cuenta",
+      "platform": "TikTok",
+      "handle": "iikerroque",
+      "url": "https://www.tiktok.com/@iikerroque",
+      "followers": null,
+      "likes": null,
+      "videos": null,
+      "updated": ""
+    },
+    {
+      "id": "euroverse",
+      "label": "Euroverse",
+      "platform": "TikTok",
+      "handle": "euroverse.oficial",
+      "url": "https://www.tiktok.com/@euroverse.oficial",
+      "followers": null,
+      "likes": null,
+      "videos": null,
+      "updated": ""
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+---
+import BaseLayout from './BaseLayout.astro';
+interface Props { title: string; description: string; updated: string }
+const { title, description, updated } = Astro.props;
+---
+<BaseLayout title={title} description={description}>
+  <article class="container legal">
+    <p class="label">Última actualización: {updated}</p>
+    <h1 class="h1">{title}</h1>
+    <div class="prose"><slot /></div>
+  </article>
+</BaseLayout>
+
+<style>
+  .legal { padding-block: clamp(3rem, 7vw, 6rem) 0; }
+  .h1 { color: var(--navy); margin-block: 1.25rem 2.5rem; }
+  .legal :global(h2) { font-size: var(--step-1); letter-spacing: -0.02em; margin-top: 2.2em; }
+</style>
