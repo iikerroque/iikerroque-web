@@ -16,7 +16,7 @@ challenge: Diseñar una marca de festival completa y coherente, capaz de atraer 
 process: []
 results: []
 tone: paper
-featured: true
+featured: false
 order: 3
 ---
 
