@@ -158,6 +158,8 @@ content:
       - { name: email, label: Email profesional, type: string }
       - { name: photo, label: Foto, type: image }
       - { name: photoAlt, label: Texto alternativo de la foto, type: string }
+      - { name: photoHome, label: Foto de la portada (bloque Sobre mí), type: image }
+      - { name: photoHomeAlt, label: Texto alternativo de la foto de portada, type: string }
       - { name: cvFile, label: CV en PDF (opcional), type: file }
       - { name: video, label: Vídeo de presentación vertical (MP4, corto), type: file }
       - name: socials

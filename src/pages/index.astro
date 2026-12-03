@@ -144,11 +144,18 @@ const indexOf = (id: string) => projects.findIndex((p) => p.id === id) + 1;
 
   <!-- SOBRE MÍ (teaser) -->
   <section class="section container about-teaser">
-    <div class="grid">
-      <p class="label at-label" data-reveal>Sobre mí</p>
-      <p class="h2 at-text" data-reveal>
-        {perfil.about.statement} <a href={r.about} class="serif accent link-inline">Conóceme →</a>
-      </p>
+    <div class="grid at-grid">
+      {perfil.photoHome && (
+        <a href={r.about} class="at-photo" data-reveal aria-label="Conóceme">
+          <img src={perfil.photoHome} alt={perfil.photoHomeAlt} width="900" height="1125" loading="lazy" decoding="async" />
+        </a>
+      )}
+      <div class="at-body">
+        <p class="label at-label" data-reveal>Sobre mí</p>
+        <p class="h2 at-text" data-reveal>
+          {perfil.about.statement} <a href={r.about} class="serif accent link-inline">Conóceme →</a>
+        </p>
+      </div>
     </div>
   </section>
 </BaseLayout>
@@ -231,8 +238,13 @@ const indexOf = (id: string) => projects.findIndex((p) => p.id === id) + 1;
   .idea-list a:hover { color: var(--violet); padding-left: 0.75rem; }
 
   /* Teaser */
-  .at-label { grid-column: 1 / span 3; padding-top: 0.6rem; }
-  .at-text { grid-column: 4 / -1; color: var(--navy); letter-spacing: -0.04em; line-height: 1.12; }
+  .at-grid { align-items: end; }
+  .at-photo { grid-column: 1 / span 4; display: block; overflow: hidden; border-radius: 6px; }
+  .at-photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 40%; transition: transform 1.2s var(--ease); }
+  .at-photo:hover img { transform: scale(1.03); }
+  .at-body { grid-column: 6 / -1; display: grid; gap: 1.5rem; }
+  .at-label { padding-top: 0.6rem; }
+  .at-text { color: var(--navy); letter-spacing: -0.04em; line-height: 1.12; }
   .link-inline { white-space: nowrap; transition: opacity 0.3s; }
   .link-inline:hover { opacity: 0.7; }
 
@@ -246,7 +258,8 @@ const indexOf = (id: string) => projects.findIndex((p) => p.id === id) + 1;
     .approach-title { grid-column: 1 / -1; }
     .idea-list a { grid-template-columns: 1fr auto; }
     .idea-list time { grid-column: 1 / -1; }
-    .at-label, .at-text { grid-column: 1 / -1; }
+    .at-photo, .at-body { grid-column: 1 / -1; }
+    .at-photo { max-width: 420px; margin-bottom: 2rem; }
     .reto-box { grid-template-columns: 1fr; }
   }
 </style>
