@@ -1,9 +1,9 @@
 ---
 title: SORB
-summary: Botella inteligente reutilizable con sensores y aplicación móvil propia. Investigación de mercado, propuesta de valor, branding y estrategia comercial.
+summary: Botella inteligente reutilizable con sensores y aplicación móvil propia. Proyecto en equipo del Grado Superior en el que propuse la idea, la propuesta de valor y la estrategia comercial.
 type: academico
-role: "[Tu rol en el proyecto]"
-skills: [marketing, branding]
+role: Idea del producto, propuesta de valor y estrategia comercial (trabajo en equipo)
+skills: [marketing, branding, ia]
 scope:
   - Investigación de mercado
   - Análisis de competencia
@@ -13,7 +13,15 @@ scope:
   - Estrategia comercial
 tools: []
 challenge: Llevar al mercado un producto tecnológico nuevo y encontrar su sitio en una categoría con competidores asentados.
-process: []
+process:
+  - title: La idea y el mecanismo
+    text: Propuse la idea de la botella y su funcionamiento, el punto de partida del proyecto.
+  - title: Propuesta de valor
+    text: Definí qué hace a SORB diferente y por qué alguien la elegiría frente a otras botellas.
+  - title: Estrategia comercial
+    text: Planteé cómo llevar el producto al mercado.
+  - title: Identidad visualizada con IA
+    text: La idea de la identidad es mía; usé IA para generar las imágenes que la visualizan.
 results: []
 cover: /uploads/sorb/portada.jpg
 coverAlt: Identidad corporativa de SORB aplicada a papelería, móvil, bolsa y botella
@@ -39,8 +47,8 @@ order: 4
 
 <!-- Detalla el trabajo de investigación, los competidores analizados, la propuesta de valor y la marca resultante. Indica si fue un trabajo en equipo. -->
 
-SORB es un proyecto académico de desarrollo de producto: una botella inteligente reutilizable con sensores y aplicación móvil propia. Trabajé la investigación de mercado, el análisis de competencia, la propuesta de valor, el branding y la estrategia comercial.
+SORB es un proyecto académico de desarrollo de producto, hecho en equipo durante el Grado Superior: una botella inteligente reutilizable con sensores y aplicación móvil propia. El proyecto abarcó investigación de mercado, análisis de competencia, propuesta de valor, branding y estrategia comercial. Mi parte fue la idea de la botella y su mecanismo, la propuesta de valor y la estrategia comercial.
 
 La marca se presenta como *hydration tech* con un lema directo: «Hidrátate mejor». La propuesta del producto incluye carga solar con miniplaca integrada, conexión con la app SORB, seguimiento de la hidratación, aislamiento térmico de 12 horas y materiales libres de BPA.
 
-La identidad es sobria y tecnológica: negro, acero, arena y un verde hoja como acento, con la tipografía Inter. Se aplica a papelería, packaging, app y merchandising para que la marca se reconozca en cada punto de contacto.
+La identidad es sobria y tecnológica: negro, acero, arena y un verde hoja como acento, con la tipografía Inter. Se aplica a papelería, packaging, app y merchandising para que la marca se reconozca en cada punto de contacto. Las imágenes de la identidad y del packaging están generadas con IA a partir de mi idea, para visualizar cómo sería la marca.

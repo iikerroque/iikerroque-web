@@ -2,7 +2,8 @@
 title: Euroverse
 summary: Proyecto personal dedicado al universo Eurovisión. Creación de contenido, comunicación digital y gestión de redes sociales.
 type: personal
-role: Creador y gestor del proyecto
+role: Fundador y Social Media Manager
+year: "2026 – Actualidad"
 skills: [contenido, social, marketing, branding, ia]
 scope:
   - Creación de contenido
