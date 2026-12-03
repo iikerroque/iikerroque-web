@@ -34,7 +34,7 @@ results: []
 learnings: Una marca personal funciona cuando es coherente en todos los puntos de contacto. Este portfolio es mi primer caso de estudio.
 tone: lavender
 featured: true
-order: 2
+order: 3
 ---
 
 Este portfolio es mi primer caso de estudio. Quería una identidad que se viera profesional sin dejar de ser personal: azul y blanco como base, el violeta como detalle y un punto como símbolo, una idea que se cierra y se pone en marcha.

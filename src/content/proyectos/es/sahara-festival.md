@@ -44,8 +44,8 @@ slides:
     alt: Mockup de vaso reutilizable SAHARA sobre arena
     title: Vaso reutilizable · Mockup
 tone: ink
-featured: false
-order: 3
+featured: true
+order: 1
 ---
 
 <div class="note"><strong>Estado del proyecto: propuesta conceptual en desarrollo.</strong> SAHARA no se ha celebrado. No hay entradas vendidas, recinto reservado, permisos concedidos ni patrocinadores firmados. Las piezas visuales son mockups generados con IA a partir de mis ideas, y las cifras son referencias preliminares, no datos aprobados.</div>

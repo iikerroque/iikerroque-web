@@ -39,7 +39,7 @@ slides:
     alt: Botella SORB dentro de su caja con guía de inicio
     title: El producto
 tone: ink
-featured: true
+featured: false
 order: 4
 ---
 

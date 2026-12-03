@@ -36,7 +36,7 @@ slides:
     alt: Avatar de Euroverse en redes sociales
 tone: ink
 featured: true
-order: 1
+order: 2
 ---
 
 <!-- Cuenta aquí la historia de Euroverse: por qué nació, a quién se dirige, en qué plataformas está y qué tipo de contenido publicas. Añade capturas o vídeos en la galería. -->
