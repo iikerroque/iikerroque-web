@@ -1,16 +1,14 @@
 ---
 title: Beach Sunset
-summary: Concepto de app para elegir la playa de Canarias que mejor encaja con tu día, según las condiciones, el trayecto y la hora del atardecer. Estrategia, UX/UI inicial, identidad y plan de marketing.
+summary: Concepto de app para elegir la playa de Canarias que mejor encaja con tu día, según las condiciones, el trayecto y la hora del atardecer. Proyecto en equipo que partió de mi idea.
 type: academico
-role: "[Tu rol en el proyecto]"
-skills: [marketing, branding, contenido]
+role: Idea principal, aforo y atardecer por playa, y marketing con creadores y alianzas (trabajo en equipo)
+skills: [marketing, branding, contenido, ia]
 scope:
-  - Concepto de producto
-  - Propuesta de valor
-  - UX/UI inicial
-  - Identidad visual
-  - Modelo de negocio
-  - Marketing y lanzamiento
+  - Idea principal de la app
+  - Aforo, atardecer y visibilidad en cada playa
+  - Marketing con creadores y alianzas
+  - Concepto visual (generado con IA)
 tools: []
 challenge: "Planificar un día de playa obliga a consultar el tiempo, las mareas, los mapas y el trayecto por separado. La pregunta del usuario es más simple: ¿qué playa me conviene hoy?"
 process:
@@ -27,6 +25,8 @@ coverAlt: Tablero conceptual de Beach Sunset con idea de negocio, funcionalidade
 slides:
   - media: /uploads/beach-sunset/logotipo.jpg
     alt: Logotipo de Beach Sunset, un sol sobre el mar
+    title: Idea propia, visualizada con IA
+    text: Las imágenes se generaron a partir de la idea de cada pieza.
   - media: /uploads/beach-sunset/paleta.jpg
     alt: Paleta de color de Beach Sunset
   - media: /uploads/beach-sunset/bienvenida.jpg
@@ -41,6 +41,8 @@ order: 6
 ---
 
 Beach Sunset es una propuesta conceptual de aplicación móvil para ayudar a residentes y visitantes de Canarias a elegir playa según las condiciones, el momento del día y el tipo de plan. Nace de una presentación académica y se ha desarrollado como caso de producto: estrategia, UX/UI inicial, identidad y marketing. **No es una app publicada**: las funciones, el modelo de ingresos y la hoja de ruta son hipótesis que habría que validar.
+
+Lo hicimos en equipo. **La idea principal fue mía** y a partir de ahí la fuimos desarrollando juntos. También propuse ver el aforo de cada playa en directo, la hora del atardecer y la visibilidad en cada playa, y en marketing aporté la estrategia con creadores de contenido y alianzas.
 
 > Elegir playa debería ser parte de la experiencia, no un problema de planificación.
 
@@ -65,7 +67,7 @@ Mercado inicial: Gran Canaria, con ampliación progresiva al resto de Canarias.
 | Siguiente versión | Filtros por tipo de plan, rutas, alertas configurables e idiomas |
 | A validar | Aforo en tiempo real, recomendaciones inteligentes y realidad aumentada |
 
-El aforo en tiempo real es la promesa más difícil de cumplir: necesita una fuente fiable o una forma de estimarlo explicada con claridad. Si no la hay, la app debe hablar de ocupación estimada, nunca de dato en tiempo real.
+El aforo en directo fue una de mis propuestas y es también la promesa más difícil de cumplir: necesita una fuente fiable o una forma de estimarlo explicada con claridad. Si no la hay, la app debe hablar de ocupación estimada, nunca de dato en tiempo real. Por eso queda como función a validar.
 
 ## Experiencia de usuario
 
@@ -73,7 +75,7 @@ Cinco pantallas clave: bienvenida (con acceso a explorar sin obligar a registrar
 
 ## Identidad
 
-Cálida, local y clara, con el atardecer como recurso emocional: naranja sunset como acento, arena de fondo, azul marino para la información y negro suave para el texto. El logotipo es un sol sencillo, reconocible en pequeño y adaptable al icono de la app. El lema: «Tu playa, en el momento perfecto».
+Cálida, local y clara, con el atardecer como recurso emocional: naranja sunset como acento, arena de fondo, azul marino para la información y negro suave para el texto. El logotipo es un sol sencillo, reconocible en pequeño y adaptable al icono de la app. El lema: «Tu playa, en el momento perfecto». Las imágenes de la marca y de las pantallas están creadas con IA a partir de la idea de cada pieza.
 
 ## Modelo de negocio (hipótesis)
 
