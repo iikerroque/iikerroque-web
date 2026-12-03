@@ -14,6 +14,29 @@
       "updated": ""
     },
     {
+      "id": "instagram",
+      "label": "Mi cuenta",
+      "platform": "Instagram",
+      "handle": "iikerroque",
+      "url": "https://www.instagram.com/iikerroque/",
+      "followers": null,
+      "likes": null,
+      "videos": null,
+      "updated": ""
+    },
+    {
+      "id": "youtube",
+      "label": "Mi canal",
+      "platform": "YouTube",
+      "handle": "",
+      "display": "Mis vlogs",
+      "url": "https://www.youtube.com/channel/UCerIzE45MzwNOd2ELJnB6Lw",
+      "followers": null,
+      "likes": null,
+      "videos": null,
+      "updated": ""
+    },
+    {
       "id": "euroverse",
       "label": "Euroverse",
       "platform": "TikTok",
