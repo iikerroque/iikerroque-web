@@ -3,6 +3,7 @@ import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import CaseCarousel from '../../components/CaseCarousel.astro';
 import SocialStats from '../../components/SocialStats.astro';
+import XFeed from '../../components/XFeed.astro';
 import Tag from '../../components/Tag.astro';
 import Field from '../../components/Field.astro';
 import habilidades from '../../data/habilidades.json';
@@ -77,7 +78,7 @@ const jsonLd = {
         {data.social && (
           <section>
             <h2 class="label">En redes</h2>
-            <SocialStats ids={[data.social]} />
+            <SocialStats ids={data.social.split(',').map((x) => x.trim())} />
           </section>
         )}
         {data.link && !data.social && <a href={data.link} class="btn btn-primary" target="_blank" rel="noopener noreferrer">{t('project.link')} <span class="arrow">↗</span></a>}
@@ -94,6 +95,10 @@ const jsonLd = {
         <section class="block prose"><Content /></section>
       </div>
     </div>
+
+    {data.x && (
+      <div class="container xwrap"><XFeed handle={data.x} /></div>
+    )}
 
     {data.gallery.length > 0 && (
       <section class="container gallery">
@@ -151,6 +156,7 @@ const jsonLd = {
   .results li { font-size: var(--step-1); padding-left: 1.5rem; position: relative; }
   .results li::before { content: ''; position: absolute; left: 0; top: 0.6em; width: 8px; height: 8px; border-radius: 50%; background: var(--violet); }
 
+  .xwrap { padding-bottom: clamp(2rem, 5vw, 4rem); }
   .gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--gutter); }
   .gallery figure:first-child { grid-column: 1 / -1; }
   .gallery img, .gallery video { width: 100%; border-radius: var(--radius); }

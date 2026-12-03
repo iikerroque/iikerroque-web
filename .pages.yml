@@ -81,6 +81,8 @@ content:
           - { name: alt, label: Descripción, type: string }
           - { name: caption, label: Pie de foto, type: string }
       - { name: link, label: Enlace externo, type: string }
+      - { name: social, label: Cuentas de redes a mostrar (IDs de «Redes y cifras», separados por comas), type: string }
+      - { name: x, label: Usuario de X para mostrar sus últimas publicaciones (sin @), type: string }
       - name: slides
         label: Diapositivas del carrusel (imágenes o vídeos verticales 4:5)
         type: object

@@ -23,6 +23,17 @@
       "likes": null,
       "videos": null,
       "updated": ""
+    },
+    {
+      "id": "euroverse-x",
+      "label": "Euroverse",
+      "platform": "X",
+      "handle": "euroversee",
+      "url": "https://x.com/euroversee",
+      "followers": null,
+      "likes": null,
+      "videos": null,
+      "updated": ""
     }
   ]
 }

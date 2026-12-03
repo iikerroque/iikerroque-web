@@ -38,8 +38,10 @@ const proyectos = defineCollection({
       .array(z.object({ src: z.string(), alt: z.string(), caption: z.string().optional() }))
       .default([]),
     link: z.string().optional(),
-    // ID de una cuenta de src/data/redes.json para mostrar sus cifras en el caso
+    // ID(s) de cuentas de src/data/redes.json, separados por comas, para mostrar en el caso
     social: z.string().optional(),
+    // Usuario de X (sin @) para mostrar sus últimas publicaciones
+    x: z.string().optional(),
     // Diapositivas propias del carrusel (imagen o vídeo vertical + texto). Se añaden a las automáticas.
     slides: z
       .array(z.object({ title: z.string().optional(), text: z.string().optional(), media: z.string().optional(), alt: z.string().optional() }))
