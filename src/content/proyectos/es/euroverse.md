@@ -10,7 +10,7 @@ scope:
   - Gestión de redes sociales
   - Concepto e identidad visual (con IA)
 tools: []
-link: https://www.tiktok.com/@euroverse.oficial
+link: https://www.tiktok.com/@euroversee
 social: euroverse,euroverse-x
 x: euroversee
 challenge: Construir desde cero un medio propio sobre Eurovisión, con una voz reconocible y contenido constante para una comunidad muy apasionada.
@@ -42,6 +42,6 @@ order: 1
 
 Euroverse es mi proyecto personal sobre el universo Eurovisión. Nace de una pasión y se ha convertido en mi laboratorio para crear contenido, comunicar en digital y gestionar una comunidad en redes sociales.
 
-Su lema es «Todo el universo eurovisivo»: Eurovisión durante todo el año, con noticias, Benidorm Fest, preselecciones, memes y comunidad. Está en TikTok (@euroverse.oficial) y en X (@euroversee).
+Su lema es «Todo el universo eurovisivo»: Eurovisión durante todo el año, con noticias, Benidorm Fest, preselecciones, memes y comunidad. Está en TikTok y en X como @euroversee.
 
 La identidad visual nace de una idea mía: definí el concepto y el estilo, y usé IA como herramienta para desarrollar el logotipo, la insignia y los iconos. Decidir qué funciona y qué no, y aplicarlo con coherencia en cada red, es el trabajo que hago yo.
