@@ -190,6 +190,10 @@ ul[role='list'], ol[role='list'] { list-style: none; padding: 0; }
   border-left: 2px solid var(--violet); padding-left: 1.2rem;
 }
 .prose img, .prose video { border-radius: var(--radius); margin-block: 2em; }
+.prose table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; font-size: 0.95rem; margin-block: 1.5em; }
+.prose th, .prose td { text-align: left; vertical-align: top; padding: 0.75rem 1rem 0.75rem 0; border-bottom: 1px solid var(--line); min-width: 9rem; }
+.prose th { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); border-bottom-color: var(--line-strong); }
+.prose td:first-child { font-weight: 600; color: var(--navy); }
 .prose code { font-family: var(--font-mono); font-size: 0.88em; background: var(--violet-soft); padding: 0.1em 0.35em; border-radius: 3px; }
 
 /* Animación de entrada ---------------------------------------------------- */
