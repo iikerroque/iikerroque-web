@@ -4,14 +4,15 @@ summary: "Diseño y desarrollo de una marca de festival desde cero: estrategia, 
 type: conceptual
 status: en-desarrollo
 year: Concepto · 2028
-role: "[Tu rol en el proyecto]"
-skills: [branding, marketing, contenido, social]
+role: Creador del proyecto · concepto, estrategia, marca y marketing (proyecto individual)
+skills: [branding, marketing, contenido, social, ia]
 scope:
   - Concepto y posicionamiento
   - Identidad visual y arquitectura de marca
   - Experiencia del asistente
   - Estrategia de marketing y lanzamiento
   - Ticketing, RRPP y patrocinio
+  - Visualización del concepto con IA
 challenge: Convertir el atardecer en un momento reconocible del festival, no solo en un fondo bonito para fotografías.
 process:
   - title: Posicionamiento
@@ -27,6 +28,8 @@ coverAlt: Wordmark SAHARA en blanco sobre negro junto a una textura de arena
 slides:
   - media: /uploads/sahara/wordmark.jpg
     alt: Wordmark SAHARA con el lema «Quien no arde, no brilla»
+    title: Idea propia, visualizada con IA
+    text: Todo el proyecto es mío; las imágenes se generaron a partir de mis ideas.
   - media: /uploads/sahara/paleta.jpg
     alt: Paleta de color de SAHARA
   - media: /uploads/sahara/tipografia.jpg
@@ -45,9 +48,11 @@ featured: false
 order: 3
 ---
 
-<div class="note"><strong>Estado del proyecto: propuesta conceptual en desarrollo.</strong> SAHARA no se ha celebrado. No hay entradas vendidas, recinto reservado, permisos concedidos ni patrocinadores firmados. Las piezas visuales son mockups y las cifras son referencias preliminares, no datos aprobados.</div>
+<div class="note"><strong>Estado del proyecto: propuesta conceptual en desarrollo.</strong> SAHARA no se ha celebrado. No hay entradas vendidas, recinto reservado, permisos concedidos ni patrocinadores firmados. Las piezas visuales son mockups generados con IA a partir de mis ideas, y las cifras son referencias preliminares, no datos aprobados.</div>
 
 SAHARA es la propuesta de un festival de música de verano en Gran Canaria, concebido alrededor de la energía del atardecer, la música, una identidad visual cálida y una experiencia de público cuidada. La primera edición se plantea para el 15 de julio de 2028. El proyecto no se limita a un logotipo: incluye arquitectura de marca, experiencia en el recinto, activaciones, ticketing, RRPP, contenido social, patrocinio y planificación operativa.
+
+**Es un proyecto individual: todas las ideas son mías**, del concepto y el posicionamiento a la marca, la experiencia y la estrategia de marketing. Las imágenes están creadas con IA a partir de esas ideas, para visualizar cómo sería el festival.
 
 ## Ficha del concepto
 
