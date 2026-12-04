@@ -22,7 +22,17 @@
       "followers": 1653,
       "likes": null,
       "videos": 5,
-      "updated": "2026-12-04"
+      "updated": "2026-12-04",
+      "extra": [
+        {
+          "value": 12681,
+          "label": "visualizaciones en 30 días"
+        },
+        {
+          "value": 1390,
+          "label": "cuentas alcanzadas en 30 días"
+        }
+      ]
     },
     {
       "id": "youtube",

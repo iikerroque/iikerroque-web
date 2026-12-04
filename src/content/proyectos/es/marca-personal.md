@@ -59,3 +59,15 @@ Mi marca personal no es solo una identidad visual: también es lo que publico. C
 - **Instagram · reels, historias y posts.** Reels, mucha actividad en historias para el día a día y, como mínimo, un post al mes.
 
 De un mismo vlog salen piezas para cada plataforma, adaptadas a su formato y a cómo se consume allí. Es la misma lógica que aplicaría con una marca: una idea central y varios formatos.
+
+## Lo que dicen mis datos
+
+Mido lo que publico igual que lo haría con una marca. Estas son las estadísticas de mi Instagram de los últimos 30 días (del 4 de noviembre al 3 de diciembre de 2026):
+
+- **12.681 visualizaciones**, un 18,4 % más que en los 30 días anteriores, y **1390 cuentas alcanzadas**.
+- **2283 visualizaciones de personas que no me siguen**, un 19,2 % más.
+- Las **historias** generan casi todo: unas 12.000 visualizaciones, frente a 701 de las publicaciones. Todavía no he subido reels.
+- Mi público está sobre todo en **España (75,1 %)**, habla **español (90,3 %)** y el grupo más grande tiene **entre 18 y 24 años (38 %)**.
+- Mis seguidores están más activos **los sábados y domingos por la noche**.
+
+**Qué saco de esto:** las historias funcionan muy bien con quien ya me sigue, pero para llegar a gente nueva me faltan formatos que se compartan más. Por eso mi plan suma reels con clips de mis vlogs y publico cuando mi público está más activo.

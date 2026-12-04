@@ -44,6 +44,13 @@ const metrics = [
             </div>
           ))}
         </dl>
+        {((a as Acc & { extra?: { value: number; label: string }[] }).extra ?? []).filter((x) => ok(x.value)).length > 0 && (
+          <dl class="nums extra">
+            {(a as Acc & { extra: { value: number; label: string }[] }).extra.filter((x) => ok(x.value)).map((x) => (
+              <div><dt>{x.label}</dt><dd>{fmt(x.value)}</dd></div>
+            ))}
+          </dl>
+        )}
         <span class="label when" data-updated hidden={!has || !a.updated}>{a.updated ? `Datos a ${fmtDate(a.updated)}` : ''}</span>
       </a>
     );
@@ -96,6 +103,9 @@ const metrics = [
   .nums div { display: flex; flex-direction: column-reverse; }
   .nums dt { font-size: 0.85rem; color: var(--muted); }
   .nums dd { margin: 0; font-size: var(--step-3); font-weight: 600; letter-spacing: -0.045em; line-height: 1; color: var(--navy); font-variant-numeric: tabular-nums; }
+  .extra { padding-top: 1rem; border-top: 1px solid var(--line); }
+  .extra dd { font-size: var(--step-2); }
+  .dark .extra { border-color: rgb(255 255 255 / 0.15); }
   .when { margin-top: auto; }
   [hidden] { display: none !important; }
 
