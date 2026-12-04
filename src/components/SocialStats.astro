@@ -13,8 +13,9 @@ const { ids, tone = 'light' } = Astro.props;
 type Acc = (typeof redes.accounts)[number];
 const accounts = (ids ? ids.map((id) => redes.accounts.find((a) => a.id === id)) : redes.accounts).filter((a) => a && !(a as Acc & { hidden?: boolean }).hidden) as Acc[];
 
+// Cifra exacta hasta 10.000; a partir de ahí, abreviada (12,7 mil, 1 M).
 const fmt = (n?: number | null) =>
-  typeof n === 'number' ? new Intl.NumberFormat('es-ES', { notation: 'compact', maximumFractionDigits: 1 }).format(n) : '';
+  typeof n === 'number' ? new Intl.NumberFormat('es-ES', n < 10000 ? {} : { notation: 'compact', maximumFractionDigits: 1 }).format(n) : '';
 const fmtDate = (d?: string) =>
   d ? new Date(d).toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
 const metrics = [
@@ -38,7 +39,7 @@ const metrics = [
         <dl class="nums" hidden={!has}>
           {metrics.map((m) => (
             <div hidden={!ok(a[m.key])} data-metric={m.key}>
-              <dt>{m.key === 'followers' && a.platform === 'YouTube' ? 'suscriptores' : m.label}</dt>
+              <dt>{m.key === 'followers' && a.platform === 'YouTube' ? 'suscriptores' : m.key === 'videos' && a.platform === 'Instagram' ? 'publicaciones' : m.label}</dt>
               <dd data-value>{fmt(a[m.key] as number | null)}</dd>
             </div>
           ))}
@@ -60,7 +61,7 @@ const metrics = [
       if (!r.ok || !r.headers.get('content-type')?.includes('json')) return;
       data = await r.json();
     } catch { return; }
-    const fmt = new Intl.NumberFormat('es-ES', { notation: 'compact', maximumFractionDigits: 1 });
+    const fmt = { format: (n: number) => new Intl.NumberFormat('es-ES', n < 10000 ? {} : { notation: 'compact', maximumFractionDigits: 1 }).format(n) };
     roots.forEach((root) => root.querySelectorAll<HTMLElement>('[data-account]').forEach((card) => {
       const acc = data?.accounts?.[card.dataset.account!];
       if (!acc) return;
