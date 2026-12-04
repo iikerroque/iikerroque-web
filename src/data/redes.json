@@ -1,5 +1,5 @@
 {
-  "_nota": "Rellena los números a mano y la fecha (AAAA-MM-DD). Cuando la API de TikTok esté conectada, pon live a true y la web los actualizará sola.",
+  "_nota": "Se actualiza solo cada día (scripts/actualizar-redes.mjs) en las redes con su clave guardada en GitHub. En las demás puedes rellenar los números a mano y la fecha (AAAA-MM-DD). Las cifras a 0 no se muestran.",
   "live": false,
   "accounts": [
     {

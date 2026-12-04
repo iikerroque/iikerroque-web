@@ -3,7 +3,8 @@
  * Cuentas de redes con sus cifras.
  * - Usa los números de src/data/redes.json (editables desde Pages CMS).
  * - Si existe /api/redes (conexión con la API de TikTok en Cloudflare), los actualiza al cargar.
- * - Nunca muestra cifras inventadas: si no hay dato, solo aparece la cuenta y el enlace.
+ * - Nunca muestra cifras inventadas: si no hay dato (o es 0), solo aparece la cuenta y el enlace.
+ * - scripts/actualizar-redes.mjs las actualiza cada día con las APIs oficiales.
  */
 import redes from '../data/redes.json';
 
@@ -24,7 +25,8 @@ const metrics = [
 ---
 <div class:list={['stats', tone]} data-social-stats data-live={redes.live ? 'true' : undefined}>
   {accounts.map((a) => {
-    const has = metrics.some((m) => typeof a[m.key] === 'number');
+    const ok = (v: unknown) => typeof v === 'number' && v > 0;
+    const has = metrics.some((m) => ok(a[m.key]));
     return (
       <a class="acc" href={a.url} target="_blank" rel="me noopener noreferrer" data-account={a.id}>
         <div class="top">
@@ -35,13 +37,13 @@ const metrics = [
         {(a as Acc & { note?: string }).note && <span class="note">{(a as Acc & { note?: string }).note}</span>}
         <dl class="nums" hidden={!has}>
           {metrics.map((m) => (
-            <div hidden={typeof a[m.key] !== 'number'} data-metric={m.key}>
+            <div hidden={!ok(a[m.key])} data-metric={m.key}>
               <dt>{m.key === 'followers' && a.platform === 'YouTube' ? 'suscriptores' : m.label}</dt>
               <dd data-value>{fmt(a[m.key] as number | null)}</dd>
             </div>
           ))}
         </dl>
-        <span class="label when" data-updated hidden={!a.updated}>{a.updated ? `Datos a ${fmtDate(a.updated)}` : ''}</span>
+        <span class="label when" data-updated hidden={!has || !a.updated}>{a.updated ? `Datos a ${fmtDate(a.updated)}` : ''}</span>
       </a>
     );
   })}
@@ -64,7 +66,7 @@ const metrics = [
       if (!acc) return;
       card.querySelectorAll<HTMLElement>('[data-metric]').forEach((m) => {
         const v = acc[m.dataset.metric!];
-        if (typeof v === 'number') { m.hidden = false; m.querySelector('[data-value]')!.textContent = fmt.format(v); }
+        if (typeof v === 'number' && v > 0) { m.hidden = false; m.querySelector('[data-value]')!.textContent = fmt.format(v); }
       });
       const nums = card.querySelector<HTMLElement>('.nums'); if (nums) nums.hidden = false;
       const when = card.querySelector<HTMLElement>('[data-updated]');
