@@ -7,7 +7,7 @@ import habilidades from '../data/habilidades.json';
 
 type Entry = { role?: string; title?: string; org: string; period: string; description?: string };
 const sections: { id: string; title: string; items: Entry[] }[] = [
-  { id: 'experiencia', title: 'Experiencia', items: cv.experience },
+  { id: 'experiencia', title: 'Experiencia', items: cv.experience.filter((e) => !(e as { hidden?: boolean }).hidden) },
   { id: 'formacion', title: 'Formación', items: cv.education },
   { id: 'cursos', title: 'Cursos y formación complementaria', items: cv.courses },
 ];

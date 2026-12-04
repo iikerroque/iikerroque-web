@@ -35,8 +35,10 @@ slides:
   - media: /uploads/euroverse/avatar.jpg
     alt: Avatar de Euroverse en redes sociales
 tone: ink
-featured: true
+featured: false
 order: 2
+# OCULTO temporalmente. Para recuperarlo: draft: false y featured: true.
+draft: true
 ---
 
 <!-- Cuenta aquí la historia de Euroverse: por qué nació, a quién se dirige, en qué plataformas está y qué tipo de contenido publicas. Añade capturas o vídeos en la galería. -->

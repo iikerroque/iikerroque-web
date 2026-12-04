@@ -10,7 +10,7 @@ import redes from '../data/redes.json';
 interface Props { ids?: string[]; tone?: 'light' | 'dark' }
 const { ids, tone = 'light' } = Astro.props;
 type Acc = (typeof redes.accounts)[number];
-const accounts = (ids ? ids.map((id) => redes.accounts.find((a) => a.id === id)) : redes.accounts).filter(Boolean) as Acc[];
+const accounts = (ids ? ids.map((id) => redes.accounts.find((a) => a.id === id)) : redes.accounts).filter((a) => a && !(a as Acc & { hidden?: boolean }).hidden) as Acc[];
 
 const fmt = (n?: number | null) =>
   typeof n === 'number' ? new Intl.NumberFormat('es-ES', { notation: 'compact', maximumFractionDigits: 1 }).format(n) : '';

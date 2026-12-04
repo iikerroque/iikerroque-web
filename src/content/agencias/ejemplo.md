@@ -15,6 +15,6 @@ ideas:
   - title: "[Idea 3]"
     format: TikTok
     text: "[Describe la idea.]"
-projects: [euroverse, marca-personal]
+projects: [sahara-festival, marca-personal]
 draft: true
 ---

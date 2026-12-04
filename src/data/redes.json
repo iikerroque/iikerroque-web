@@ -46,7 +46,8 @@
       "followers": null,
       "likes": null,
       "videos": null,
-      "updated": ""
+      "updated": "",
+      "hidden": true
     },
     {
       "id": "euroverse-x",
@@ -57,7 +58,8 @@
       "followers": null,
       "likes": null,
       "videos": null,
-      "updated": ""
+      "updated": "",
+      "hidden": true
     }
   ]
 }
