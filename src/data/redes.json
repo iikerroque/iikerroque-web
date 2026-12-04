@@ -30,10 +30,10 @@
       "platform": "YouTube",
       "handle": "",
       "url": "https://www.youtube.com/@iikerroque8",
-      "followers": null,
+      "followers": 0,
       "likes": null,
-      "videos": null,
-      "updated": "",
+      "videos": 0,
+      "updated": "2026-12-04",
       "display": "Iker Roque",
       "note": "Vlog semanal, todos los lunes"
     },
