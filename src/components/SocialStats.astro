@@ -44,10 +44,10 @@ const metrics = [
             </div>
           ))}
         </dl>
-        {((a as Acc & { extra?: { value: number; label: string }[] }).extra ?? []).filter((x) => ok(x.value)).length > 0 && (
+        {((a as Acc & { extra?: { value: number; label: string; display?: string }[] }).extra ?? []).filter((x) => ok(x.value)).length > 0 && (
           <dl class="nums extra">
-            {(a as Acc & { extra: { value: number; label: string }[] }).extra.filter((x) => ok(x.value)).map((x) => (
-              <div><dt>{x.label}</dt><dd>{fmt(x.value)}</dd></div>
+            {(a as Acc & { extra: { value: number; label: string; display?: string }[] }).extra.filter((x) => ok(x.value)).map((x) => (
+              <div><dt>{x.label}</dt><dd>{x.display || fmt(x.value)}</dd></div>
             ))}
           </dl>
         )}

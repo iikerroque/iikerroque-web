@@ -11,7 +11,19 @@
       "followers": 1061,
       "likes": 1000000,
       "videos": null,
-      "updated": "2026-12-04"
+      "updated": "2026-12-04",
+      "extra": [
+        {
+          "value": 9600,
+          "display": "9,6 mil",
+          "label": "visualizaciones en 28 días"
+        },
+        {
+          "value": 6900,
+          "display": "6,9 mil",
+          "label": "espectadores en 28 días"
+        }
+      ]
     },
     {
       "id": "instagram",

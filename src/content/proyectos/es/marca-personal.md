@@ -62,7 +62,9 @@ De un mismo vlog salen piezas para cada plataforma, adaptadas a su formato y a c
 
 ## Lo que dicen mis datos
 
-Mido lo que publico igual que lo haría con una marca. Estas son las estadísticas de mi Instagram de los últimos 30 días (del 4 de noviembre al 3 de diciembre de 2026):
+Mido lo que publico igual que lo haría con una marca. Estas son mis estadísticas reales de diciembre de 2026.
+
+### Instagram · últimos 30 días (4 nov – 3 dic)
 
 - **12.681 visualizaciones**, un 18,4 % más que en los 30 días anteriores, y **1390 cuentas alcanzadas**.
 - **2283 visualizaciones de personas que no me siguen**, un 19,2 % más.
@@ -70,4 +72,15 @@ Mido lo que publico igual que lo haría con una marca. Estas son las estadístic
 - Mi público está sobre todo en **España (75,1 %)**, habla **español (90,3 %)** y el grupo más grande tiene **entre 18 y 24 años (38 %)**.
 - Mis seguidores están más activos **los sábados y domingos por la noche**.
 
-**Qué saco de esto:** las historias funcionan muy bien con quien ya me sigue, pero para llegar a gente nueva me faltan formatos que se compartan más. Por eso mi plan suma reels con clips de mis vlogs y publico cuando mi público está más activo.
+### TikTok · últimos 28 días (5 nov – 2 dic), sin publicar nada nuevo
+
+- Llevo más de un mes sin subir vídeos y aun así mis vídeos anteriores sumaron **unas 9600 visualizaciones** y **unos 6900 espectadores**, de los que **unos 3800 eran nuevos**.
+- **688 me gusta** y **85 veces compartido**.
+- El **45,2 % del tráfico llega desde la búsqueda** y el 41,3 % desde mi perfil; solo el 10 % viene de «Para ti».
+- Mi audiencia en TikTok es distinta a la de Instagram: aquí **el 75 % de quienes me ven son mujeres**, y la mayor actividad es **por la noche, sobre las 21:00**.
+
+### Qué saco de esto
+
+- **En Instagram**, las historias funcionan muy bien con quien ya me sigue, pero para llegar a gente nueva me faltan formatos que se compartan más. Por eso mi plan suma reels con clips de mis vlogs.
+- **En TikTok**, mis vídeos se siguen encontrando por búsqueda aunque no publique: el contenido dura más allá del primer día. Al volver a publicar con constancia, el objetivo es recuperar el tráfico de «Para ti», que es el que trae alcance nuevo.
+- **Cada red me conecta con un público distinto**, así que adapto el mismo vlog a cada una y publico cuando ese público está más activo.

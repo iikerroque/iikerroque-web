@@ -303,3 +303,4 @@ content:
             fields:
               - { name: value, label: Número, type: number }
               - { name: label, label: Qué es (ej. visualizaciones en 30 días), type: string }
+              - { name: display, label: Cómo se muestra si la app la redondea (ej. 9,6 mil), type: string }
