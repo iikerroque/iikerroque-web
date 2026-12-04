@@ -21,7 +21,12 @@ process:
     text: Portfolio, CV, banner y foto de LinkedIn con la misma identidad, para que se me reconozca en cada punto de contacto.
   - title: Construir con IA
     text: Usé Claude como copiloto para desarrollar la web y las piezas. La dirección creativa, los criterios y las decisiones son míos.
+cover: /uploads/marca-personal/portada.jpg
+coverAlt: Iker Roque junto al logotipo iker roque, la paleta y las tipografías de su marca
 slides:
+  - media: /uploads/marca-personal/ecosistema.jpg
+    alt: Banner de LinkedIn, foto de perfil, CV y web con la misma identidad
+    title: Ecosistema de marca
   - media: /uploads/marca-personal/logotipo.jpg
     alt: Logotipo iker roque con el punto violeta y el monograma ir
   - media: /uploads/marca-personal/paleta.jpg
