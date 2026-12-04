@@ -1,16 +1,17 @@
 ---
 title: Marca personal
-summary: Mi propia marca personal. Posicionamiento, identidad visual, portfolio, CV y perfil de LinkedIn, con la IA como copiloto.
+summary: Mi propia marca personal. Identidad visual, portfolio, CV y LinkedIn, y el contenido que creo en TikTok, YouTube e Instagram.
 type: personal
 status: en-curso
 role: Dirección creativa y estrategia
-skills: [branding, ia, contenido]
+skills: [branding, ia, contenido, social]
 scope:
   - Posicionamiento
   - Identidad visual
   - Portfolio web
   - CV y LinkedIn
-tools: [Claude, Canva]
+  - Contenido en TikTok, YouTube e Instagram
+tools: [Claude, Canva, CapCut]
 challenge: Presentarme ante agencias y marcas como lo que soy, un perfil joven con iniciativa, sin aparentar ser una gran agencia ni inventar resultados.
 process:
   - title: Definir la personalidad
@@ -37,6 +38,9 @@ slides:
     alt: El portfolio visto en un móvil
 results: []
 learnings: Una marca personal funciona cuando es coherente en todos los puntos de contacto. Este portfolio es mi primer caso de estudio.
+social: personal,instagram,youtube
+# Vídeos de TikTok para mostrar en el caso (enlaces completos)
+tiktoks: []
 tone: lavender
 featured: true
 order: 3
@@ -45,3 +49,13 @@ order: 3
 Este portfolio es mi primer caso de estudio. Quería una identidad que se viera profesional sin dejar de ser personal: azul y blanco como base, el violeta como detalle y un punto como símbolo, una idea que se cierra y se pone en marcha.
 
 Partí de mis propias referencias, la paleta y el tono, y la apliqué a todo: la web, el CV, el banner y la foto de LinkedIn. Para desarrollarla usé Claude como copiloto, igual que uso la IA en mi trabajo: para ir más rápido, no para decidir por mí.
+
+## Mi contenido en redes
+
+Mi marca personal no es solo una identidad visual: también es lo que publico. Cada red tiene su papel, y todo sale del mismo sitio: mi vlog semanal.
+
+- **YouTube · vlog semanal, todos los lunes.** Es el centro de mi contenido. Cada semana subo un vlog, y de cada vlog saco clips para Shorts.
+- **TikTok · clips y lifestyle.** Clips de mis vlogs y contenido de estilo de vida, con una edición muy mía y sin dejar atrás mi humor.
+- **Instagram · reels, historias y posts.** Reels, mucha actividad en historias para el día a día y, como mínimo, un post al mes.
+
+De un mismo vlog salen piezas para cada plataforma, adaptadas a su formato y a cómo se consume allí. Es la misma lógica que aplicaría con una marca: una idea central y varios formatos.

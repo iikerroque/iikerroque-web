@@ -42,6 +42,8 @@ const proyectos = defineCollection({
     social: z.string().optional(),
     // Usuario de X (sin @) para mostrar sus últimas publicaciones
     x: z.string().optional(),
+    // Enlaces a vídeos de TikTok para mostrar en el caso
+    tiktoks: z.array(z.string()).default([]),
     // Diapositivas propias del carrusel (imagen o vídeo vertical + texto). Se añaden a las automáticas.
     slides: z
       .array(z.object({ title: z.string().optional(), text: z.string().optional(), media: z.string().optional(), alt: z.string().optional() }))

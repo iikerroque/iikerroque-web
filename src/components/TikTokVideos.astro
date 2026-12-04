@@ -1,0 +1,81 @@
+---
+/**
+ * Vídeos de TikTok (reproductor oficial). Por privacidad, TikTok solo se carga
+ * cuando el visitante lo pide; la elección se recuerda.
+ */
+interface Props { urls: string[]; title?: string }
+const { urls, title = 'Algunos de mis vídeos' } = Astro.props;
+const items = urls
+  .map((u) => ({ url: u, id: u.match(/video\/(\d+)/)?.[1] }))
+  .filter((v): v is { url: string; id: string } => !!v.id);
+---
+{items.length > 0 && (
+  <section class="tt" data-tiktoks>
+    <div class="tt-head">
+      <h2 class="label">{title}</h2>
+      <span class="label">TikTok</span>
+    </div>
+
+    <div class="tt-consent" data-consent>
+      <p class="ct">Mira {items.length === 1 ? 'el vídeo' : `${items.length} vídeos`} aquí mismo.</p>
+      <p class="muted small">Para verlos se carga contenido de TikTok, que puede usar cookies. <a href="/privacidad" class="link">Más información</a>.</p>
+      <div class="btns">
+        <button class="btn btn-primary" type="button" data-load>Cargar vídeos</button>
+      </div>
+      <label class="remember"><input type="checkbox" data-remember checked> Recordar mi elección</label>
+    </div>
+
+    <ul class="tt-grid" role="list" data-grid hidden>
+      {items.map((v) => (
+        <li>
+          <div class="frame" data-id={v.id}></div>
+          <a class="label link" href={v.url} target="_blank" rel="noopener noreferrer">Ver en TikTok ↗</a>
+        </li>
+      ))}
+    </ul>
+  </section>
+)}
+
+<script>
+  const KEY = 'tiktok-embed-ok';
+  function show(root: HTMLElement) {
+    root.querySelector<HTMLElement>('[data-consent]')!.hidden = true;
+    root.querySelector<HTMLElement>('[data-grid]')!.hidden = false;
+    root.querySelectorAll<HTMLElement>('.frame').forEach((f) => {
+      if (f.firstChild) return;
+      const i = document.createElement('iframe');
+      i.src = `https://www.tiktok.com/player/v1/${f.dataset.id}?description=0&music_info=0`;
+      i.title = 'Vídeo de TikTok';
+      i.loading = 'lazy';
+      i.allow = 'encrypted-media; fullscreen; picture-in-picture';
+      f.appendChild(i);
+    });
+  }
+  function init() {
+    document.querySelectorAll<HTMLElement>('[data-tiktoks]').forEach((root) => {
+      let ok = false;
+      try { ok = localStorage.getItem(KEY) === '1'; } catch {}
+      if (ok) { show(root); return; }
+      root.querySelector<HTMLButtonElement>('[data-load]')!.onclick = () => {
+        try { if (root.querySelector<HTMLInputElement>('[data-remember]')!.checked) localStorage.setItem(KEY, '1'); } catch {}
+        show(root);
+      };
+    });
+  }
+  document.addEventListener('astro:page-load', init);
+</script>
+
+<style>
+  .tt-head { display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid var(--line-strong); padding-top: 1rem; margin-bottom: 1.5rem; }
+  .tt-head h2 { color: var(--ink); }
+  .tt-consent { border-radius: 6px; padding: clamp(1.5rem, 4vw, 2.5rem); background: var(--white); box-shadow: inset 0 0 0 1px var(--line); display: grid; gap: 1rem; justify-items: start; }
+  .ct { font-size: var(--step-1); font-weight: 500; color: var(--navy); }
+  .small { font-size: 0.9rem; }
+  .remember { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; color: var(--muted); cursor: pointer; }
+  .remember input { accent-color: var(--violet); width: 1rem; height: 1rem; }
+  .tt-grid { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: var(--gutter); }
+  .tt-grid li { display: grid; gap: 0.75rem; }
+  .frame { aspect-ratio: 9 / 16; border-radius: 8px; overflow: hidden; background: var(--ink); }
+  .frame :global(iframe) { width: 100%; height: 100%; border: 0; display: block; }
+  [hidden] { display: none !important; }
+</style>
