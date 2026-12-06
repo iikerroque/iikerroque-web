@@ -14,6 +14,7 @@ export const routes = {
     skills: '/habilidades',
     cv: '/trayectoria',
     ideas: '/ideas',
+    resources: '/recursos',
     contact: '/contacto',
   },
   en: {
@@ -23,6 +24,7 @@ export const routes = {
     skills: '/en/skills',
     cv: '/en/experience',
     ideas: '/en/ideas',
+    resources: '/en/resources',
     contact: '/en/contact',
   },
 } as const;
@@ -34,6 +36,7 @@ export const ui = {
     'nav.skills': 'Habilidades',
     'nav.cv': 'Trayectoria',
     'nav.ideas': 'Ideas',
+    'nav.resources': 'Recursos',
     'nav.contact': 'Contacto',
     'nav.menu': 'Menú',
     'nav.close': 'Cerrar',
@@ -75,6 +78,7 @@ export const ui = {
     'nav.skills': 'Skills',
     'nav.cv': 'Experience',
     'nav.ideas': 'Ideas',
+    'nav.resources': 'Resources',
     'nav.contact': 'Contact',
     'nav.menu': 'Menu',
     'nav.close': 'Close',

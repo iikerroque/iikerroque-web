@@ -119,6 +119,36 @@ content:
       - { name: draft, label: Borrador (no publicar), type: boolean, default: true }
       - { name: body, label: Artículo, type: rich-text }
 
+  # ── RECURSOS (plantillas para descargar o vender) ──────────
+  - name: recursos
+    label: Recursos
+    type: collection
+    path: src/content/recursos
+    filename: "{fields.title}.md"
+    view:
+      fields: [title, price, status, order]
+      primary: title
+      sort: [order, title]
+    fields:
+      - { name: title, label: Título, type: string, required: true }
+      - { name: summary, label: Resumen (1-2 frases), type: text, required: true }
+      - { name: kind, label: Tipo (Plantilla, Guía, Checklist…), type: string, default: Plantilla }
+      - { name: format, label: Formato (ej. PDF imprimible · A4, Notion, Canva), type: string }
+      - { name: price, label: Precio en euros (0 = gratis), type: number, default: 0 }
+      - { name: file, label: Archivo para descargar (solo si es gratis), type: file }
+      - { name: url, label: Enlace externo (plantilla de Notion/Canva o página de pago), type: string }
+      - { name: cover, label: Imagen (4:3), type: image }
+      - { name: coverAlt, label: Descripción de la imagen, type: string }
+      - { name: includes, label: Qué incluye, type: string, list: true }
+      - name: status
+        label: Estado
+        type: select
+        default: disponible
+        options: { values: [disponible, proximamente] }
+      - { name: order, label: Orden, type: number, default: 100 }
+      - { name: draft, label: Borrador (no se publica), type: boolean, default: false }
+      - { name: body, label: Descripción, type: rich-text }
+
   # ── PÁGINAS PARA AGENCIAS (privadas) ─────────────────────
   - name: agencias
     label: Páginas para agencias

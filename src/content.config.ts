@@ -85,4 +85,29 @@ const agencias = defineCollection({
   }),
 });
 
-export const collections = { proyectos, ideas, agencias };
+/**
+ * Recursos: plantillas, guías y demás para descargar (gratis) o comprar (enlace externo de pago).
+ */
+const recursos = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/recursos' }),
+  schema: z.object({
+    title: z.string(),
+    summary: z.string(),
+    kind: z.string().default('Plantilla'),
+    format: z.string().optional(),
+    // 0 = gratis. Si tiene precio, `url` debe ser el enlace de pago (Lemon Squeezy, Gumroad, Stripe…).
+    price: z.number().default(0),
+    // Archivo descargable en /uploads/recursos (para los gratis).
+    file: z.string().optional(),
+    // Enlace externo: plantilla de Notion/Canva para duplicar o página de pago.
+    url: z.string().optional(),
+    cover: z.string().optional(),
+    coverAlt: z.string().optional(),
+    includes: z.array(z.string()).default([]),
+    status: z.enum(['disponible', 'proximamente']).default('disponible'),
+    order: z.number().default(100),
+    draft: z.boolean().default(false),
+  }),
+});
+
+export const collections = { proyectos, ideas, agencias, recursos };

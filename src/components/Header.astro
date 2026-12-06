@@ -1,5 +1,6 @@
 ---
 import Logo from './Logo.astro';
+import { getRecursos } from '../lib/content';
 import { routes, useTranslations, getLangFromUrl } from '../i18n/ui';
 
 const lang = getLangFromUrl(Astro.url);
@@ -12,6 +13,8 @@ const nav = [
   { href: r.cv, label: t('nav.cv') },
   { href: r.ideas, label: t('nav.ideas') },
 ];
+// «Recursos» solo aparece cuando hay al menos uno publicado.
+if (lang === 'es' && (await getRecursos()).length > 0) nav.push({ href: routes.es.resources, label: t('nav.resources') });
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const isActive = (href: string) => path === href || (href !== '/' && path.startsWith(href + '/'));
 ---

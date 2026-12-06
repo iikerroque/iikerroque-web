@@ -1,0 +1,73 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import perfil from '../../data/perfil.json';
+import { getRecursos, formatPrice, type Recurso } from '../../lib/content';
+import { routes } from '../../i18n/ui';
+
+export async function getStaticPaths() {
+  return (await getRecursos()).map((recurso) => ({ params: { slug: recurso.id }, props: { recurso } }));
+}
+
+const { recurso } = Astro.props as { recurso: Recurso };
+const { data } = recurso;
+const { Content } = await render(recurso);
+const r = routes.es;
+const soon = data.status === 'proximamente';
+const paid = data.price > 0;
+const fileName = data.file?.split('/').pop();
+const notify = `mailto:${perfil.email}?subject=${encodeURIComponent(`Avísame: ${data.title}`)}&body=${encodeURIComponent(`Hola Iker, avísame cuando esté disponible «${data.title}».`)}`;
+---
+<BaseLayout title={data.title} description={data.summary} image={data.cover ?? '/og.png'} noindex={data.draft}>
+  <article class="container">
+    <a href={r.resources} class="label link back">← Recursos</a>
+    <div class="top">
+      <div class="info">
+        <p class="label meta" data-reveal>{data.kind}{data.format && ` · ${data.format}`}</p>
+        <h1 class="h1" data-reveal style="--i:1">{data.title}</h1>
+        <p class="lead" data-reveal style="--i:2">{data.summary}</p>
+
+        <div class="buy" data-reveal style="--i:3">
+          <p class="price">{soon ? 'Próximamente' : formatPrice(data.price)}</p>
+          {soon ? (
+            <a class="btn btn-primary" href={notify}>Avísame cuando salga <span class="dot" aria-hidden="true"></span></a>
+          ) : paid && data.url ? (
+            <a class="btn btn-primary" href={data.url} target="_blank" rel="noopener">Comprar por {formatPrice(data.price)} ↗</a>
+          ) : data.file ? (
+            <a class="btn btn-primary" href={data.file} download={fileName}>Descargar gratis ↓</a>
+          ) : data.url ? (
+            <a class="btn btn-primary" href={data.url} target="_blank" rel="noopener">Abrir plantilla ↗</a>
+          ) : null}
+          {!soon && !paid && <p class="muted small">Sin registro ni email. Úsala como quieras; si la compartes, menciona de dónde sale.</p>}
+          {!soon && paid && <p class="muted small">El pago se hace en una plataforma segura externa.</p>}
+        </div>
+
+        {data.includes.length > 0 && (
+          <div class="includes">
+            <h2 class="label">Qué incluye</h2>
+            <ul role="list">{data.includes.map((x) => <li>{x}</li>)}</ul>
+          </div>
+        )}
+      </div>
+      {data.cover && <img class="cover" src={data.cover} alt={data.coverAlt ?? ''} loading="eager" />}
+    </div>
+    <div class="prose content"><Content /></div>
+  </article>
+</BaseLayout>
+
+<style>
+  .back { display: inline-block; margin-top: clamp(2rem, 5vw, 3.5rem); }
+  .top { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: start; padding-block: clamp(2rem, 5vw, 3.5rem); }
+  .meta { color: var(--violet); }
+  .h1 { color: var(--navy); margin-block: 1rem 1.25rem; }
+  .buy { display: grid; gap: 1rem; justify-items: start; margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--line-strong); }
+  .price { font-size: var(--step-2); font-weight: 600; letter-spacing: -0.03em; color: var(--navy); }
+  .small { font-size: 0.9rem; max-width: 34rem; }
+  .includes { margin-top: 2.5rem; }
+  .includes ul { list-style: none; padding: 0; margin-top: 1rem; border-top: 1px solid var(--line); }
+  .includes li { padding: 0.8rem 0 0.8rem 1.5rem; border-bottom: 1px solid var(--line); position: relative; }
+  .includes li::before { content: ""; position: absolute; left: 0.2rem; top: 1.3rem; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--violet); }
+  .cover { width: 100%; border-radius: var(--radius, 8px); box-shadow: 0 30px 60px -30px rgb(23 37 84 / 0.45); }
+  .content { margin-inline: auto; font-size: 1.125rem; line-height: 1.7; padding-bottom: clamp(3rem, 6vw, 5rem); }
+  @media (max-width: 860px) { .top { grid-template-columns: 1fr; } .cover { order: -1; } }
+</style>
