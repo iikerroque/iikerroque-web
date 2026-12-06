@@ -27,6 +27,12 @@ learnings: Un análisis es tan bueno como sus fuentes. Los porcentajes de mercad
 cover: /uploads/clipper/portada.jpg
 coverAlt: Siete latas de la colección Canarias en fila sobre fondo rosa, junto al título Clipper
 slides:
+  - media: /uploads/clipper/responsabilidad-social.jpg
+    alt: Diapositiva de responsabilidad social con tres puntos, inclusión, logística más limpia y cultura canaria
+    title: Mi parte · Responsabilidad social
+  - media: /uploads/clipper/dafo.jpg
+    alt: DAFO de Clipper con fortalezas, debilidades, oportunidades y amenazas
+    title: Mi parte · DAFO
   - media: /uploads/clipper/latas.jpg
     alt: Siete latas coleccionables con nombres de lugares canarios, de Tufia a Las Conchas
     title: Colecciona Canarias
@@ -35,6 +41,9 @@ slides:
     alt: Pieza para redes con la lata de Papagayo y la lista de las siete latas, cuatro marcadas
     title: Pieza para redes
     text: El juego de completar la colección invita a buscarlas y compartirlas.
+  - media: /uploads/clipper/internacionalizacion.jpg
+    alt: Posibilidades y acciones de internacionalización de Clipper
+    title: Internacionalización
 tone: navy
 featured: false
 order: 7
