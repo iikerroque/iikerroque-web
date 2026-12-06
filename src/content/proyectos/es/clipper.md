@@ -24,6 +24,17 @@ process:
 results:
   - Calificación de 9 sobre 10
 learnings: Un análisis es tan bueno como sus fuentes. Los porcentajes de mercado que encontramos en internet no tenían una fuente sólida, así que hoy los respaldaría con informes de consumo o una encuesta propia antes de decidir nada.
+cover: /uploads/clipper/portada.jpg
+coverAlt: Siete latas de la colección Canarias en fila sobre fondo rosa, junto al título Clipper
+slides:
+  - media: /uploads/clipper/latas.jpg
+    alt: Siete latas coleccionables con nombres de lugares canarios, de Tufia a Las Conchas
+    title: Colecciona Canarias
+    text: Mi idea, llevada a lugares de las islas. Siete latas, siete rincones.
+  - media: /uploads/clipper/cual-te-falta.jpg
+    alt: Pieza para redes con la lata de Papagayo y la lista de las siete latas, cuatro marcadas
+    title: Pieza para redes
+    text: El juego de completar la colección invita a buscarlas y compartirlas.
 tone: navy
 featured: false
 order: 7
@@ -31,7 +42,7 @@ order: 7
 
 Clipper nació en 1956 en Las Palmas de Gran Canaria y hoy es uno de los símbolos de las islas. En el módulo de Políticas de Marketing, durante el primer año del Grado Superior, elaboramos en equipo un plan de marketing para ayudar a la marca a crecer dentro y fuera de Canarias. **Mi parte fue la responsabilidad social, el análisis del público objetivo y el DAFO. También propuse las latas coleccionables, colaboré en los objetivos y edité el vídeo promocional.**
 
-<div class="note">Proyecto académico, sin relación con Clipper ni con la empresa que la fabrica. Las latas coleccionables se visualizaron con IA como borrador de la idea.</div>
+<div class="note">Proyecto académico, sin relación con Clipper ni con la empresa que la fabrica. En el trabajo, las latas se visualizaron con IA como borrador; las imágenes de esta página son un rediseño gráfico posterior del concepto.</div>
 
 > ¿Cómo crece una marca muy local sin dejar de ser auténtica?
 
