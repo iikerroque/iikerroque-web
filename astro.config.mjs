@@ -14,7 +14,7 @@ export default defineConfig({
   integrations: [
     sitemap({
       // Las páginas privadas para agencias no se publican en el sitemap.
-      filter: (page) => !page.includes('/para/'),
+      filter: (page) => !page.includes('/para/') && !page.includes('/recursos'),
       i18n: { defaultLocale: 'es', locales: { es: 'es-ES', en: 'en-US' } },
     }),
   ],

@@ -5,6 +5,8 @@ import { routes } from '../../i18n/ui';
 
 const r = routes.es;
 const recursos = await getRecursos();
+// Sin recursos publicados, la sección no existe: redirige al inicio.
+if (recursos.length === 0 && !import.meta.env.DEV) return Astro.redirect('/');
 ---
 <BaseLayout title="Recursos" description="Plantillas y guías de Iker Roque para planificar y crear contenido en redes sociales.">
   <section class="container head">

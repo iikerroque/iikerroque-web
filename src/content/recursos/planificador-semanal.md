@@ -12,6 +12,7 @@ includes:
   - Ficha «De un vídeo a cinco piezas» (Short, TikTok, reel, historias y post)
   - Revisión semanal para saber qué funcionó y qué cambiar
 status: disponible
+draft: true # Oculto por ahora. Pon false para volver a mostrar la sección.
 order: 1
 ---
 
