@@ -1,6 +1,6 @@
 ---
 title: Marca personal
-summary: Mi propia marca personal. Identidad visual, portfolio, CV y LinkedIn, y el contenido que creo en TikTok, YouTube e Instagram.
+summary: Mi propia marca personal. Identidad visual, portfolio, CV y LinkedIn, y el contenido que creo en TikTok e Instagram.
 type: personal
 status: en-curso
 role: Dirección creativa y estrategia
@@ -10,7 +10,7 @@ scope:
   - Identidad visual
   - Portfolio web
   - CV y LinkedIn
-  - Contenido en TikTok, YouTube e Instagram
+  - Contenido en TikTok e Instagram
 tools: [Claude, Canva, CapCut]
 challenge: Presentarme ante agencias y marcas como lo que soy, un perfil joven con iniciativa, sin aparentar ser una gran agencia ni inventar resultados.
 process:
@@ -38,7 +38,7 @@ slides:
     alt: El portfolio visto en un móvil
 results: []
 learnings: Una marca personal funciona cuando es coherente en todos los puntos de contacto. Este portfolio es mi primer caso de estudio.
-social: personal,instagram,youtube
+social: personal,instagram
 # Vídeos de TikTok para mostrar en el caso (enlaces completos)
 tiktoks: []
 tone: lavender
@@ -52,13 +52,12 @@ Partí de mis propias referencias, la paleta y el tono, y la apliqué a todo: la
 
 ## Mi contenido en redes
 
-Mi marca personal no es solo una identidad visual: también es lo que publico. Cada red tiene su papel, y todo sale del mismo sitio: mi vlog semanal.
+Mi marca personal no es solo una identidad visual: también es lo que publico. Cada red tiene su papel.
 
-- **YouTube · vlog semanal, todos los lunes.** Es el centro de mi contenido. Cada semana subo un vlog, y de cada vlog saco clips para Shorts.
-- **TikTok · clips y lifestyle.** Clips de mis vlogs y contenido de estilo de vida, con una edición muy mía y sin dejar atrás mi humor.
+- **TikTok · clips y lifestyle.** Contenido de estilo de vida, con una edición muy mía y sin dejar atrás mi humor.
 - **Instagram · reels, historias y posts.** Reels, mucha actividad en historias para el día a día y, como mínimo, un post al mes.
 
-De un mismo vlog salen piezas para cada plataforma, adaptadas a su formato y a cómo se consume allí. Es la misma lógica que aplicaría con una marca: una idea central y varios formatos.
+De una misma idea salen piezas para cada plataforma, adaptadas a su formato y a cómo se consume allí. Es la misma lógica que aplicaría con una marca: una idea central y varios formatos.
 
 ## Lo que dicen mis datos
 
@@ -81,6 +80,6 @@ Mido lo que publico igual que lo haría con una marca. Estas son mis estadístic
 
 ### Qué saco de esto
 
-- **En Instagram**, las historias funcionan muy bien con quien ya me sigue, pero para llegar a gente nueva me faltan formatos que se compartan más. Por eso mi plan suma reels con clips de mis vlogs.
+- **En Instagram**, las historias funcionan muy bien con quien ya me sigue, pero para llegar a gente nueva me faltan formatos que se compartan más. Por eso mi plan suma reels.
 - **En TikTok**, mis vídeos se siguen encontrando por búsqueda aunque no publique: el contenido dura más allá del primer día. Al volver a publicar con constancia, el objetivo es recuperar el tráfico de «Para ti», que es el que trae alcance nuevo.
-- **Cada red me conecta con un público distinto**, así que adapto el mismo vlog a cada una y publico cuando ese público está más activo.
+- **Cada red me conecta con un público distinto**, así que adapto la misma idea a cada una y publico cuando ese público está más activo.
