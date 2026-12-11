@@ -14,8 +14,8 @@ const year = new Date().getFullYear();
   <div class="container">
     <div class="cta">
       <p class="label lav">{t('footer.lead')}</p>
-      <a href={r.contact} class="big">
-        <span>{t('footer.cta')}</span><span class="big-dot" aria-hidden="true"></span>
+      <a href={r.contact} class="big" data-magnet data-cursor="Escríbeme" aria-label={t('footer.cta')}>
+        <span class="word" aria-hidden="true">{[...t('footer.cta')].map((ch, i) => <span class="ch" style={`--k:${i}`}>{ch}</span>)}</span><span class="big-dot" aria-hidden="true"></span>
       </a>
       <a href={`mailto:${perfil.email}`} class="mail link">{perfil.email}</a>
     </div>
@@ -34,6 +34,24 @@ const year = new Date().getFullYear();
   </div>
 </footer>
 
+<script>
+  // «¿Hablamos?» magnético: se acerca un poco al ratón.
+  function initMagnet() {
+    if (!matchMedia('(pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    document.querySelectorAll<HTMLElement>('[data-magnet]:not([data-ready])').forEach((el) => {
+      el.dataset.ready = '1';
+      el.addEventListener('pointermove', (e) => {
+        const b = el.getBoundingClientRect();
+        const dx = (e.clientX - (b.left + b.width / 2)) / b.width;
+        const dy = (e.clientY - (b.top + b.height / 2)) / b.height;
+        el.style.transform = `translate(${(dx * 28).toFixed(1)}px, ${(dy * 18).toFixed(1)}px)`;
+      });
+      el.addEventListener('pointerleave', () => { el.style.transform = ''; });
+    });
+  }
+  document.addEventListener('astro:page-load', initMagnet);
+</script>
+
 <style>
   .site-footer { background: var(--navy); color: var(--paper); margin-top: var(--section); }
   .cta { padding-block: clamp(4rem, 10vw, 9rem) clamp(3rem, 6vw, 5rem); }
@@ -48,6 +66,11 @@ const year = new Date().getFullYear();
     width: 0.16em; height: 0.16em; border-radius: 50%; background: var(--violet);
     margin-left: 0.04em; transition: transform 0.6s var(--ease), background 0.3s;
   }
+  .big { transition: color 0.4s var(--ease), transform 0.6s var(--ease); }
+  .word { display: inline-flex; }
+  .ch { display: inline-block; white-space: pre; transition: transform 0.55s var(--ease); transition-delay: calc(var(--k) * 0.03s); }
+  .big:hover .ch { transform: translateY(-0.05em); }
+  .big:hover .ch:nth-child(even) { transform: translateY(0.03em); }
   .big:hover { color: var(--lavender); }
   .big:hover .big-dot { transform: translateX(0.12em); background: var(--lavender); }
   .mail { display: table; font-size: var(--step-2); letter-spacing: -0.03em; }

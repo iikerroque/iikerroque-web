@@ -57,5 +57,62 @@
   "photo": "/uploads/fotos/iker-escalera-4x5.jpg",
   "video": "",
   "photoHome": "/uploads/fotos/iker-retiro-4x5.jpg",
-  "photoHomeAlt": "Iker Roque en el parque del Retiro, Madrid"
+  "photoHomeAlt": "Iker Roque en el parque del Retiro, Madrid",
+  "services": [
+    {
+      "title": "Contenido",
+      "text": "Ideas, guion y edición de vídeo corto, con ritmo y humor propios.",
+      "tags": [
+        "TikTok",
+        "Reels",
+        "Edición"
+      ],
+      "example": "marca-personal",
+      "exampleLabel": "Marca personal"
+    },
+    {
+      "title": "Social media",
+      "text": "Estrategia por plataforma, calendario de publicación y lectura de datos para decidir qué funciona.",
+      "tags": [
+        "Estrategia",
+        "Calendario",
+        "Métricas"
+      ],
+      "example": "marca-personal",
+      "exampleLabel": "Mis datos"
+    },
+    {
+      "title": "Branding",
+      "text": "Naming, identidad visual y concepto de marca, de la primera idea a las aplicaciones.",
+      "tags": [
+        "Naming",
+        "Identidad",
+        "Packaging"
+      ],
+      "example": "sahara-festival",
+      "exampleLabel": "Sahara Festival"
+    },
+    {
+      "title": "Estrategia",
+      "text": "Planes de marketing, público objetivo, DAFO y propuestas de valor con los pies en la tierra.",
+      "tags": [
+        "Plan de marketing",
+        "DAFO",
+        "4P"
+      ],
+      "example": "clipper",
+      "exampleLabel": "Clipper"
+    },
+    {
+      "title": "IA aplicada",
+      "text": "Uso la IA para visualizar ideas y trabajar más rápido, sin dejar que decida por mí.",
+      "tags": [
+        "Claude",
+        "Imagen con IA",
+        "Automatización"
+      ],
+      "example": "beach-sunset",
+      "exampleLabel": "Beach Sunset"
+    }
+  ]
 }

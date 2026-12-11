@@ -19,7 +19,9 @@
     const pt = el.querySelector<HTMLElement>('.pt')!;
     let x = -100, y = -100, rx = -100, ry = -100;
     const loop = () => {
-      rx += (x - rx) * 0.2; ry += (y - ry) * 0.2;
+      // Sobre un enlace el aro se pega al puntero, para que punto y aro no se separen.
+      const k = el.classList.contains('hover') ? 0.5 : 0.28;
+      rx += (x - rx) * k; ry += (y - ry) * k;
       ring.style.transform = `translate3d(${rx}px, ${ry}px, 0)`;
       requestAnimationFrame(loop);
     };
@@ -61,7 +63,7 @@
     transition: width 0.35s var(--ease), height 0.35s var(--ease), margin 0.35s var(--ease), background 0.3s, box-shadow 0.3s;
   }
   .hover .ring { width: 56px; height: 56px; margin: -28px 0 0 -28px; background: rgb(105 85 232 / 0.12); box-shadow: inset 0 0 0 1.5px rgb(105 85 232 / 0.6); }
-  .hover .pt { scale: 0.6; }
+  .hover .pt { opacity: 0; }
   .label .ring { width: 74px; height: 74px; margin: -37px 0 0 -37px; background: var(--violet); box-shadow: none; }
   .label .pt { opacity: 0; }
   .txt { color: #fff; font-size: 0.8rem; font-weight: 600; letter-spacing: -0.01em; opacity: 0; transition: opacity 0.2s; }

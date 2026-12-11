@@ -1,0 +1,128 @@
+---
+/**
+ * «Qué hago»: tarjetas colgadas de un hilo. Se balancean solas y, al pasar el ratón,
+ * oscilan según la velocidad del movimiento (muelle amortiguado).
+ * Datos en src/data/perfil.json → services (editable desde Pages CMS).
+ */
+import perfil from '../data/perfil.json';
+import { routes } from '../i18n/ui';
+
+const services = perfil.services ?? [];
+const tones = ['navy', 'paper', 'violet', 'lavender', 'ink'];
+const n = services.length;
+// Altura del hilo (px) sobre el centro de cada tarjeta. El hilo es la curva del SVG:
+// va de -2 % a 102 % del ancho y mide 110 px de alto → y = 6,6 + 246,4·f·(1−f).
+const ropeY = (i: number) => {
+  const f = ((i + 0.5) / n * 100 + 2) / 104;
+  return 6.6 + 246.4 * f * (1 - f);
+};
+---
+{n > 0 && (
+  <div class="hang" data-hang>
+    <svg class="rope" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 6 Q500 118 1000 6" />
+    </svg>
+    <ul class="cards" role="list">
+      {services.map((s, i) => (
+        <li class="slot" style={`--ry:${ropeY(i).toFixed(1)}px;--i:${i}`}>
+          <span class="thread" aria-hidden="true"></span>
+          <article class:list={['card', tones[i % tones.length]]} data-swing>
+            <span class="pin" aria-hidden="true"></span>
+            <span class="n">{String(i + 1).padStart(2, '0')}</span>
+            <h3 class="t">{s.title}</h3>
+            <p class="x">{s.text}</p>
+            <ul class="tags" role="list">{s.tags.map((t) => <li>{t}</li>)}</ul>
+            {s.example && (
+              <a class="ex" href={`${routes.es.projects}/${s.example}`} data-cursor="Ver">
+                {s.exampleLabel ?? 'Ver ejemplo'} <span aria-hidden="true">→</span>
+              </a>
+            )}
+          </article>
+        </li>
+      ))}
+    </ul>
+  </div>
+)}
+
+<script>
+  function initHang() {
+    const root = document.querySelector<HTMLElement>('[data-hang]');
+    if (!root || root.dataset.ready) return;
+    root.dataset.ready = '1';
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    type S = { el: HTMLElement; a: number; v: number };
+    const items: S[] = [...root.querySelectorAll<HTMLElement>('[data-swing]')].map((el) => ({ el, a: 0, v: 0 }));
+    let raf = 0;
+    const tick = () => {
+      let moving = false;
+      items.forEach((s) => {
+        s.v += -s.a * 0.035; // muelle
+        s.v *= 0.94; // amortiguación
+        s.a += s.v;
+        if (Math.abs(s.a) > 0.02 || Math.abs(s.v) > 0.02) moving = true;
+        s.el.style.setProperty('--swing', `${s.a.toFixed(2)}deg`);
+      });
+      raf = moving ? requestAnimationFrame(tick) : 0;
+    };
+    items.forEach((s) => {
+      s.el.addEventListener('pointermove', (e) => {
+        if (e.pointerType !== 'mouse') return;
+        s.v += Math.max(-1.2, Math.min(1.2, e.movementX * 0.06));
+        if (!raf) raf = requestAnimationFrame(tick);
+      });
+      s.el.addEventListener('pointerenter', (e) => {
+        s.v += (e.movementX >= 0 ? 1 : -1) * 0.9;
+        if (!raf) raf = requestAnimationFrame(tick);
+      });
+    });
+  }
+  document.addEventListener('astro:page-load', initHang);
+</script>
+
+<style>
+  .hang { position: relative; padding-top: 1rem; }
+  .rope { position: absolute; left: -2%; width: 104%; top: 0; height: 110px; overflow: visible; }
+  .rope path { fill: none; stroke: var(--navy); stroke-width: 1.5; vector-effect: non-scaling-stroke; opacity: 0.35; }
+  .cards { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(var(--cols, 5), 1fr); gap: clamp(0.75rem, 1.6vw, 1.5rem); }
+  .slot { position: relative; padding-top: calc(var(--ry) + 24px); }
+  .thread { position: absolute; left: 50%; top: var(--ry); height: 24px; width: 1.5px; margin-left: -0.75px; background: rgb(23 37 84 / 0.35); }
+  .card {
+    position: relative; display: flex; flex-direction: column; gap: 0.9rem; min-height: 22rem;
+    padding: 1.6rem 1.4rem 1.4rem; border-radius: 14px;
+    transform-origin: 50% -26px; transform: rotate(calc(var(--swing, 0deg) + var(--idle, 0deg)));
+    animation: idle 6s ease-in-out infinite; animation-delay: calc(var(--i) * -1.1s);
+    box-shadow: 0 26px 50px -30px rgb(23 37 84 / 0.6);
+    transition: box-shadow 0.4s, translate 0.5s var(--ease);
+  }
+  .card:hover { translate: 0 -6px; box-shadow: 0 40px 70px -34px rgb(23 37 84 / 0.7); }
+  @property --idle { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+  @keyframes idle { 0%, 100% { --idle: -1.2deg; } 50% { --idle: 1.2deg; } }
+  .pin { position: absolute; top: -5px; left: 50%; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: var(--violet); box-shadow: 0 0 0 3px var(--paper); }
+  .n { font-family: var(--font-mono, ui-monospace, monospace); font-size: 0.78rem; letter-spacing: 0.14em; opacity: 0.7; }
+  .t { font-size: var(--step-2); font-weight: 600; letter-spacing: -0.04em; line-height: 1; }
+  .x { font-size: 0.98rem; line-height: 1.45; opacity: 0.9; }
+  .tags { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: auto; }
+  .tags li { font-size: 0.75rem; padding: 0.25rem 0.6rem; border-radius: 999px; box-shadow: inset 0 0 0 1px currentColor; opacity: 0.75; }
+  .ex { font-weight: 600; font-size: 0.92rem; display: inline-flex; gap: 0.35rem; width: fit-content; border-bottom: 1px solid currentColor; padding-bottom: 2px; }
+  .ex span { transition: transform 0.35s var(--ease); }
+  .ex:hover span { transform: translateX(4px); }
+
+  .navy { background: var(--navy); color: var(--paper); }
+  .paper { background: var(--white); color: var(--navy); box-shadow: 0 26px 50px -30px rgb(23 37 84 / 0.45), inset 0 0 0 1px var(--line); }
+  .violet { background: var(--violet); color: var(--white); }
+  .violet .pin { background: var(--navy); }
+  .lavender { background: var(--lavender); color: var(--navy); }
+  .ink { background: var(--ink); color: var(--paper); }
+
+  @media (max-width: 1100px) {
+    .hang { margin-inline: calc(var(--gutter, 1rem) * -1); }
+    .rope { display: none; }
+    .cards { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; padding: 0 var(--gutter, 1rem) 2.5rem; scrollbar-width: none; }
+    .cards::-webkit-scrollbar { display: none; }
+    .slot { flex: 0 0 min(78vw, 300px); scroll-snap-align: center; padding-top: 30px; }
+    .slot::before { content: ""; position: absolute; left: -1.5rem; right: -1.5rem; top: 6px; height: 1.5px; background: rgb(23 37 84 / 0.25); }
+    .thread { top: 6px; height: 24px; }
+    .card { min-height: 20rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { .card { animation: none; } }
+</style>

@@ -203,6 +203,16 @@ content:
           - { name: youtube, label: YouTube (URL), type: string }
           - { name: x, label: X (URL), type: string }
       - { name: specialties, label: Especialidades, type: string, list: true }
+      - name: services
+        label: Qué hago (tarjetas de la portada)
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Título, type: string }
+          - { name: text, label: Texto, type: text }
+          - { name: tags, label: Etiquetas, type: string, list: true }
+          - { name: example, label: Proyecto de ejemplo (nombre del archivo sin .md), type: string }
+          - { name: exampleLabel, label: Texto del enlace al ejemplo, type: string }
       - name: approach
         label: Cómo trabajo
         type: object
