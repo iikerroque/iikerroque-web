@@ -1,0 +1,124 @@
+---
+/**
+ * Portadas de proyectos flotando junto al titular de la portada.
+ * Se mueven solas, con el ratón (paralaje) y con el scroll. Sin movimiento si el
+ * visitante lo tiene desactivado (prefers-reduced-motion).
+ */
+import fs from 'node:fs';
+import { getProjects, slugOf } from '../lib/content';
+import { routes } from '../i18n/ui';
+
+const projects = (await getProjects('es')).filter((p) => p.data.cover);
+const thumb = (src: string) => {
+  const sm = src.replace(/portada\.jpg$/, 'portada-sm.jpg');
+  return sm !== src && fs.existsSync(`public${sm}`) ? sm : src;
+};
+// Posición, tamaño, giro y profundidad de cada tarjeta (en orden de proyectos).
+const layout = [
+  { x: 66, y: 9, w: 11.5, r: -6, d: 1.0 },
+  { x: 82, y: 17, w: 10, r: 7, d: 0.6 },
+  { x: 72, y: 43, w: 9, r: 4, d: 1.4 },
+  { x: 87, y: 49, w: 8.5, r: -8, d: 0.8 },
+  { x: 80, y: 71, w: 8.5, r: 5, d: 1.2 },
+  { x: 56, y: 6, w: 8, r: 10, d: 0.5 },
+  { x: 93, y: 30, w: 6.5, r: -4, d: 0.9 },
+];
+const cards = projects.slice(0, layout.length).map((p, i) => ({
+  href: `${routes.es.projects}/${slugOf(p.id)}`,
+  src: thumb(p.data.cover!),
+  title: p.data.title,
+  ...layout[i],
+}));
+---
+<div class="float" data-float aria-label="Algunos de mis proyectos">
+  {cards.map((c, i) => (
+    <a
+      class="card"
+      href={c.href}
+      data-depth={c.d}
+      data-cursor="Ver"
+      style={`--x:${c.x}%;--y:${c.y}%;--w:${c.w}%;--r:${c.r}deg;--i:${i};--dur:${7 + (i % 3) * 1.6}s`}
+    >
+      <span class="inner">
+        <img src={c.src} alt="" loading="eager" decoding="async" width="480" height="600" />
+        <span class="name">{c.title}</span>
+      </span>
+      <span class="sr-only">Ver proyecto {c.title}</span>
+    </a>
+  ))}
+</div>
+
+<script>
+  function initFloat() {
+    const root = document.querySelector<HTMLElement>('[data-float]');
+    if (!root || root.dataset.ready) return;
+    root.dataset.ready = '1';
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const cards = [...root.querySelectorAll<HTMLElement>('.card')];
+    let mx = 0, my = 0, cx = 0, cy = 0, raf = 0;
+    const fine = matchMedia('(pointer: fine)').matches;
+    const onMove = (e: PointerEvent) => {
+      mx = e.clientX / innerWidth - 0.5;
+      my = e.clientY / innerHeight - 0.5;
+      if (!raf) raf = requestAnimationFrame(tick);
+    };
+    const tick = () => {
+      cx += (mx - cx) * 0.08;
+      cy += (my - cy) * 0.08;
+      const sy = Math.min(scrollY, innerHeight);
+      cards.forEach((c) => {
+        const d = Number(c.dataset.depth) || 1;
+        c.style.setProperty('--px', `${(-cx * 46 * d).toFixed(2)}px`);
+        c.style.setProperty('--py', `${(-cy * 34 * d - sy * 0.18 * d).toFixed(2)}px`);
+      });
+      raf = Math.abs(mx - cx) + Math.abs(my - cy) > 0.001 ? requestAnimationFrame(tick) : 0;
+    };
+    if (fine) addEventListener('pointermove', onMove, { passive: true });
+    addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(tick); }, { passive: true });
+    document.addEventListener('astro:before-swap', () => removeEventListener('pointermove', onMove), { once: true });
+  }
+  document.addEventListener('astro:page-load', initFloat);
+</script>
+
+<style>
+  .float { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
+  .card {
+    position: absolute; left: var(--x); top: var(--y); width: var(--w); min-width: 96px;
+    pointer-events: auto;
+    transform: translate3d(var(--px, 0), var(--py, 0), 0) rotate(var(--r));
+    opacity: 0; animation: in 0.9s var(--ease) forwards; animation-delay: calc(0.5s + var(--i) * 0.09s);
+  }
+  .inner {
+    display: block; position: relative; aspect-ratio: 4 / 5; border-radius: 10px; overflow: hidden; background: var(--navy);
+    box-shadow: 0 24px 48px -22px rgb(23 37 84 / 0.55), 0 0 0 1px rgb(23 37 84 / 0.06);
+    animation: bob var(--dur) ease-in-out infinite; animation-delay: calc(var(--i) * -1.3s);
+    transition: transform 0.5s var(--ease), box-shadow 0.4s;
+  }
+  .inner img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .name {
+    position: absolute; left: 0.5rem; right: 0.5rem; bottom: 0.5rem; padding: 0.3rem 0.55rem; border-radius: 999px;
+    background: rgb(255 255 255 / 0.92); color: var(--navy); font-size: 0.75rem; font-weight: 600; letter-spacing: -0.01em;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: center;
+    opacity: 0; transform: translateY(6px); transition: opacity 0.3s, transform 0.4s var(--ease);
+  }
+  .card:hover .inner, .card:focus-visible .inner { transform: scale(1.06) rotate(calc(var(--r) * -0.5)); box-shadow: 0 34px 60px -24px rgb(105 85 232 / 0.6); }
+  .card:hover .name, .card:focus-visible .name { opacity: 1; transform: none; }
+  .card:hover { z-index: 2; }
+  @keyframes in { from { opacity: 0; translate: 0 30px; } to { opacity: 1; translate: 0 0; } }
+  @keyframes bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -12px; } }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  /* Móvil y tableta: fila de tarjetas bajo el titular */
+  @media (max-width: 900px) {
+    .float { position: relative; inset: auto; height: 210px; margin-block: 1.5rem 0.5rem; }
+    .card { top: auto; bottom: 0; width: 120px; min-width: 0; }
+    .card:nth-child(1) { left: 0%; --r: -7deg; }
+    .card:nth-child(2) { left: 22%; bottom: 30px; --r: 5deg; }
+    .card:nth-child(3) { left: 44%; --r: -3deg; }
+    .card:nth-child(4) { left: 66%; bottom: 24px; --r: 8deg; }
+    .card:nth-child(n + 5) { display: none; }
+    .name { display: none; }
+  }
+  @media (max-width: 480px) { .card { width: 31%; } .card:nth-child(2) { left: 23%; } .card:nth-child(3) { left: 46%; } .card:nth-child(4) { left: 69%; } }
+  @media (prefers-reduced-motion: reduce) { .card, .inner { animation: none; opacity: 1; } }
+</style>

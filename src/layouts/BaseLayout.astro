@@ -5,6 +5,7 @@ import '@fontsource/ibm-plex-mono/400.css';
 import '@fontsource/ibm-plex-mono/500.css';
 import '../styles/global.css';
 import { ClientRouter } from 'astro:transitions';
+import Cursor from '../components/Cursor.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import perfil from '../data/perfil.json';
@@ -89,6 +90,7 @@ const person = {
       <slot />
     </main>
     <Footer />
+    <Cursor transition:persist />
 
     <script>
       // Aparición suave de elementos al hacer scroll

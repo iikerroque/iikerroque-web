@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import SocialStats from '../components/SocialStats.astro';
+import HeroFloat from '../components/HeroFloat.astro';
 import perfil from '../data/perfil.json';
 import { getProjects, getIdeas, slugOf, formatDate } from '../lib/content';
 import { routes } from '../i18n/ui';
@@ -25,6 +26,8 @@ const indexOf = (id: string) => projects.findIndex((p) => p.id === id) + 1;
       <span class="line" data-reveal style="--i:3">que pasan</span>
       <span class="line indent-2" data-reveal style="--i:4">a la acción<span class="title-dot" aria-hidden="true"></span></span>
     </h1>
+
+    <HeroFloat />
 
     <div class="hero-foot">
       <div class="hero-intro">
@@ -162,7 +165,9 @@ const indexOf = (id: string) => projects.findIndex((p) => p.id === id) + 1;
 
 <style>
   /* Hero */
-  .hero { padding-top: clamp(2.5rem, 6vw, 5rem); }
+  .hero { padding-top: clamp(2.5rem, 6vw, 5rem); position: relative; }
+  .hero-top, .hero-title, .hero-foot { position: relative; z-index: 1; }
+  .hero-title { pointer-events: none; }
   .hero-top { display: flex; justify-content: space-between; gap: 1rem; margin-bottom: clamp(2rem, 5vw, 4rem); }
   .pulse { width: 7px; height: 7px; animation: pulse 2.4s var(--ease) infinite; }
   @keyframes pulse { 0%, 100% { box-shadow: 0 0 0 0 rgb(105 85 232 / 0.5); } 50% { box-shadow: 0 0 0 7px rgb(105 85 232 / 0); } }
