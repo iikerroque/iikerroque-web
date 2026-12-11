@@ -4,6 +4,7 @@ import ProjectCard from '../components/ProjectCard.astro';
 import SocialStats from '../components/SocialStats.astro';
 import HeroFloat from '../components/HeroFloat.astro';
 import Services from '../components/Services.astro';
+import Mosaic from '../components/Mosaic.astro';
 import perfil from '../data/perfil.json';
 import { getProjects, getIdeas, slugOf, formatDate } from '../lib/content';
 import { routes } from '../i18n/ui';
@@ -94,6 +95,17 @@ const indexOf = (id: string) => projects.findIndex((p) => p.id === id) + 1;
       <p class="label redes-sub">Euroverse · <a class="link" href="/proyectos/euroverse">ver proyecto</a></p>
       <SocialStats ids={['euroverse', 'euroverse-x']} />
     </div>}
+  </section>
+
+  <!-- MOSAICO -->
+  <section class="mosaic-sec" aria-labelledby="mosaic-title">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <h2 id="mosaic-title" class="label" style="color:var(--ink)">Todo mi trabajo, de un vistazo</h2>
+        <a href={r.projects} class="label link">Ver proyectos</a>
+      </div>
+    </div>
+    <Mosaic />
   </section>
 
   <!-- PROPUESTA DE VALOR -->
@@ -215,6 +227,7 @@ const indexOf = (id: string) => projects.findIndex((p) => p.id === id) + 1;
   .f-3 { grid-column: 8 / span 5; margin-top: clamp(4rem, 12vw, 10rem); }
 
   .redes { padding-bottom: var(--section); }
+  .mosaic-sec { padding-bottom: var(--section); }
   .redes-group + .redes-group { margin-top: clamp(2rem, 4vw, 3rem); }
   .redes-sub { margin-bottom: 1rem; color: var(--violet); }
   .hero-intro { display: flex; gap: 2rem; align-items: flex-end; flex-wrap: wrap; }
