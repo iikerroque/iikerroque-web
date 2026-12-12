@@ -64,7 +64,7 @@ export const ui = {
     'project.link': 'Visitar proyecto',
     'filter.all': 'Todos',
     'footer.cta': '¿Hablamos?',
-    'footer.lead': 'Abierto a oportunidades en agencias de marketing.',
+    'footer.lead': 'Disponible para proyectos y equipos de marketing.',
     'footer.rights': 'Todos los derechos reservados.',
     'contact.copy': 'Copiar email',
     'contact.copied': 'Copiado',
