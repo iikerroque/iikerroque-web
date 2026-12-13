@@ -63,13 +63,13 @@ De una misma idea salen piezas para cada plataforma, adaptadas a su formato y a 
 
 Mido lo que publico igual que lo haría con una marca. Estas son mis estadísticas reales de diciembre de 2026.
 
-### Instagram · últimos 30 días (4 nov – 3 dic)
+### Instagram · últimos 30 días (13 nov – 12 dic, datos de Metricool)
 
-- **12.681 visualizaciones**, un 18,4 % más que en los 30 días anteriores, y **1390 cuentas alcanzadas**.
-- **2283 visualizaciones de personas que no me siguen**, un 19,2 % más.
-- Las **historias** generan casi todo: unas 12.000 visualizaciones, frente a 701 de las publicaciones. Todavía no he subido reels.
-- Mi público está sobre todo en **España (75,1 %)**, habla **español (90,3 %)** y el grupo más grande tiene **entre 18 y 24 años (38 %)**.
-- Mis seguidores están más activos **los sábados y domingos por la noche**.
+- **12.860 visualizaciones** y un **alcance medio de 152 cuentas al día**.
+- **2793 visualizaciones de personas que no me siguen**, frente a unas 10.070 de seguidores.
+- Las **historias** generan casi todas las interacciones: 247, frente a 3 en publicaciones. Todavía no he subido reels.
+- Mi público está sobre todo en **España**, con **Las Palmas de Gran Canaria** como primera ciudad (15,3 %), y la mayoría tiene **entre 18 y 34 años**; el grupo más grande es el de 25 a 34.
+- En el periodo cerré con **1581 seguidores**: entraron 43 y salieron 132. Con historias llego bien a quien ya me sigue, pero no estoy captando gente nueva.
 
 ### TikTok · últimos 28 días (5 nov – 2 dic), sin publicar nada nuevo
 
