@@ -14,13 +14,14 @@
       "updated": "2026-12-12",
       "extra": [
         {
-          "value": 1900,
-          "display": "1,9 mil",
-          "label": "visualizaciones en 7 días"
+          "value": 9000,
+          "display": "9 mil",
+          "label": "visualizaciones en 28 días"
         },
         {
-          "value": 824,
-          "label": "espectadores nuevos en 7 días"
+          "value": 6400,
+          "display": "6,4 mil",
+          "label": "espectadores en 28 días"
         }
       ]
     },
