@@ -1,11 +1,11 @@
 ---
 title: "Colecciona Canarias: de la lata con tu nombre a la lata con tu playa"
 description: Cómo adapté la idea de las latas con nombres propios a Clipper, por qué los lugares funcionan mejor que los nombres y qué validaría antes de lanzarla.
-date: 2026-12-13
+date: 2026-12-15
 tags: [Branding, Estrategia, Canarias]
 cover: /uploads/clipper/latas.jpg
 coverAlt: Siete latas de Clipper con nombres de lugares canarios, de Tufia a Las Conchas
-draft: false
+draft: true
 ---
 
 En el primer año del Grado Superior hicimos en equipo un plan de marketing para Clipper, el refresco canario de toda la vida. Además de mis partes (responsabilidad social, público objetivo y DAFO), propuse la idea que más me gustó del trabajo: **latas coleccionables con lugares de Canarias**.
