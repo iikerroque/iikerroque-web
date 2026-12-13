@@ -13,7 +13,7 @@ const year = new Date().getFullYear();
 <footer class="site-footer">
   <div class="container">
     <div class="cta">
-      <p class="label lav">{t('footer.lead')}</p>
+      {t('footer.lead') && <p class="label lav">{t('footer.lead')}</p>}
       <a href={r.contact} class="big" data-magnet data-cursor="Escríbeme" aria-label={t('footer.cta')}>
         <span class="word" aria-hidden="true">{[...t('footer.cta')].map((ch, i) => <span class="ch" style={`--k:${i}`}>{ch}</span>)}</span><span class="big-dot" aria-hidden="true"></span>
       </a>

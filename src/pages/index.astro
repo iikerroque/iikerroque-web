@@ -17,9 +17,11 @@ const indexOf = (id: string) => projects.findIndex((p) => p.id === id) + 1;
 <BaseLayout>
   <!-- HERO -->
   <section class="hero container">
-    <div class="hero-top" data-reveal>
-      <span class="label"><span class="dot pulse" aria-hidden="true"></span>&nbsp; {perfil.availability}</span>
-    </div>
+    {perfil.availability && (
+      <div class="hero-top" data-reveal>
+        <span class="label"><span class="dot pulse" aria-hidden="true"></span>&nbsp; {perfil.availability}</span>
+      </div>
+    )}
 
     <h1 class="display hero-title">
       <span class="line" data-reveal style="--i:1">Contenido,</span>

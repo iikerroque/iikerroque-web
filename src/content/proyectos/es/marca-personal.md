@@ -52,7 +52,7 @@ Partí de mis propias referencias, la paleta y el tono, y la apliqué a todo: la
 
 ## Mi contenido en redes
 
-Mi marca personal no es solo una identidad visual: también es lo que publico. Cada red tiene su papel.
+Mi marca personal no es solo una identidad visual: también es lo que publico. **Ahora mismo estoy en fase de planificación**: definiendo líneas de contenido, formatos y calendario a partir de mis estadísticas, antes de volver a publicar con constancia. Este es el papel de cada red:
 
 - **TikTok · clips y lifestyle.** Contenido de estilo de vida, con una edición muy mía y sin dejar atrás mi humor.
 - **Instagram · reels, historias y posts.** Reels, mucha actividad en historias para el día a día y, como mínimo, un post al mes.
