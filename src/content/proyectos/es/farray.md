@@ -45,7 +45,7 @@ featured: false
 order: 5
 ---
 
-<div class="note"><strong>Estado del proyecto: concepto en desarrollo.</strong> Farray no está abierto ni ha operado. No hay local, inversión, licencias, aforo, equipo ni resultados. Horarios, precios y soluciones de espacio son propuestas pendientes de validar con técnicos y administraciones.</div>
+<div class="note"><strong>Estado del proyecto: proyecto académico finalizado.</strong> Farray no está abierto ni ha operado. No hay local, inversión, licencias, aforo, equipo ni resultados. Horarios, precios y soluciones de espacio son propuestas pendientes de validar con técnicos y administraciones.</div>
 
 Farray es el concepto de un establecimiento híbrido que combina restaurante y discoteca bajo una única marca, en el sur de Gran Canaria. La idea es que el cliente pueda ir de día a desayunar, tomar un café o un matcha, comer o cenar, y volver, o seguir, por la noche en la discoteca.
 
