@@ -1,7 +1,7 @@
 ---
 title: "Farray: cómo hacer que una marca funcione de día y de noche"
 description: El nombre de mi abuela, una hamburguesería que se convierte en discoteca y tres decisiones de marca para que todo encaje.
-date: 2026-12-19
+date: 2026-12-21
 tags: [Branding, Restauración, Proyectos]
 cover: /uploads/farray/identidad.jpg
 coverAlt: Isotipo F, logotipo FARRAY con el descriptor Food, Drinks, Nightlife y paleta de color
