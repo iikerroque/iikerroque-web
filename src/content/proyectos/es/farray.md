@@ -1,9 +1,9 @@
 ---
 title: Farray
 summary: "Restaurant & Nightlife Concept: una marca híbrida de restauración y ocio nocturno en el sur de Gran Canaria, que conecta una hamburguesería casual-premium de día con una discoteca de noche."
-type: conceptual
+type: academico
 status: en-desarrollo
-year: Concepto · 2026
+year: "2026"
 role: Creador del proyecto · concepto, estrategia, identidad, carta y marketing (proyecto individual)
 skills: [branding, marketing, contenido, ia]
 scope:
@@ -49,7 +49,7 @@ order: 5
 
 Farray es el concepto de un establecimiento híbrido que combina restaurante y discoteca bajo una única marca, en el sur de Gran Canaria. La idea es que el cliente pueda ir de día a desayunar, tomar un café o un matcha, comer o cenar, y volver, o seguir, por la noche en la discoteca.
 
-**Es un proyecto individual: todas las ideas son mías.** El logotipo y las imágenes están generados con IA a partir de esas ideas. La carta la diseñé yo en Canva, aunque muchas de las imágenes de producto que contiene también están creadas con IA.
+**Es un proyecto académico individual: todas las ideas son mías.** El logotipo y las imágenes están generados con IA a partir de esas ideas. La carta la diseñé yo en Canva, aunque muchas de las imágenes de producto que contiene también están creadas con IA.
 
 > Un mismo destino para comer, socializar y salir de fiesta: dos momentos del día conectados por una experiencia de marca coherente.
 
