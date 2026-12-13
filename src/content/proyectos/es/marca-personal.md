@@ -71,12 +71,12 @@ Mido lo que publico igual que lo haría con una marca. Estas son mis estadístic
 - Mi público está sobre todo en **España**, con **Las Palmas de Gran Canaria** como primera ciudad (15,3 %), y la mayoría tiene **entre 18 y 34 años**; el grupo más grande es el de 25 a 34.
 - En el periodo cerré con **1581 seguidores**: entraron 43 y salieron 132. Con historias llego bien a quien ya me sigue, pero no estoy captando gente nueva.
 
-### TikTok · últimos 28 días (5 nov – 2 dic), sin publicar nada nuevo
+### TikTok · últimos 7 días (6 – 12 dic), sin publicar nada nuevo
 
-- Llevo más de un mes sin subir vídeos y aun así mis vídeos anteriores sumaron **unas 9600 visualizaciones** y **unos 6900 espectadores**, de los que **unos 3800 eran nuevos**.
-- **688 me gusta** y **85 veces compartido**.
-- El **45,2 % del tráfico llega desde la búsqueda** y el 41,3 % desde mi perfil; solo el 10 % viene de «Para ti».
-- Mi audiencia en TikTok es distinta a la de Instagram: aquí **el 75 % de quienes me ven son mujeres**, y la mayor actividad es **por la noche, sobre las 21:00**.
+- Mi último vídeo es del 25 de octubre y aun así, en una semana, mis vídeos sumaron **unas 1900 visualizaciones** y **unos 1500 espectadores**, de los que **824 eran nuevos**.
+- **146 me gusta** y **23 veces compartido**.
+- El **52 % del tráfico llega desde la búsqueda** y el 43,7 % desde mi perfil; solo el 1,7 % viene de «Para ti».
+- Mi audiencia en TikTok es distinta a la de Instagram: aquí **el 63 % de mis seguidores son mujeres** y el grupo más grande tiene **entre 18 y 24 años (42,6 %)**, seguido del de 25 a 34 (31,4 %). Están más activos **por la tarde y por la noche**.
 
 ### Qué saco de esto
 
