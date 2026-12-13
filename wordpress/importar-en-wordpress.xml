@@ -1497,12 +1497,12 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"style":{"typography":{"fontSize":"clamp(1.6rem, 0.6rem + 4.5vw, 5rem)","lineHeight":"1.05","fontWeight":"600"},"color":{"text":"#172554"},"spacing":{"margin":{"top":"1rem"}},"elements":{"link":{"color":{"text":"#172554"},"typography":{"textDecoration":"none"},":hover":{"color":{"text":"#6955e8"},"typography":{"textDecoration":"underline"}}}}}} -->
-<p class="has-text-color has-link-color" style="color:#172554;margin-top:1rem;font-size:clamp(1.6rem, 0.6rem + 4.5vw, 5rem);font-weight:600;line-height:1.05"><a href="mailto:ikroquesan@gmail.com">ikroquesan@gmail.com</a></p>
+<p class="has-text-color has-link-color" style="color:#172554;margin-top:1rem;font-size:clamp(1.6rem, 0.6rem + 4.5vw, 5rem);font-weight:600;line-height:1.05"><a href="mailto:iikerroque@gmail.com">iikerroque@gmail.com</a></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:buttons {"style":{"spacing":{"margin":{"top":"var:preset|spacing|40"},"blockGap":"0.75rem"}}} -->
 <div class="wp-block-buttons" style="margin-top:var(--wp--preset--spacing--40)"><!-- wp:button {"style":{"border":{"radius":"999px"},"color":{"background":"#172554","text":"#ffffff"},"spacing":{"padding":{"top":"0.9rem","bottom":"0.9rem","left":"1.5rem","right":"1.5rem"}},"typography":{"fontSize":"0.95rem","fontWeight":"500"}}} -->
-<div class="wp-block-button"><a class="wp-block-button__link has-text-color has-background has-custom-font-size wp-element-button" href="mailto:ikroquesan@gmail.com" style="border-radius:999px;color:#ffffff;background-color:#172554;padding-top:0.9rem;padding-right:1.5rem;padding-bottom:0.9rem;padding-left:1.5rem;font-size:0.95rem;font-weight:500">Escribir email →</a></div>
+<div class="wp-block-button"><a class="wp-block-button__link has-text-color has-background has-custom-font-size wp-element-button" href="mailto:iikerroque@gmail.com" style="border-radius:999px;color:#ffffff;background-color:#172554;padding-top:0.9rem;padding-right:1.5rem;padding-bottom:0.9rem;padding-left:1.5rem;font-size:0.95rem;font-weight:500">Escribir email →</a></div>
 <!-- /wp:button --></div>
 <!-- /wp:buttons --></div>
 <!-- /wp:group -->
@@ -2524,7 +2524,7 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"style":{"typography":{"fontSize":"clamp(1.4rem, 1.1rem + 1.2vw, 2rem)","lineHeight":"1.6"},"color":{"text":"#f8f9fc"},"spacing":{"margin":{"top":"var:preset|spacing|40"}},"elements":{"link":{"color":{"text":"#f8f9fc"},"typography":{"textDecoration":"none"},":hover":{"color":{"text":"#a5b4fc"},"typography":{"textDecoration":"underline"}}}}}} -->
-<p class="has-text-color has-link-color" style="color:#f8f9fc;margin-top:var(--wp--preset--spacing--40);font-size:clamp(1.4rem, 1.1rem + 1.2vw, 2rem);line-height:1.6"><a href="mailto:ikroquesan@gmail.com">ikroquesan@gmail.com</a></p>
+<p class="has-text-color has-link-color" style="color:#f8f9fc;margin-top:var(--wp--preset--spacing--40);font-size:clamp(1.4rem, 1.1rem + 1.2vw, 2rem);line-height:1.6"><a href="mailto:iikerroque@gmail.com">iikerroque@gmail.com</a></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:separator {"className":"is-style-wide","style":{"color":{"background":"#3b4a7a"},"spacing":{"margin":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|40"}}}} -->

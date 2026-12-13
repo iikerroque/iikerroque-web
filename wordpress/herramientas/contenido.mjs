@@ -9,7 +9,7 @@ export const perfil = {
   role: 'Creador de contenido · Marketing',
   intro: 'Soy Iker Roque, creador de contenido con formación en marketing. Me interesa el punto donde se cruzan la comunicación, la tecnología y los proyectos propios.',
   availability: 'Abierto a agencias de marketing y colaboraciones con marcas',
-  email: 'ikroquesan@gmail.com',
+  email: 'iikerroque@gmail.com',
   location: 'Las Palmas de Gran Canaria',
   photo: 'retrato-provisional.jpg',
   photoAlt: 'Retrato de Iker Roque',
