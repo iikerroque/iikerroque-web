@@ -20,10 +20,6 @@
         {
           "name": "Metricool",
           "use": "Planificación editorial, gestión de publicaciones y análisis de redes."
-        },
-        {
-          "name": "Google Analytics 4",
-          "use": "Análisis de tráfico y comportamiento de usuarios."
         }
       ]
     },
@@ -46,15 +42,6 @@
         {
           "name": "Claude",
           "use": "Investigación, análisis documental y apoyo en el desarrollo de proyectos."
-        }
-      ]
-    },
-    {
-      "name": "Publicidad digital",
-      "tools": [
-        {
-          "name": "Google Ads",
-          "use": "Planificación y análisis de campañas de publicidad digital."
         }
       ]
     }
