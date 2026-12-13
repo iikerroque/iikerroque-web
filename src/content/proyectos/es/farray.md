@@ -2,7 +2,7 @@
 title: Farray
 summary: "Restaurant & Nightlife Concept: una marca híbrida de restauración y ocio nocturno en el sur de Gran Canaria, que conecta una hamburguesería casual-premium de día con una discoteca de noche."
 type: academico
-status: en-desarrollo
+status: finalizado
 year: "2026"
 role: Creador del proyecto · concepto, estrategia, identidad, carta y marketing (proyecto individual)
 skills: [branding, marketing, contenido, ia]
