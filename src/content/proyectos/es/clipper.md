@@ -21,8 +21,7 @@ process:
     text: Segmenté el público por edades y construí el DAFO. La fortaleza clave es la identidad canaria; la debilidad, una distribución limitada fuera de las islas.
   - title: Latas coleccionables
     text: Llevé a Canarias la idea de las latas con nombres propios. Latas con nombres y lugares canarios para impulsar la fidelización y que la gente las busque y las comparta.
-results:
-  - Calificación de 9 sobre 10
+results: []
 learnings: Un análisis es tan bueno como sus fuentes. Los porcentajes de mercado que encontramos en internet no tenían una fuente sólida, así que hoy los respaldaría con informes de consumo o una encuesta propia antes de decidir nada.
 cover: /uploads/clipper/portada.jpg
 coverAlt: Siete latas de la colección Canarias en fila sobre fondo rosa, junto al título Clipper
