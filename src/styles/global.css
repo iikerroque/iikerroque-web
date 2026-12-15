@@ -181,6 +181,8 @@ ul[role='list'], ol[role='list'] { list-style: none; padding: 0; }
 .prose h2 { font-size: var(--step-2); margin-top: 2em; }
 .prose h3 { font-size: var(--step-1); margin-top: 1.6em; letter-spacing: -0.02em; }
 .prose a { color: var(--violet); text-decoration: underline; text-underline-offset: 0.2em; }
+.prose a.btn { color: var(--white); text-decoration: none; margin-top: 0.25rem; }
+.prose a.btn:hover { color: var(--white); }
 .prose ul, .prose ol { padding-left: 1.2em; }
 .prose li + li { margin-top: 0.4em; }
 .prose li::marker { color: var(--violet); }

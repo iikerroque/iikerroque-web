@@ -60,7 +60,9 @@ One idea becomes pieces for each platform, adapted to its format and to how cont
 
 ## What my data says
 
-I measure what I post the same way I would for a brand. These are my real stats from December 2026.
+I measure what I post the same way I would for a brand. These are my real stats from December 2026, and I used them to put together my media kit: two pages with my numbers and my audience, like the deck an account sends to a brand or an agency.
+
+<p><a class="btn btn-primary" href="/uploads/mediakit/Media_kit_Iker_Roque_EN.pdf" download>Download media kit (PDF) <span class="arrow">↓</span></a></p>
 
 ### Instagram · last 30 days (13 Nov – 12 Dec, Metricool data)
 

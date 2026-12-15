@@ -61,7 +61,9 @@ De una misma idea salen piezas para cada plataforma, adaptadas a su formato y a 
 
 ## Lo que dicen mis datos
 
-Mido lo que publico igual que lo haría con una marca. Estas son mis estadísticas reales de diciembre de 2026.
+Mido lo que publico igual que lo haría con una marca. Estas son mis estadísticas reales de diciembre de 2026, y con ellas he preparado mi media kit: dos páginas con mis cifras y mi audiencia, como el dossier que una cuenta envía a una marca o una agencia.
+
+<p><a class="btn btn-primary" href="/uploads/mediakit/Media_kit_Iker_Roque.pdf" download>Descargar media kit (PDF) <span class="arrow">↓</span></a></p>
 
 ### Instagram · últimos 30 días (13 nov – 12 dic, datos de Metricool)
 
