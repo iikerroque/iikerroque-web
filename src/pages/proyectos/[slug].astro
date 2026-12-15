@@ -7,9 +7,9 @@ import XFeed from '../../components/XFeed.astro';
 import TikTokVideos from '../../components/TikTokVideos.astro';
 import Tag from '../../components/Tag.astro';
 import Field from '../../components/Field.astro';
-import habilidades from '../../data/habilidades.json';
+import { getHabilidades } from '../../lib/data';
 import { getProjects, slugOf, isTodo, type Project } from '../../lib/content';
-import { routes, useTranslations } from '../../i18n/ui';
+import { routes, useTranslations, getLangFromUrl } from '../../i18n/ui';
 
 export async function getStaticPaths() {
   const projects = await getProjects('es');
@@ -23,8 +23,11 @@ interface Props { project: Project; index: number; next: Project }
 const { project, index, next } = Astro.props;
 const { data } = project;
 const { Content } = await render(project);
-const t = useTranslations('es');
-const r = routes.es;
+const lang = getLangFromUrl(Astro.url);
+const es = lang === 'es';
+const t = useTranslations(lang);
+const r = routes[lang];
+const habilidades = getHabilidades(lang);
 const slug = slugOf(project.id);
 const skills = habilidades.groups.filter((g) => data.skills.includes(g.id));
 const nextSlug = slugOf(next.id);
@@ -51,7 +54,7 @@ const jsonLd = {
       </div>
 
       <dl class="facts" data-reveal style="--i:3">
-        <div><dt class="label">{t('project.type')}</dt><dd><Tag type={data.type} status={data.status} /></dd></div>
+        <div><dt class="label">{t('project.type')}</dt><dd><Tag type={data.type} status={data.status} lang={lang} /></dd></div>
         {data.role && <div><dt class="label">{t('project.role')}</dt><dd><Field value={data.role} /></dd></div>}
         {data.year && <div><dt class="label">{t('project.year')}</dt><dd>{data.year}</dd></div>}
         {data.tools.length > 0 && <div><dt class="label">{t('project.tools')}</dt><dd>{data.tools.join(', ')}</dd></div>}
@@ -94,7 +97,7 @@ const jsonLd = {
     {data.social && (
       <section class="container redes">
         <div class="section-head">
-          <h2 class="label" style="color:var(--ink)">En redes</h2>
+          <h2 class="label" style="color:var(--ink)">{es ? 'En redes' : 'On social media'}</h2>
           <span class="label">{data.title}</span>
         </div>
         <SocialStats ids={data.social.split(',').map((x) => x.trim())} />

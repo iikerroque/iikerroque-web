@@ -5,35 +5,39 @@
  */
 import Cover from './Cover.astro';
 import { isTodo, type Project } from '../lib/content';
-import { useTranslations } from '../i18n/ui';
+import { getLangFromUrl, routes } from '../i18n/ui';
 
 interface Props { project: Project; index: number }
 const { project, index } = Astro.props;
 const d = project.data;
-const t = useTranslations('es');
+const lang = getLangFromUrl(Astro.url);
+const es = lang === 'es';
+const L = es
+  ? { challenge: 'El reto', did: 'Qué hice', process: 'Proceso', results: 'Resultados', learning: 'Aprendizaje', swipe: 'Desliza →', fit: '¿Te encaja?', test: 'Ponme a prueba con tu marca', cta: '3 ideas en 48 h', prev: 'Diapositiva anterior', next: 'Diapositiva siguiente', carousel: 'carrusel', slide: 'diapositiva', of: 'de', caseIn: (t: string, n: number) => `Caso ${t} en ${n} diapositivas` }
+  : { challenge: 'The challenge', did: 'What I did', process: 'Process', results: 'Results', learning: 'Learning', swipe: 'Swipe →', fit: 'Sound like a fit?', test: 'Put me to the test with your brand', cta: '3 ideas in 48 h', prev: 'Previous slide', next: 'Next slide', carousel: 'carousel', slide: 'slide', of: 'of', caseIn: (t: string, n: number) => `${t} case in ${n} slides` };
 
 type Slide = { kind: string; eyebrow?: string; title?: string; text?: string; list?: string[]; media?: string; alt?: string };
 const slides: Slide[] = [{ kind: 'cover' }];
-if (d.challenge && !isTodo(d.challenge)) slides.push({ kind: 'text', eyebrow: 'El reto', title: d.challenge });
-if (d.scope.length) slides.push({ kind: 'list', eyebrow: 'Qué hice', list: d.scope });
-d.process.forEach((s, i) => slides.push({ kind: 'text', eyebrow: `Proceso · ${String(i + 1).padStart(2, '0')}`, title: s.title, text: s.text }));
+if (d.challenge && !isTodo(d.challenge)) slides.push({ kind: 'text', eyebrow: L.challenge, title: d.challenge });
+if (d.scope.length) slides.push({ kind: 'list', eyebrow: L.did, list: d.scope });
+d.process.forEach((s, i) => slides.push({ kind: 'text', eyebrow: `${L.process} · ${String(i + 1).padStart(2, '0')}`, title: s.title, text: s.text }));
 d.slides.forEach((s) => slides.push({ kind: s.media ? 'media' : 'text', eyebrow: undefined, title: s.title, text: s.text, media: s.media, alt: s.alt }));
-if (d.results.length) slides.push({ kind: 'list', eyebrow: 'Resultados', list: d.results });
-else if (d.learnings && !isTodo(d.learnings)) slides.push({ kind: 'text', eyebrow: 'Aprendizaje', title: d.learnings });
+if (d.results.length) slides.push({ kind: 'list', eyebrow: L.results, list: d.results });
+else if (d.learnings && !isTodo(d.learnings)) slides.push({ kind: 'text', eyebrow: L.learning, title: d.learnings });
 slides.push({ kind: 'end' });
 const total = slides.length;
 const isVideo = (s?: string) => !!s && /\.(mp4|webm|mov)$/i.test(s);
 ---
-<section class="carousel" aria-roledescription="carrusel" aria-label={`Caso ${d.title} en ${total} diapositivas`} data-carousel>
+<section class="carousel" aria-roledescription={L.carousel} aria-label={L.caseIn(d.title, total)} data-carousel>
   <div class="track" data-track tabindex="0">
     {slides.map((s, i) => (
-      <article class:list={['slide', `slide-${s.kind}`]} aria-roledescription="diapositiva" aria-label={`${i + 1} de ${total}`} data-tone={d.tone}>
+      <article class:list={['slide', `slide-${s.kind}`]} aria-roledescription={L.slide} aria-label={`${i + 1} ${L.of} ${total}`} data-tone={d.tone}>
         <span class="count">{i + 1}/{total}</span>
         {s.kind === 'cover' && (
           <>
             <div class="cover-wrap"><Cover title={d.title} cover={d.cover} alt={d.coverAlt} tone={d.tone} index={index} eager label={d.scope[0]} /></div>
             <p class="hook">{d.summary}</p>
-            <span class="swipe" aria-hidden="true">Desliza →</span>
+            <span class="swipe" aria-hidden="true">{L.swipe}</span>
           </>
         )}
         {s.kind === 'text' && (
@@ -59,18 +63,18 @@ const isVideo = (s?: string) => !!s && /\.(mp4|webm|mov)$/i.test(s);
         )}
         {s.kind === 'end' && (
           <div class="inner end">
-            <p class="eyebrow">¿Te encaja?</p>
-            <p class="big">Ponme a prueba con tu marca<span class="d" aria-hidden="true"></span></p>
-            <a class="btn btn-light" href="/reto">3 ideas en 48 h <span class="arrow">→</span></a>
+            <p class="eyebrow">{L.fit}</p>
+            <p class="big">{L.test}<span class="d" aria-hidden="true"></span></p>
+            <a class="btn btn-light" href={routes[lang].challenge}>{L.cta} <span class="arrow">→</span></a>
           </div>
         )}
       </article>
     ))}
   </div>
   <div class="controls">
-    <button class="nav" data-prev aria-label="Diapositiva anterior">←</button>
+    <button class="nav" data-prev aria-label={L.prev}>←</button>
     <div class="dots" aria-hidden="true">{slides.map((_, i) => <span class:list={['dotc', { on: i === 0 }]}></span>)}</div>
-    <button class="nav" data-next aria-label="Diapositiva siguiente">→</button>
+    <button class="nav" data-next aria-label={L.next}>→</button>
   </div>
 </section>
 

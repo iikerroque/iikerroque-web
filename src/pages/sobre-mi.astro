@@ -2,15 +2,18 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Field from '../components/Field.astro';
 import Logo from '../components/Logo.astro';
-import perfil from '../data/perfil.json';
-import { routes } from '../i18n/ui';
+import { getPerfil } from '../lib/data';
+import { routes, getLangFromUrl } from '../i18n/ui';
 
-const r = routes.es;
+const lang = getLangFromUrl(Astro.url);
+const es = lang === 'es';
+const perfil = getPerfil(lang);
+const r = routes[lang];
 const a = perfil.about;
 ---
-<BaseLayout title="Sobre mí" description={`${perfil.name}: ${perfil.role}. Mi historia, formación, intereses y objetivos.`} type="profile">
+<BaseLayout title={es ? 'Sobre mí' : 'About me'} description={`${perfil.name}: ${perfil.role}. ${es ? 'Mi historia, formación, intereses y objetivos.' : 'My story, education, interests and goals.'}`} type="profile">
   <section class="container head">
-    <p class="label" data-reveal>Sobre mí</p>
+    <p class="label" data-reveal>{es ? 'Sobre mí' : 'About me'}</p>
     <h1 class="h1 statement" data-reveal style="--i:1">
       {a.statement.split(':')[0]}{a.statement.includes(':') && <span class="serif accent">:{a.statement.split(':').slice(1).join(':')}</span>}
     </h1>
@@ -35,18 +38,18 @@ const a = perfil.about;
 
       <div class="cols">
         <section data-reveal>
-          <h2 class="label">Intereses</h2>
+          <h2 class="label">{es ? 'Intereses' : 'Interests'}</h2>
           <ul class="chips" role="list">{a.interests.map((x) => <li class="chip">{x}</li>)}</ul>
         </section>
         <section data-reveal style="--i:1">
-          <h2 class="label">Objetivos</h2>
+          <h2 class="label">{es ? 'Objetivos' : 'Goals'}</h2>
           <ol class="goals" role="list">{a.goals.map((g, i) => <li><span class="label">{String(i + 1).padStart(2, '0')}</span><span>{g}</span></li>)}</ol>
         </section>
       </div>
 
       <div class="actions" data-reveal>
-        <a href={r.cv} class="btn btn-primary">Ver trayectoria <span class="arrow">→</span></a>
-        <a href={r.contact} class="btn btn-ghost">Hablemos</a>
+        <a href={r.cv} class="btn btn-primary">{es ? 'Ver trayectoria' : 'View experience'} <span class="arrow">→</span></a>
+        <a href={r.contact} class="btn btn-ghost">{es ? 'Hablemos' : 'Let\'s talk'}</a>
       </div>
     </div>
   </section>

@@ -1,6 +1,7 @@
 /**
  * Textos de interfaz y rutas por idioma.
- * Para activar inglés: completa `en`, crea src/content/proyectos/en/ e ideas/en/ y las páginas en src/pages/en/.
+ * Inglés: textos aquí y en src/data/en/, proyectos en src/content/proyectos/en/ y páginas en src/pages/en/
+ * (cada una reutiliza la página española, que adapta sus textos según el idioma de la URL).
  */
 export const languages = { es: 'Español', en: 'English' } as const;
 export type Lang = keyof typeof languages;
@@ -16,6 +17,7 @@ export const routes = {
     ideas: '/ideas',
     resources: '/recursos',
     contact: '/contacto',
+    challenge: '/reto',
   },
   en: {
     home: '/en',
@@ -26,6 +28,7 @@ export const routes = {
     ideas: '/en/ideas',
     resources: '/en/resources',
     contact: '/en/contact',
+    challenge: '/en/challenge',
   },
 } as const;
 
@@ -106,7 +109,7 @@ export const ui = {
     'project.link': 'Visit project',
     'filter.all': 'All',
     'footer.cta': "Let's talk",
-    'footer.lead': 'Open to opportunities at marketing agencies and brand collaborations.',
+    'footer.lead': '',
     'footer.rights': 'All rights reserved.',
     'contact.copy': 'Copy email',
     'contact.copied': 'Copied',
@@ -125,4 +128,18 @@ export function useTranslations(lang: Lang = defaultLang) {
 export function getLangFromUrl(url: URL): Lang {
   const [, first] = url.pathname.split('/');
   return first in languages ? (first as Lang) : defaultLang;
+}
+
+/** Página equivalente en el otro idioma (si no existe, la portada). */
+export function altPath(pathname: string, to: Lang): string {
+  const path = pathname.replace(/\/$/, '') || '/';
+  const from: Lang = to === 'es' ? 'en' : 'es';
+  const keys = ['about', 'projects', 'skills', 'cv', 'contact', 'challenge'] as const;
+  if (path === routes[from].home) return routes[to].home;
+  for (const k of keys) {
+    const base = routes[from][k];
+    if (path === base) return routes[to][k];
+    if (k === 'projects' && path.startsWith(base + '/')) return routes[to][k] + path.slice(base.length);
+  }
+  return routes[to].home;
 }

@@ -1,0 +1,14 @@
+---
+// Versión inglesa del caso: los textos salen de src/content/proyectos/en/.
+import Page from '../../proyectos/[slug].astro';
+import { getProjects, slugOf } from '../../../lib/content';
+
+export async function getStaticPaths() {
+  const projects = await getProjects('en');
+  return projects.map((project, i) => ({
+    params: { slug: slugOf(project.id) },
+    props: { project, index: i + 1, next: projects[(i + 1) % projects.length] },
+  }));
+}
+---
+<Page {...Astro.props} />

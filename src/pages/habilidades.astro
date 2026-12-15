@@ -1,18 +1,21 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Field from '../components/Field.astro';
-import habilidades from '../data/habilidades.json';
-import herramientas from '../data/herramientas.json';
+import { getHabilidades, getHerramientas } from '../lib/data';
 import { getProjects, slugOf } from '../lib/content';
-import { routes } from '../i18n/ui';
+import { routes, getLangFromUrl } from '../i18n/ui';
 
-const r = routes.es;
-const projects = await getProjects('es');
+const lang = getLangFromUrl(Astro.url);
+const es = lang === 'es';
+const r = routes[lang];
+const habilidades = getHabilidades(lang);
+const herramientas = getHerramientas(lang);
+const projects = await getProjects(lang);
 ---
-<BaseLayout title="Habilidades" description="Marketing digital, social media, creación de contenido, branding, inteligencia artificial y automatización.">
+<BaseLayout title={es ? 'Habilidades' : 'Skills'} description={es ? 'Marketing digital, social media, creación de contenido, branding, inteligencia artificial y automatización.' : 'Digital marketing, social media, content creation, branding, artificial intelligence and automation.'}>
   <section class="container head">
-    <p class="label" data-reveal>Habilidades</p>
-    <h1 class="display" data-reveal style="--i:1">Lo que <span class="serif accent">sé hacer</span></h1>
+    <p class="label" data-reveal>{es ? 'Habilidades' : 'Skills'}</p>
+    <h1 class="display" data-reveal style="--i:1">{es ? <>Lo que <span class="serif accent">sé hacer</span></> : <>What <span class="serif accent">I can do</span></>}</h1>
     <p class="lead" data-reveal style="--i:2">{habilidades.intro}</p>
   </section>
 
@@ -29,7 +32,7 @@ const projects = await getProjects('es');
               {g.items.length > 0 && <ul class="chips" role="list">{g.items.map((x: string) => <li class="chip">{x}</li>)}</ul>}
               {used.length > 0 && (
                 <p class="used label">
-                  Aplicado en:{' '}
+                  {es ? 'Aplicado en:' : 'Applied in:'}{' '}
                   {used.map((p, j) => (
                     <><a href={`${r.projects}/${slugOf(p.id)}`} class="link">{p.data.title}</a>{j < used.length - 1 ? ', ' : ''}</>
                   ))}
@@ -45,8 +48,8 @@ const projects = await getProjects('es');
   <section class="tools-band" aria-labelledby="tools-title">
     <div class="container">
       <div class="tools-head">
-        <p class="label tl" data-reveal>Herramientas</p>
-        <h2 id="tools-title" class="h1 tt" data-reveal>Con qué trabajo <span class="serif">y para qué</span></h2>
+        <p class="label tl" data-reveal>{es ? 'Herramientas' : 'Tools'}</p>
+        <h2 id="tools-title" class="h1 tt" data-reveal>{es ? <>Con qué trabajo <span class="serif">y para qué</span></> : <>What I work with <span class="serif">and why</span></>}</h2>
         <p class="lead ti" data-reveal>{herramientas.intro}</p>
       </div>
       <ol class="cats" role="list">
@@ -65,7 +68,7 @@ const projects = await getProjects('es');
         ))}
       </ol>
       <p class="platforms" data-reveal>
-        <span class="label">Plataformas</span>
+        <span class="label">{es ? 'Plataformas' : 'Platforms'}</span>
         {herramientas.platforms.map((pl, i) => <><span class="pl">{pl}</span>{i < herramientas.platforms.length - 1 && <span class="sep" aria-hidden="true">·</span>}</>)}
       </p>
     </div>

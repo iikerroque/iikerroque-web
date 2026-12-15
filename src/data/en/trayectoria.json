@@ -1,0 +1,57 @@
+{
+  "summary": "Higher Vocational Diploma in Sales and Retail Management, focused on digital marketing, social media and content creation. Experience in a marketing agency and in customer service, with knowledge of SEO/SEM, project organisation and digital analytics.",
+  "experience": [
+    {
+      "role": "Content creator",
+      "org": "TikTok and Instagram (@iikerroque)",
+      "period": "Dec 2026 – Present",
+      "description": "Currently in the planning phase: content pillars, formats and a calendar for TikTok and Instagram, based on the analysis of my stats. Lifestyle and humour content, edited by me."
+    },
+    {
+      "role": "Sales assistant",
+      "org": "Primark",
+      "period": "Oct 2026 – Jan 2027",
+      "description": "Customer service and support with store operations. Restocking, merchandise organisation and upkeep of the sales floor."
+    },
+    {
+      "role": "Founder and Social Media Manager",
+      "org": "Euroverse",
+      "period": "Sep 2026 – Present",
+      "description": "A media outlet about the Eurovision universe on TikTok and X (@euroversee). Content creation, social media and community management: news, Benidorm Fest, national selections and memes.",
+      "hidden": true
+    },
+    {
+      "role": "Marketing assistant",
+      "org": "Empyre Systems",
+      "period": "Mar 2026 – May 2026",
+      "description": "Support with digital marketing campaigns, social media management and content creation. Collaboration on SEO/SEM tasks, documentation and project tracking."
+    },
+    {
+      "role": "Sales associate",
+      "org": "Intimissimi Uomo",
+      "period": "Jan 2025 – Feb 2025",
+      "description": "Personalised customer service, sales advice and customer loyalty. Sales, till operation, restocking and merchandise organisation."
+    }
+  ],
+  "education": [
+    {
+      "title": "Higher Vocational Diploma in Sales and Retail Management",
+      "org": "Técnico Superior en Gestión de Ventas y Espacios Comerciales · Spanish official qualification, EQF level 5",
+      "period": "Sep 2024 – May 2026",
+      "description": ""
+    }
+  ],
+  "courses": [
+    { "title": "Claude Academy: Claude 101", "org": "Anthropic", "period": "2026" },
+    { "title": "Metricool Expert Certificate", "org": "Metricool", "period": "2026" },
+    { "title": "Fundamentals of Digital Marketing", "org": "Google", "period": "2026" },
+    { "title": "Boost your marketing campaigns", "org": "Canva", "period": "2026" },
+    { "title": "SEO, SEM, Social Media and Email Marketing", "org": "UEMC", "period": "2026" }
+  ],
+  "languages": [
+    { "name": "Spanish", "level": "Native" },
+    { "name": "English", "level": "B1" },
+    { "name": "Italian", "level": "A2" },
+    { "name": "French", "level": "A2" }
+  ]
+}

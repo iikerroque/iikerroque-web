@@ -16,14 +16,17 @@
         {
           "value": 9000,
           "display": "9 mil",
-          "label": "visualizaciones en 28 días"
+          "label": "visualizaciones en 28 días",
+          "labelEn": "views in 28 days"
         },
         {
           "value": 6400,
           "display": "6,4 mil",
-          "label": "espectadores en 28 días"
+          "label": "espectadores en 28 días",
+          "labelEn": "viewers in 28 days"
         }
-      ]
+      ],
+      "labelEn": "My account"
     },
     {
       "id": "instagram",
@@ -38,13 +41,16 @@
       "extra": [
         {
           "value": 12860,
-          "label": "visualizaciones en 30 días"
+          "label": "visualizaciones en 30 días",
+          "labelEn": "views in 30 days"
         },
         {
           "value": 2793,
-          "label": "visualizaciones de no seguidores en 30 días"
+          "label": "visualizaciones de no seguidores en 30 días",
+          "labelEn": "views from non-followers in 30 days"
         }
-      ]
+      ],
+      "labelEn": "My account"
     },
     {
       "id": "youtube",
@@ -58,7 +64,8 @@
       "updated": "2026-12-04",
       "display": "Iker Roque",
       "note": "Vlog semanal, todos los lunes",
-      "hidden": true
+      "hidden": true,
+      "labelEn": "My channel"
     },
     {
       "id": "euroverse",

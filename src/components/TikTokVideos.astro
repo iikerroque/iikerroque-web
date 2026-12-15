@@ -4,7 +4,9 @@
  * cuando el visitante lo pide; la elección se recuerda.
  */
 interface Props { urls: string[]; title?: string }
-const { urls, title = 'Algunos de mis vídeos' } = Astro.props;
+import { getLangFromUrl } from '../i18n/ui';
+const es = getLangFromUrl(Astro.url) === 'es';
+const { urls, title = es ? 'Algunos de mis vídeos' : 'Some of my videos' } = Astro.props;
 const items = urls
   .map((u) => ({ url: u, id: u.match(/video\/(\d+)/)?.[1] }))
   .filter((v): v is { url: string; id: string } => !!v.id);
@@ -17,19 +19,19 @@ const items = urls
     </div>
 
     <div class="tt-consent" data-consent>
-      <p class="ct">Mira {items.length === 1 ? 'el vídeo' : `${items.length} vídeos`} aquí mismo.</p>
-      <p class="muted small">Para verlos se carga contenido de TikTok, que puede usar cookies. <a href="/privacidad" class="link">Más información</a>.</p>
+      <p class="ct">{es ? <>Mira {items.length === 1 ? 'el vídeo' : `${items.length} vídeos`} aquí mismo.</> : <>Watch {items.length === 1 ? 'the video' : `${items.length} videos`} right here.</>}</p>
+      <p class="muted small">{es ? 'Para verlos se carga contenido de TikTok, que puede usar cookies.' : 'Watching them loads content from TikTok, which may use cookies.'} <a href="/privacidad" class="link">{es ? 'Más información' : 'More information (ES)'}</a>.</p>
       <div class="btns">
-        <button class="btn btn-primary" type="button" data-load>Cargar vídeos</button>
+        <button class="btn btn-primary" type="button" data-load>{es ? 'Cargar vídeos' : 'Load videos'}</button>
       </div>
-      <label class="remember"><input type="checkbox" data-remember checked> Recordar mi elección</label>
+      <label class="remember"><input type="checkbox" data-remember checked> {es ? 'Recordar mi elección' : 'Remember my choice'}</label>
     </div>
 
     <ul class="tt-grid" role="list" data-grid hidden>
       {items.map((v) => (
         <li>
           <div class="frame" data-id={v.id}></div>
-          <a class="label link" href={v.url} target="_blank" rel="noopener noreferrer">Ver en TikTok ↗</a>
+          <a class="label link" href={v.url} target="_blank" rel="noopener noreferrer">{es ? 'Ver en TikTok' : 'View on TikTok'} ↗</a>
         </li>
       ))}
     </ul>

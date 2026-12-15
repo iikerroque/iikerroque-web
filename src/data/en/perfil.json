@@ -1,0 +1,89 @@
+{
+  "_nota": "English version. Only the texts live here; everything else (email, photos, links) comes from src/data/perfil.json.",
+  "role": "Content creator · Marketing",
+  "headline": "Content, brand and ideas that turn into action.",
+  "intro": "I'm Iker Roque, a content creator with a background in marketing. I'm interested in the point where communication, technology and personal projects meet.",
+  "location": "Las Palmas de Gran Canaria, Spain",
+  "photoAlt": "Portrait of Iker Roque",
+  "photoHomeAlt": "Iker Roque in Retiro Park, Madrid",
+  "specialties": [
+    "Content creation",
+    "Social media",
+    "Branding",
+    "Digital marketing",
+    "AI and automation"
+  ],
+  "approach": [
+    {
+      "title": "I think strategy first",
+      "text": "Before creating anything, I get to know the audience, the context and the goal. Every piece needs a reason to exist."
+    },
+    {
+      "title": "I create and produce",
+      "text": "From concept to final content: ideas, visual identity, copy and pieces for social media."
+    },
+    {
+      "title": "I build my own projects",
+      "text": "I learn by doing. I launch and run my own ideas to put what I know to the test."
+    }
+  ],
+  "about": {
+    "statement": "Curiosity drives me: understanding why something works and putting it into practice.",
+    "bio": [
+      "I create content and I have a background in marketing. I'm interested in communication, social media, technology and, above all, developing my own ideas from start to finish.",
+      "I hold a Higher Vocational Diploma in Sales and Retail Management (2024–2026), a Spanish official qualification, and I've completed courses in digital marketing, SEO, SEM, social media and email marketing, plus certifications from Metricool, Google, Canva and Anthropic.",
+      "I worked as a marketing assistant at Empyre Systems, supporting digital campaigns, social media management, content creation and SEO/SEM tasks. I've also worked with customers at Primark and Intimissimi Uomo, in customer service and sales."
+    ],
+    "interests": [
+      "Marketing",
+      "Communication",
+      "Social media",
+      "Technology",
+      "Artificial intelligence",
+      "Personal projects",
+      "Eurovision"
+    ],
+    "goals": [
+      "Join a marketing agency and learn from a creative team.",
+      "Keep developing my own projects."
+    ]
+  },
+  "services": [
+    {
+      "title": "Content",
+      "text": "Ideas, scripting and editing of short-form video, with my own pace and humour.",
+      "tags": ["TikTok", "Reels", "Editing"],
+      "example": "marca-personal",
+      "exampleLabel": "Personal brand"
+    },
+    {
+      "title": "Social media",
+      "text": "Strategy per platform, a posting calendar and reading the data to decide what works.",
+      "tags": ["Strategy", "Calendar", "Metrics"],
+      "example": "marca-personal",
+      "exampleLabel": "My data"
+    },
+    {
+      "title": "Branding",
+      "text": "Naming, visual identity and brand concept, from the first idea to its applications.",
+      "tags": ["Naming", "Identity", "Packaging"],
+      "example": "sahara-festival",
+      "exampleLabel": "Sahara Festival"
+    },
+    {
+      "title": "Strategy",
+      "text": "Marketing plans, target audience, SWOT and down-to-earth value propositions.",
+      "tags": ["Marketing plan", "SWOT", "4Ps"],
+      "example": "clipper",
+      "exampleLabel": "Clipper"
+    },
+    {
+      "title": "Applied AI",
+      "text": "I use AI to visualise ideas and work faster, without letting it decide for me.",
+      "tags": ["Claude", "AI imagery", "Automation"],
+      "example": "beach-sunset",
+      "exampleLabel": "Beach Sunset"
+    }
+  ],
+  "cvFile": "/uploads/cv/CV_Iker_Roque_EN.pdf"
+}

@@ -4,7 +4,9 @@
  * Por privacidad, X solo se carga cuando el visitante lo pide; la elección se recuerda.
  */
 interface Props { handle: string; title?: string }
-const { handle, title = 'Últimas publicaciones en X' } = Astro.props;
+import { getLangFromUrl } from '../i18n/ui';
+const es = getLangFromUrl(Astro.url) === 'es';
+const { handle, title = es ? 'Últimas publicaciones en X' : 'Latest posts on X' } = Astro.props;
 const url = `https://x.com/${handle}`;
 ---
 <section class="xfeed" data-xfeed data-handle={handle}>
@@ -14,13 +16,13 @@ const url = `https://x.com/${handle}`;
   </div>
 
   <div class="consent" data-consent>
-    <p class="ctitle">Lo último de <strong>@{handle}</strong>, actualizado al momento.</p>
-    <p class="muted small">Para verlo se carga contenido de X, que puede usar cookies. <a href="/privacidad" class="link">Más información</a>.</p>
+    <p class="ctitle">{es ? 'Lo último de' : 'The latest from'} <strong>@{handle}</strong>{es ? ', actualizado al momento.' : ', updated live.'}</p>
+    <p class="muted small">{es ? 'Para verlo se carga contenido de X, que puede usar cookies.' : 'Viewing it loads content from X, which may use cookies.'} <a href="/privacidad" class="link">{es ? 'Más información' : 'More information (ES)'}</a>.</p>
     <div class="cbtns">
-      <button class="btn btn-primary" type="button" data-load>Cargar publicaciones</button>
-      <a class="btn btn-ghost" href={url} target="_blank" rel="noopener noreferrer">Ver en X ↗</a>
+      <button class="btn btn-primary" type="button" data-load>{es ? 'Cargar publicaciones' : 'Load posts'}</button>
+      <a class="btn btn-ghost" href={url} target="_blank" rel="noopener noreferrer">{es ? 'Ver en X' : 'View on X'} ↗</a>
     </div>
-    <label class="remember"><input type="checkbox" data-remember checked> Recordar mi elección</label>
+    <label class="remember"><input type="checkbox" data-remember checked> {es ? 'Recordar mi elección' : 'Remember my choice'}</label>
   </div>
 
   <div class="timeline" data-timeline hidden></div>

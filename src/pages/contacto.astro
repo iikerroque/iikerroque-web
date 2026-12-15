@@ -1,18 +1,21 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import perfil from '../data/perfil.json';
-import { useTranslations } from '../i18n/ui';
+import { getPerfil } from '../lib/data';
+import { useTranslations, getLangFromUrl, routes } from '../i18n/ui';
 
-const t = useTranslations('es');
+const lang = getLangFromUrl(Astro.url);
+const es = lang === 'es';
+const perfil = getPerfil(lang);
+const t = useTranslations(lang);
 const names: Record<string, string> = { linkedin: 'LinkedIn', instagram: 'Instagram', tiktok: 'TikTok', youtube: 'YouTube', x: 'X' };
 const socials = Object.entries(perfil.socials).filter(([, url]) => url);
 ---
-<BaseLayout title="Contacto" description={`Contacta con ${perfil.name}${perfil.availability ? `. ${perfil.availability}` : ''}.`}>
+<BaseLayout title={es ? 'Contacto' : 'Contact'} description={`${es ? 'Contacta con' : 'Get in touch with'} ${perfil.name}${perfil.availability ? `. ${perfil.availability}` : ''}.`}>
   <section class="container head">
     {perfil.availability && <p class="label" data-reveal><span class="dot" aria-hidden="true"></span>&nbsp; {perfil.availability}</p>}
-    <h1 class="display" data-reveal style="--i:1">Hablemos<span class="serif accent">.</span></h1>
+    <h1 class="display" data-reveal style="--i:1">{es ? 'Hablemos' : 'Let\'s talk'}<span class="serif accent">.</span></h1>
     <p class="lead" data-reveal style="--i:2">
-      ¿Buscas a alguien con ganas para tu agencia o tu equipo de marketing? Escríbeme y te respondo lo antes posible.
+      {es ? '¿Buscas a alguien con ganas para tu agencia o tu equipo de marketing? Escríbeme y te respondo lo antes posible.' : 'Looking for someone motivated for your agency or marketing team? Write to me and I\'ll get back to you as soon as possible.'}
     </p>
   </section>
 
@@ -21,15 +24,15 @@ const socials = Object.entries(perfil.socials).filter(([, url]) => url);
       <span class="label">Email</span>
       <a href={`mailto:${perfil.email}`} class="mail">{perfil.email}</a>
       <div class="mail-actions">
-        <a href={`mailto:${perfil.email}`} class="btn btn-primary">Escribir email <span class="arrow">→</span></a>
+        <a href={`mailto:${perfil.email}`} class="btn btn-primary">{es ? 'Escribir email' : 'Send an email'} <span class="arrow">→</span></a>
         <button class="btn btn-ghost" data-copy={perfil.email} data-done={t('contact.copied')}>{t('contact.copy')}</button>
         <span class="sr-only" aria-live="polite" data-copy-status></span>
       </div>
     </div>
 
-    <a href="/reto" class="reto-link" data-reveal>
-      <span class="label">¿Prefieres ponerme a prueba?</span>
-      <span class="rl-t">Dame una marca y te devuelvo 3 ideas en 48 h <span class="arrow" aria-hidden="true">→</span></span>
+    <a href={routes[lang].challenge} class="reto-link" data-reveal>
+      <span class="label">{es ? '¿Prefieres ponerme a prueba?' : 'Rather put me to the test?'}</span>
+      <span class="rl-t">{es ? 'Dame una marca y te devuelvo 3 ideas en 48 h' : 'Give me a brand and I\'ll send you 3 ideas in 48 h'} <span class="arrow" aria-hidden="true">→</span></span>
     </a>
 
     <ul class="socials" role="list">

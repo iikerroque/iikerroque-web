@@ -2,21 +2,23 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
 import { getProjects } from '../../lib/content';
-import { useTranslations } from '../../i18n/ui';
+import { useTranslations, getLangFromUrl } from '../../i18n/ui';
 
-const t = useTranslations('es');
-const projects = await getProjects('es');
+const lang = getLangFromUrl(Astro.url);
+const es = lang === 'es';
+const t = useTranslations(lang);
+const projects = await getProjects(lang);
 const types = [...new Set(projects.map((p) => p.data.type))];
 ---
-<BaseLayout title="Proyectos" description="Proyectos de creación de contenido, branding y marketing de Iker Roque: personales, académicos y conceptuales.">
+<BaseLayout title={es ? 'Proyectos' : 'Projects'} description={es ? 'Proyectos de creación de contenido, branding y marketing de Iker Roque: personales, académicos y conceptuales.' : 'Content creation, branding and marketing projects by Iker Roque: personal, academic and concept projects.'}>
   <section class="container page-head">
-    <p class="label" data-reveal>Portfolio · {String(projects.length).padStart(2, '0')} proyectos</p>
-    <h1 class="display" data-reveal style="--i:1">Proyec<span class="serif accent">tos</span></h1>
+    <p class="label" data-reveal>Portfolio · {String(projects.length).padStart(2, '0')} {es ? 'proyectos' : 'projects'}</p>
+    <h1 class="display" data-reveal style="--i:1">{es ? <>Proyec<span class="serif accent">tos</span></> : <>Proj<span class="serif accent">ects</span></>}</h1>
     <p class="lead" data-reveal style="--i:2">
-      Ideas que he llevado del concepto a la ejecución. Cada proyecto indica si es personal, académico o conceptual.
+      {es ? 'Ideas que he llevado del concepto a la ejecución. Cada proyecto indica si es personal, académico o conceptual.' : 'Ideas I have taken from concept to execution. Each project shows whether it is personal, academic or a concept.'}
     </p>
 
-    <div class="filters" role="group" aria-label="Filtrar por tipo" data-reveal style="--i:3">
+    <div class="filters" role="group" aria-label={es ? 'Filtrar por tipo' : 'Filter by type'} data-reveal style="--i:3">
       <button class="filter" aria-pressed="true" data-filter="all">{t('filter.all')}</button>
       {types.map((ty) => (
         <button class="filter" aria-pressed="false" data-filter={ty}>{t(`type.${ty}`)}</button>
@@ -28,7 +30,7 @@ const types = [...new Set(projects.map((p) => p.data.type))];
     <ul class="list" role="list">
       {projects.map((p, i) => (
         <li data-type={p.data.type}>
-          <ProjectCard project={p} index={i + 1} eager={i < 2} />
+          <ProjectCard project={p} index={i + 1} eager={i < 2} lang={lang} />
         </li>
       ))}
     </ul>

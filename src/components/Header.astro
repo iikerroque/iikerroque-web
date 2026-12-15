@@ -1,7 +1,7 @@
 ---
 import Logo from './Logo.astro';
 import { getRecursos } from '../lib/content';
-import { routes, useTranslations, getLangFromUrl } from '../i18n/ui';
+import { routes, useTranslations, getLangFromUrl, altPath } from '../i18n/ui';
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
@@ -11,25 +11,31 @@ const nav = [
   { href: r.projects, label: t('nav.projects') },
   { href: r.skills, label: t('nav.skills') },
   { href: r.cv, label: t('nav.cv') },
-  { href: r.ideas, label: t('nav.ideas') },
 ];
+// Ideas (artículos en español) solo aparece en la versión española.
+if (lang === 'es') nav.push({ href: r.ideas, label: t('nav.ideas') });
 // «Recursos» solo aparece cuando hay al menos uno publicado.
 if (lang === 'es' && (await getRecursos()).length > 0) nav.push({ href: routes.es.resources, label: t('nav.resources') });
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const other = lang === 'es' ? 'en' : 'es';
+const switchHref = altPath(Astro.url.pathname, other);
 const isActive = (href: string) => path === href || (href !== '/' && path.startsWith(href + '/'));
 ---
 <header class="site-header" data-header>
   <div class="container bar">
-    <a href={r.home} class="brand" aria-label="Iker Roque — inicio"><Logo /></a>
+    <a href={r.home} class="brand" aria-label={lang === 'es' ? 'Iker Roque — inicio' : 'Iker Roque — home'}><Logo /></a>
 
-    <nav class="nav" aria-label="Principal">
+    <nav class="nav" aria-label={lang === 'es' ? 'Principal' : 'Main'}>
       <ul role="list" id="nav-list">
         {nav.map((item, i) => (
           <li style={`--i:${i}`}>
             <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>{item.label}</a>
           </li>
         ))}
-        <li class="nav-cta" style={`--i:${nav.length}`}>
+        <li class="nav-lang" style={`--i:${nav.length}`}>
+          <a href={switchHref} hreflang={other} lang={other} data-astro-reload aria-label={lang === 'es' ? 'View in English' : 'Ver en español'}>{other.toUpperCase()}</a>
+        </li>
+        <li class="nav-cta" style={`--i:${nav.length + 1}`}>
           <a href={r.contact} class="btn btn-primary" aria-current={isActive(r.contact) ? 'page' : undefined}>{t('nav.contact')} <span class="dot" aria-hidden="true"></span></a>
         </li>
       </ul>
@@ -91,6 +97,7 @@ const isActive = (href: string) => path === href || (href !== '/' && path.starts
   }
   .nav a:not(.btn):hover { color: var(--violet); }
   .nav a[aria-current='page']::after { transform: translateX(-50%) scale(1); }
+  .nav-lang a:not(.btn) { font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.08em; color: var(--violet); }
   .nav-cta { margin-left: 0.75rem; }
   .nav-cta .btn { padding: 0.75rem 1.1rem; }
   .nav-cta .dot { width: 6px; height: 6px; background: var(--lavender); }

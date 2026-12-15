@@ -1,28 +1,32 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Field from '../components/Field.astro';
-import perfil from '../data/perfil.json';
-import cv from '../data/trayectoria.json';
-import habilidades from '../data/habilidades.json';
+import { getPerfil, getTrayectoria, getHabilidades } from '../lib/data';
+import { getLangFromUrl } from '../i18n/ui';
+const lang = getLangFromUrl(Astro.url);
+const es = lang === 'es';
+const perfil = getPerfil(lang);
+const cv = getTrayectoria(lang);
+const habilidades = getHabilidades(lang);
 
 type Entry = { role?: string; title?: string; org: string; period: string; description?: string };
 const sections: { id: string; title: string; items: Entry[] }[] = [
-  { id: 'experiencia', title: 'Experiencia', items: cv.experience.filter((e) => !(e as { hidden?: boolean }).hidden) },
-  { id: 'formacion', title: 'Formación', items: cv.education },
-  { id: 'cursos', title: 'Cursos y formación complementaria', items: cv.courses },
+  { id: 'experiencia', title: es ? 'Experiencia' : 'Experience', items: cv.experience.filter((e) => !(e as { hidden?: boolean }).hidden) },
+  { id: 'formacion', title: es ? 'Formación' : 'Education', items: cv.education },
+  { id: 'cursos', title: es ? 'Cursos y formación complementaria' : 'Courses and further training', items: cv.courses },
 ];
 ---
-<BaseLayout title="Experiencia y formación" description={`CV digital de ${perfil.name}: experiencia, formación, cursos e idiomas.`}>
+<BaseLayout title={es ? 'Experiencia y formación' : 'Experience and education'} description={es ? `CV digital de ${perfil.name}: experiencia, formación, cursos e idiomas.` : `${perfil.name}'s digital CV: experience, education, courses and languages.`}>
   <section class="container head">
     <div class="head-row">
       <div>
-        <p class="label" data-reveal>Trayectoria · CV</p>
-        <h1 class="display" data-reveal style="--i:1">Experiencia <span class="serif accent">y formación</span></h1>
+        <p class="label" data-reveal>{es ? 'Trayectoria · CV' : 'Experience · CV'}</p>
+        <h1 class="display" data-reveal style="--i:1">{es ? <>Experiencia <span class="serif accent">y formación</span></> : <>Experience <span class="serif accent">and education</span></>}</h1>
       </div>
       <div class="dl no-print" data-reveal style="--i:2">
         {perfil.cvFile
-          ? <a href={perfil.cvFile} class="btn btn-primary" download>Descargar CV (PDF) <span class="arrow">↓</span></a>
-          : <button class="btn btn-primary" data-print>Descargar como PDF <span class="arrow">↓</span></button>}
+          ? <a href={perfil.cvFile} class="btn btn-primary" download>{es ? 'Descargar CV (PDF)' : 'Download CV (PDF)'} <span class="arrow">↓</span></a>
+          : <button class="btn btn-primary" data-print>{es ? 'Descargar como PDF' : 'Download as PDF'} <span class="arrow">↓</span></button>}
       </div>
     </div>
     <div class="print-only">
@@ -53,13 +57,13 @@ const sections: { id: string; title: string; items: Entry[] }[] = [
 
     <div class="cv-sec two">
       <section aria-labelledby="idiomas">
-        <h2 id="idiomas" class="label sec-title">Idiomas</h2>
+        <h2 id="idiomas" class="label sec-title">{es ? 'Idiomas' : 'Languages'}</h2>
         <ul class="langs" role="list">
           {cv.languages.map((l) => <li><span>{l.name}</span><span class="muted"><Field value={l.level} /></span></li>)}
         </ul>
       </section>
       <section aria-labelledby="areas">
-        <h2 id="areas" class="label sec-title">Áreas</h2>
+        <h2 id="areas" class="label sec-title">{es ? 'Áreas' : 'Areas'}</h2>
         <ul class="chips" role="list">{habilidades.groups.map((g) => <li class="chip">{g.title}</li>)}</ul>
       </section>
     </div>

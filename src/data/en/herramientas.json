@@ -1,0 +1,16 @@
+{
+  "intro": "Digital tools that are part of my creative and professional process.",
+  "categories": [
+    { "name": "Design and creation", "tools": [
+      { "name": "Canva", "use": "Graphic design, carousels and social media posts." },
+      { "name": "CapCut", "use": "Video editing, subtitles and audiovisual content." } ] },
+    { "name": "Social media and analytics", "tools": [
+      { "name": "Metricool", "use": "Editorial planning, post management and social media analytics." } ] },
+    { "name": "Organisation and productivity", "tools": [
+      { "name": "Notion", "use": "Organising projects, ideas and content planning." } ] },
+    { "name": "Artificial intelligence", "tools": [
+      { "name": "ChatGPT", "use": "Ideation, copywriting and developing creative proposals." },
+      { "name": "Claude", "use": "Research, document analysis and support in developing projects." } ] }
+  ],
+  "platforms": ["Instagram", "TikTok", "LinkedIn"]
+}

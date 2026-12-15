@@ -1,11 +1,12 @@
 ---
 import Logo from './Logo.astro';
-import perfil from '../data/perfil.json';
+import { getPerfil } from '../lib/data';
 import { routes, useTranslations, getLangFromUrl } from '../i18n/ui';
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 const r = routes[lang];
+const perfil = getPerfil(lang);
 const socials = Object.entries(perfil.socials).filter(([, url]) => url);
 const names: Record<string, string> = { linkedin: 'LinkedIn', instagram: 'Instagram', tiktok: 'TikTok', youtube: 'YouTube', x: 'X' };
 const year = new Date().getFullYear();
@@ -14,7 +15,7 @@ const year = new Date().getFullYear();
   <div class="container">
     <div class="cta">
       {t('footer.lead') && <p class="label lav">{t('footer.lead')}</p>}
-      <a href={r.contact} class="big" data-magnet data-cursor="Escríbeme" aria-label={t('footer.cta')}>
+      <a href={r.contact} class="big" data-magnet data-cursor={lang === 'es' ? 'Escríbeme' : 'Write me'} aria-label={t('footer.cta')}>
         <span class="word" aria-hidden="true">{[...t('footer.cta')].map((ch, i) => <span class="ch" style={`--k:${i}`}>{ch}</span>)}</span><span class="big-dot" aria-hidden="true"></span>
       </a>
       <a href={`mailto:${perfil.email}`} class="mail link">{perfil.email}</a>
@@ -26,8 +27,8 @@ const year = new Date().getFullYear();
         {socials.map(([key, url]) => (
           <li><a href={url} target="_blank" rel="me noopener noreferrer" class="link">{names[key] ?? key}</a></li>
         ))}
-        <li><a href="/privacidad" class="link">Privacidad</a></li>
-        <li><a href="/condiciones" class="link">Condiciones</a></li>
+        <li><a href="/privacidad" class="link" hreflang="es">{lang === 'es' ? 'Privacidad' : 'Privacy (ES)'}</a></li>
+        <li><a href="/condiciones" class="link" hreflang="es">{lang === 'es' ? 'Condiciones' : 'Terms (ES)'}</a></li>
       </ul>
       <p class="label lav">© {year} {perfil.name}. {t('footer.rights')}</p>
     </div>

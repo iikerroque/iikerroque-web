@@ -4,14 +4,17 @@ import ProjectCard from '../components/ProjectCard.astro';
 import SocialStats from '../components/SocialStats.astro';
 import HeroFloat from '../components/HeroFloat.astro';
 import Services from '../components/Services.astro';
-import perfil from '../data/perfil.json';
+import { getPerfil } from '../lib/data';
 import { getProjects, getIdeas, slugOf, formatDate } from '../lib/content';
-import { routes } from '../i18n/ui';
+import { routes, getLangFromUrl } from '../i18n/ui';
 
-const r = routes.es;
-const projects = await getProjects('es');
+const lang = getLangFromUrl(Astro.url);
+const es = lang === 'es';
+const perfil = getPerfil(lang);
+const r = routes[lang];
+const projects = await getProjects(lang);
 const featured = projects.filter((p) => p.data.featured).slice(0, 3);
-const ideas = (await getIdeas('es')).slice(0, 3);
+const ideas = (await getIdeas(lang)).slice(0, 3);
 const indexOf = (id: string) => projects.findIndex((p) => p.id === id) + 1;
 ---
 <BaseLayout>
@@ -24,10 +27,21 @@ const indexOf = (id: string) => projects.findIndex((p) => p.id === id) + 1;
     )}
 
     <h1 class="display hero-title">
-      <span class="line" data-reveal style="--i:1">Contenido,</span>
-      <span class="line indent" data-reveal style="--i:2">marca <span class="serif accent">e ideas</span></span>
-      <span class="line" data-reveal style="--i:3">que pasan</span>
-      <span class="line indent-2" data-reveal style="--i:4">a la acción<span class="title-dot" aria-hidden="true"></span></span>
+      {es ? (
+        <>
+          <span class="line" data-reveal style="--i:1">Contenido,</span>
+          <span class="line indent" data-reveal style="--i:2">marca <span class="serif accent">e ideas</span></span>
+          <span class="line" data-reveal style="--i:3">que pasan</span>
+          <span class="line indent-2" data-reveal style="--i:4">a la acción<span class="title-dot" aria-hidden="true"></span></span>
+        </>
+      ) : (
+        <>
+          <span class="line" data-reveal style="--i:1">Content,</span>
+          <span class="line indent" data-reveal style="--i:2">brand <span class="serif accent">and ideas</span></span>
+          <span class="line" data-reveal style="--i:3">that turn</span>
+          <span class="line indent-2" data-reveal style="--i:4">into action<span class="title-dot" aria-hidden="true"></span></span>
+        </>
+      )}
     </h1>
 
     <HeroFloat />
@@ -36,18 +50,18 @@ const indexOf = (id: string) => projects.findIndex((p) => p.id === id) + 1;
       <div class="hero-intro">
         <p class="lead" data-reveal style="--i:5">{perfil.intro}</p>
         {perfil.video && (
-          <video class="hero-video" src={perfil.video} autoplay muted loop playsinline controls preload="metadata" aria-label="Vídeo de presentación de Iker Roque" data-reveal style="--i:6"></video>
+          <video class="hero-video" src={perfil.video} autoplay muted loop playsinline controls preload="metadata" aria-label={es ? 'Vídeo de presentación de Iker Roque' : 'Introduction video by Iker Roque'} data-reveal style="--i:6"></video>
         )}
       </div>
       <div class="actions" data-reveal style="--i:6">
-        <a href={r.projects} class="btn btn-primary">Ver proyectos <span class="arrow" aria-hidden="true">→</span></a>
-        <a href={r.contact} class="btn btn-ghost">Contactar</a>
+        <a href={r.projects} class="btn btn-primary">{es ? 'Ver proyectos' : 'View projects'} <span class="arrow" aria-hidden="true">→</span></a>
+        <a href={r.contact} class="btn btn-ghost">{es ? 'Contactar' : 'Get in touch'}</a>
       </div>
     </div>
   </section>
 
   <!-- ESPECIALIDADES -->
-  <section class="ticker" aria-label="Especialidades">
+  <section class="ticker" aria-label={es ? 'Especialidades' : 'Specialties'}>
     <ul class="ticker-track" role="list">
       {[...perfil.specialties, ...perfil.specialties].map((s, i) => (
         <li aria-hidden={i >= perfil.specialties.length ? 'true' : undefined}>{s}<span class="dot" aria-hidden="true"></span></li>
@@ -59,14 +73,14 @@ const indexOf = (id: string) => projects.findIndex((p) => p.id === id) + 1;
   <section class="section container" aria-labelledby="featured-title">
     <div class="section-head" data-reveal>
       <span class="label">01</span>
-      <h2 id="featured-title" class="label" style="color:var(--ink)">Proyectos destacados</h2>
-      <a href={r.projects} class="label link">Ver todos ({projects.length})</a>
+      <h2 id="featured-title" class="label" style="color:var(--ink)">{es ? 'Proyectos destacados' : 'Featured projects'}</h2>
+      <a href={r.projects} class="label link">{es ? 'Ver todos' : 'View all'} ({projects.length})</a>
     </div>
 
     <div class="featured">
       {featured.map((p, i) => (
         <div class={`f f-${i + 1}`}>
-          <ProjectCard project={p} index={indexOf(p.id)} size={i === 0 ? 'lg' : 'md'} eager={i === 0} />
+          <ProjectCard project={p} index={indexOf(p.id)} lang={lang} size={i === 0 ? 'lg' : 'md'} eager={i === 0} />
         </div>
       ))}
     </div>
@@ -76,8 +90,8 @@ const indexOf = (id: string) => projects.findIndex((p) => p.id === id) + 1;
   <section class="section container services" aria-labelledby="services-title">
     <div class="section-head" data-reveal>
       <span class="label">02</span>
-      <h2 id="services-title" class="label" style="color:var(--ink)">Qué hago</h2>
-      <a href={r.skills} class="label link">Habilidades</a>
+      <h2 id="services-title" class="label" style="color:var(--ink)">{es ? 'Qué hago' : 'What I do'}</h2>
+      <a href={r.skills} class="label link">{es ? 'Habilidades' : 'Skills'}</a>
     </div>
     <Services />
   </section>
@@ -85,15 +99,15 @@ const indexOf = (id: string) => projects.findIndex((p) => p.id === id) + 1;
   <!-- REDES -->
   <section class="container redes" aria-labelledby="redes-title">
     <div class="section-head" data-reveal>
-      <h2 id="redes-title" class="label" style="color:var(--ink)">Donde creo contenido</h2>
+      <h2 id="redes-title" class="label" style="color:var(--ink)">{es ? 'Donde creo contenido' : 'Where I create content'}</h2>
       <span class="label">TikTok · Instagram</span>
     </div>
     <div class="redes-group" data-reveal>
-      <p class="label redes-sub">Mi contenido</p>
+      <p class="label redes-sub">{es ? 'Mi contenido' : 'My content'}</p>
       <SocialStats ids={['personal', 'instagram', 'youtube']} />
     </div>
     {projects.some((p) => p.id.endsWith('/euroverse')) && <div class="redes-group" data-reveal>
-      <p class="label redes-sub">Euroverse · <a class="link" href="/proyectos/euroverse">ver proyecto</a></p>
+      <p class="label redes-sub">Euroverse · <a class="link" href={`${r.projects}/euroverse`}>{es ? 'ver proyecto' : 'view project'}</a></p>
       <SocialStats ids={['euroverse', 'euroverse-x']} />
     </div>}
   </section>
@@ -103,11 +117,11 @@ const indexOf = (id: string) => projects.findIndex((p) => p.id === id) + 1;
     <div class="container section">
       <div class="section-head inverse" data-reveal>
         <span class="label">03</span>
-        <span class="label">Cómo trabajo</span>
+        <span class="label">{es ? 'Cómo trabajo' : 'How I work'}</span>
       </div>
       <div class="grid">
         <h2 id="approach-title" class="h1 approach-title" data-reveal>
-          No me quedo en la idea: <span class="serif">la llevo a cabo.</span>
+          {es ? <>No me quedo en la idea: <span class="serif">la llevo a cabo.</span></> : <>I don't stop at the idea: <span class="serif">I make it happen.</span></>}
         </h2>
       </div>
       <ol class="steps" role="list">
@@ -126,12 +140,12 @@ const indexOf = (id: string) => projects.findIndex((p) => p.id === id) + 1;
   <section class="container section reto" aria-labelledby="reto-title">
     <div class="reto-box" data-reveal>
       <div>
-        <p class="label reto-l">Sin compromiso · 48 h</p>
-        <h2 id="reto-title" class="h1 reto-t">Dame una marca.<br><span class="serif">Te devuelvo 3 ideas.</span></h2>
+        <p class="label reto-l">{es ? 'Sin compromiso · 48 h' : 'No strings attached · 48 h'}</p>
+        <h2 id="reto-title" class="h1 reto-t">{es ? <>Dame una marca.<br /><span class="serif">Te devuelvo 3 ideas.</span></> : <>Give me a brand.<br /><span class="serif">I'll send you 3 ideas.</span></>}</h2>
       </div>
       <div class="reto-side">
-        <p>Un CV dice lo que he hecho. Esto te enseña cómo pienso: cuéntame una marca o un cliente y en 48 horas te envío tres ideas de contenido pensadas para ella.</p>
-        <a href="/reto" class="btn btn-light">Ponme a prueba <span class="arrow" aria-hidden="true">→</span></a>
+        <p>{es ? 'Un CV dice lo que he hecho. Esto te enseña cómo pienso: cuéntame una marca o un cliente y en 48 horas te envío tres ideas de contenido pensadas para ella.' : 'A CV says what I have done. This shows you how I think: tell me about a brand or a client and within 48 hours I\'ll send you three content ideas made for it.'}</p>
+        <a href={r.challenge} class="btn btn-light">{es ? 'Ponme a prueba' : 'Put me to the test'} <span class="arrow" aria-hidden="true">→</span></a>
       </div>
     </div>
   </section>
@@ -142,13 +156,13 @@ const indexOf = (id: string) => projects.findIndex((p) => p.id === id) + 1;
       <div class="section-head" data-reveal>
         <span class="label">04</span>
         <h2 id="ideas-title" class="label" style="color:var(--ink)">Ideas</h2>
-        <a href={r.ideas} class="label link">Ver todas</a>
+        <a href={r.ideas} class="label link">{es ? 'Ver todas' : 'View all'}</a>
       </div>
       <ul class="idea-list" role="list">
         {ideas.map((p) => (
           <li data-reveal>
             <a href={`${r.ideas}/${slugOf(p.id)}`}>
-              <time class="label" datetime={p.data.date.toISOString()}>{formatDate(p.data.date)}</time>
+              <time class="label" datetime={p.data.date.toISOString()}>{formatDate(p.data.date, lang)}</time>
               <span class="h3">{p.data.title}</span>
               <span class="go" aria-hidden="true">→</span>
             </a>
@@ -162,14 +176,14 @@ const indexOf = (id: string) => projects.findIndex((p) => p.id === id) + 1;
   <section class="section container about-teaser">
     <div class="grid at-grid">
       {perfil.photoHome && (
-        <a href={r.about} class="at-photo" data-reveal aria-label="Conóceme">
+        <a href={r.about} class="at-photo" data-reveal aria-label={es ? 'Conóceme' : 'Get to know me'}>
           <img src={perfil.photoHome} alt={perfil.photoHomeAlt} width="900" height="1125" loading="lazy" decoding="async" />
         </a>
       )}
       <div class="at-body">
-        <p class="label at-label" data-reveal>Sobre mí</p>
+        <p class="label at-label" data-reveal>{es ? 'Sobre mí' : 'About me'}</p>
         <p class="h2 at-text" data-reveal>
-          {perfil.about.statement} <a href={r.about} class="serif accent link-inline">Conóceme →</a>
+          {perfil.about.statement} <a href={r.about} class="serif accent link-inline">{es ? 'Conóceme' : 'Get to know me'} →</a>
         </p>
       </div>
     </div>

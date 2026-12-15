@@ -4,10 +4,11 @@
  * oscilan según la velocidad del movimiento (muelle amortiguado).
  * Datos en src/data/perfil.json → services (editable desde Pages CMS).
  */
-import perfil from '../data/perfil.json';
-import { routes } from '../i18n/ui';
+import { getPerfil } from '../lib/data';
+import { routes, getLangFromUrl } from '../i18n/ui';
 
-const services = perfil.services ?? [];
+const lang = getLangFromUrl(Astro.url);
+const services = getPerfil(lang).services ?? [];
 const tones = ['navy', 'paper', 'violet', 'lavender', 'ink'];
 const n = services.length;
 // Altura del hilo (px) sobre el centro de cada tarjeta. El hilo es la curva del SVG:
@@ -33,8 +34,8 @@ const ropeY = (i: number) => {
             <p class="x">{s.text}</p>
             <ul class="tags" role="list">{s.tags.map((t) => <li>{t}</li>)}</ul>
             {s.example && (
-              <a class="ex" href={`${routes.es.projects}/${s.example}`} data-cursor="Ver">
-                {s.exampleLabel ?? 'Ver ejemplo'} <span aria-hidden="true">→</span>
+              <a class="ex" href={`${routes[lang].projects}/${s.example}`} data-cursor={lang === 'es' ? 'Ver' : 'View'}>
+                {s.exampleLabel ?? (lang === 'es' ? 'Ver ejemplo' : 'See example')} <span aria-hidden="true">→</span>
               </a>
             )}
           </article>

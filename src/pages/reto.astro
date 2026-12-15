@@ -1,19 +1,31 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import perfil from '../data/perfil.json';
-
-const steps = [
+import { getPerfil } from '../lib/data';
+import { getLangFromUrl } from '../i18n/ui';
+const lang = getLangFromUrl(Astro.url);
+const es = lang === 'es';
+const perfil = getPerfil(lang);
+const stepsEn = [
+  { t: 'Tell me the brand', d: 'Your agency, a client or a brand you like. The name and the goal are enough.' },
+  { t: 'I research and think', d: 'I look at what it does on social media now, who it talks to and where the gaps are.' },
+  { t: 'You get 3 ideas', d: 'Three specific content proposals, with format and platform, within 48 working hours.' },
+];
+const stepsEs = [
   { t: 'Me cuentas la marca', d: 'Tu agencia, un cliente o una marca que te guste. Con el nombre y el objetivo me basta.' },
   { t: 'Investigo y pienso', d: 'Miro qué hace ahora en redes, a quién habla y dónde hay hueco.' },
   { t: 'Recibes 3 ideas', d: 'Tres propuestas de contenido concretas, con formato y plataforma, en 48 horas laborables.' },
 ];
+const steps = es ? stepsEs : stepsEn;
+const L = es
+  ? { tag: 'Sin compromiso · Gratis', brand: 'Marca o cliente *', brandPh: 'Ej.: una cafetería de especialidad en Las Palmas', goal: '¿Qué quiere conseguir?', goalPh: 'Ej.: llegar a público joven en Instagram y TikTok', name: 'Tu nombre *', company: 'Agencia o empresa', send: 'Enviar reto', note1: 'Se abrirá tu correo con el mensaje ya escrito para', note2: 'Si no se abre, escríbeme directamente a esa dirección.' }
+  : { tag: 'No strings attached · Free', brand: 'Brand or client *', brandPh: 'E.g. a specialty coffee shop in Las Palmas', goal: 'What does it want to achieve?', goalPh: 'E.g. reach a young audience on Instagram and TikTok', name: 'Your name *', company: 'Agency or company', send: 'Send challenge', note1: 'Your email app will open with the message ready for', note2: 'If it does not open, write to me directly at that address.' };
 ---
-<BaseLayout title="Pon a prueba mis ideas" description="Dame una marca y te envío 3 ideas de contenido en 48 horas. Sin compromiso.">
+<BaseLayout title={es ? 'Pon a prueba mis ideas' : 'Put my ideas to the test'} description={es ? 'Dame una marca y te envío 3 ideas de contenido en 48 horas. Sin compromiso.' : 'Give me a brand and I will send you 3 content ideas in 48 hours. No strings attached.'}>
   <section class="container head">
-    <p class="label" data-reveal><span class="dot" aria-hidden="true"></span>&nbsp; Sin compromiso · Gratis</p>
-    <h1 class="display" data-reveal style="--i:1">Pon a prueba<br><span class="serif accent">mis ideas</span></h1>
+    <p class="label" data-reveal><span class="dot" aria-hidden="true"></span>&nbsp; {L.tag}</p>
+    <h1 class="display" data-reveal style="--i:1">{es ? <>Pon a prueba<br /><span class="serif accent">mis ideas</span></> : <>Put my ideas<br /><span class="serif accent">to the test</span></>}</h1>
     <p class="lead" data-reveal style="--i:2">
-      Un CV dice lo que he hecho. Esto te enseña cómo pienso: dame una marca y en 48 horas te envío 3 ideas de contenido pensadas para ella.
+      {es ? 'Un CV dice lo que he hecho. Esto te enseña cómo pienso: dame una marca y en 48 horas te envío 3 ideas de contenido pensadas para ella.' : 'A CV says what I have done. This shows you how I think: give me a brand and within 48 hours I\'ll send you 3 content ideas made for it.'}
     </p>
   </section>
 
@@ -28,27 +40,27 @@ const steps = [
       ))}
     </ol>
 
-    <form class="form" data-reto data-email={perfil.email} data-reveal>
+    <form class="form" data-reto data-email={perfil.email} data-lang={lang} data-reveal>
       <div class="field">
-        <label for="brand">Marca o cliente *</label>
-        <input id="brand" name="brand" required autocomplete="off" placeholder="Ej.: una cafetería de especialidad en Las Palmas">
+        <label for="brand">{L.brand}</label>
+        <input id="brand" name="brand" required autocomplete="off" placeholder={L.brandPh} />
       </div>
       <div class="field">
-        <label for="goal">¿Qué quiere conseguir?</label>
-        <textarea id="goal" name="goal" rows="3" placeholder="Ej.: llegar a público joven en Instagram y TikTok"></textarea>
+        <label for="goal">{L.goal}</label>
+        <textarea id="goal" name="goal" rows="3" placeholder={L.goalPh}></textarea>
       </div>
       <div class="row">
         <div class="field">
-          <label for="name">Tu nombre *</label>
-          <input id="name" name="name" required autocomplete="name">
+          <label for="name">{L.name}</label>
+          <input id="name" name="name" required autocomplete="name" />
         </div>
         <div class="field">
-          <label for="company">Agencia o empresa</label>
-          <input id="company" name="company" autocomplete="organization">
+          <label for="company">{L.company}</label>
+          <input id="company" name="company" autocomplete="organization" />
         </div>
       </div>
-      <button class="btn btn-primary" type="submit">Enviar reto <span class="arrow">→</span></button>
-      <p class="note">Se abrirá tu correo con el mensaje ya escrito para <strong>{perfil.email}</strong>. Si no se abre, escríbeme directamente a esa dirección.</p>
+      <button class="btn btn-primary" type="submit">{L.send} <span class="arrow">→</span></button>
+      <p class="note">{L.note1} <strong>{perfil.email}</strong>. {L.note2}</p>
     </form>
   </section>
 </BaseLayout>
@@ -61,12 +73,13 @@ const steps = [
       e.preventDefault();
       const f = new FormData(form);
       const v = (k: string) => String(f.get(k) ?? '').trim();
-      const subject = `Reto: 3 ideas para ${v('brand')}`;
+      const en = form.dataset.lang === 'en';
+      const subject = en ? `Challenge: 3 ideas for ${v('brand')}` : `Reto: 3 ideas para ${v('brand')}`;
       const body = [
-        `Hola, Iker:`,
+        en ? `Hi Iker,` : `Hola, Iker:`,
         ``,
-        `Marca o cliente: ${v('brand')}`,
-        v('goal') ? `Objetivo: ${v('goal')}` : '',
+        `${en ? 'Brand or client' : 'Marca o cliente'}: ${v('brand')}`,
+        v('goal') ? `${en ? 'Goal' : 'Objetivo'}: ${v('goal')}` : '',
         ``,
         `${v('name')}${v('company') ? ` (${v('company')})` : ''}`,
       ].filter((l, i, a) => !(l === '' && a[i - 1] === '')).join('\n');

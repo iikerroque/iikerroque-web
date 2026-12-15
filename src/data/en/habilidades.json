@@ -1,0 +1,12 @@
+{
+  "intro": "What I can do and what I'm still learning. Each area links to the projects where I've put it into practice.",
+  "groups": [
+    { "id": "marketing", "title": "Digital marketing", "text": "Market research, competitor analysis, value proposition, positioning and commercial strategy.", "items": [] },
+    { "id": "social", "title": "Social media", "text": "Profile management, post planning and community communication.", "items": [] },
+    { "id": "contenido", "title": "Content creation", "text": "Ideation, scripting, production and editing of pieces designed for each platform.", "items": [] },
+    { "id": "branding", "title": "Branding", "text": "Brand concept, visual identity, tone of voice and customer experience.", "items": [] },
+    { "id": "ia", "title": "Artificial intelligence", "text": "Using AI tools to ideate, research and produce more efficiently.", "items": [] },
+    { "id": "automatizacion", "title": "Automation", "text": "Workflows that save time on repetitive content and management tasks.", "items": [] },
+    { "id": "herramientas", "title": "Digital tools", "text": "Canva, CapCut, Metricool, Notion, ChatGPT and Claude. Below I explain what I use each one for.", "items": [] }
+  ]
+}

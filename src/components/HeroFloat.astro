@@ -6,9 +6,10 @@
  */
 import fs from 'node:fs';
 import { getProjects, slugOf } from '../lib/content';
-import { routes } from '../i18n/ui';
+import { routes, getLangFromUrl } from '../i18n/ui';
 
-const projects = (await getProjects('es')).filter((p) => p.data.cover);
+const lang = getLangFromUrl(Astro.url);
+const projects = (await getProjects(lang)).filter((p) => p.data.cover);
 const thumb = (src: string) => {
   const sm = src.replace(/portada\.jpg$/, 'portada-sm.jpg');
   return sm !== src && fs.existsSync(`public${sm}`) ? sm : src;
@@ -24,26 +25,26 @@ const layout = [
   { x: 93, y: 30, w: 6.5, r: -4, d: 0.9 },
 ];
 const cards = projects.slice(0, layout.length).map((p, i) => ({
-  href: `${routes.es.projects}/${slugOf(p.id)}`,
+  href: `${routes[lang].projects}/${slugOf(p.id)}`,
   src: thumb(p.data.cover!),
   title: p.data.title,
   ...layout[i],
 }));
 ---
-<div class="float" data-float aria-label="Algunos de mis proyectos">
+<div class="float" data-float aria-label={lang === 'es' ? 'Algunos de mis proyectos' : 'Some of my projects'}>
   {cards.map((c, i) => (
     <a
       class="card"
       href={c.href}
       data-depth={c.d}
-      data-cursor="Ver"
+      data-cursor={lang === 'es' ? 'Ver' : 'View'}
       style={`--x:${c.x}%;--y:${c.y}%;--w:${c.w}%;--r:${c.r}deg;--i:${i};--dur:${7 + (i % 3) * 1.6}s`}
     >
       <span class="inner">
         <img src={c.src} alt="" loading="eager" decoding="async" width="480" height="600" />
         <span class="name">{c.title}</span>
       </span>
-      <span class="sr-only">Ver proyecto {c.title}</span>
+      <span class="sr-only">{lang === 'es' ? 'Ver proyecto' : 'View project'} {c.title}</span>
     </a>
   ))}
 </div>
