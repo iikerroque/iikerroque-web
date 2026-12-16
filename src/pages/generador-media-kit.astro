@@ -1,0 +1,415 @@
+---
+/**
+ * Generador de media kit: herramienta gratuita que funciona entera en el navegador.
+ * No envía ni guarda los datos de nadie: la foto y las cifras se quedan en el dispositivo.
+ * La versión inglesa (/en/media-kit-generator) reutiliza esta página.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getLangFromUrl, routes } from '../i18n/ui';
+
+const lang = getLangFromUrl(Astro.url);
+const es = lang === 'es';
+const r = routes[lang];
+
+const L = es
+  ? {
+      title: 'Generador de media kit',
+      desc: 'Crea tu media kit gratis en un minuto: escribe tus datos reales y descárgalo en PDF. Sin registro y sin guardar nada.',
+      tag: 'Herramienta gratis · Sin registro',
+      h1a: 'Tu media kit,', h1b: 'en un minuto',
+      lead: 'Escribe tus datos reales, elige un color y descárgalo en PDF. Todo pasa en tu navegador: no se envía ni se guarda nada.',
+      s1: 'Tú', s2: 'Redes', s3: 'Audiencia', s4: 'Estilo y fuente',
+      name: 'Nombre', handle: 'Usuario (sin @)', city: 'Ciudad', bio: 'Presentación corta', bioPh: 'Qué contenido haces y para quién, en una o dos frases.',
+      topics: 'Temas (separados por comas)', topicsPh: 'Lifestyle, humor, moda', email: 'Email de contacto', web: 'Web o enlace', photo: 'Foto (opcional)',
+      followers: 'Seguidores', views: 'Visualizaciones', likes: 'Me gusta', shares: 'Compartidos', period: 'Periodo de los datos', periodPh: 'Últimos 28 días',
+      women: 'Mujeres (%)', men: 'Hombres (%)', age: 'Edad principal', agePh: '18–24', agePct: '% de esa edad',
+      country: 'País', pct: '%', highlight: 'Un dato a destacar (opcional)', highlightPh: 'Ej.: el 52 % de mis visitas llega por búsqueda.',
+      color: 'Color', source: 'Fuente de los datos', sourcePh: 'TikTok Studio y Metricool', date: 'Fecha de los datos',
+      download: 'Descargar PDF', reset: 'Vaciar', tip: 'En la ventana de impresión elige «Guardar como PDF». Activa «Gráficos de fondo» si no ves los colores.',
+      honest: 'Usa solo datos reales y con su fecha: un media kit con cifras infladas se nota y resta confianza.',
+      privacy: 'Tus datos no salen de este dispositivo.',
+      // Textos del media kit
+      k: { kit: 'Media kit', followers: 'seguidores en total', views: 'visualizaciones', platforms: 'redes', audience: 'Audiencia', women: 'Mujeres', men: 'Hombres', age: 'Edad principal', countries: 'Países', topics: 'Temas', highlight: 'Un dato a destacar', contact: 'Contacto', data: 'Datos', asOf: 'a', likes: 'me gusta', shares: 'compartidos', name: 'Tu nombre', bio: 'Tu presentación aparecerá aquí.', made: 'Hecho con el generador de iikerroque' },
+      about: 'Cómo la hice', aboutText: 'Diseñé la herramienta (qué datos pide, cómo se ordenan y cómo se ve el resultado) a partir de mi propio media kit, y la desarrollé con Claude como copiloto.', aboutLink: 'Ver el proyecto',
+    }
+  : {
+      title: 'Media kit generator',
+      desc: 'Create your media kit for free in a minute: enter your real data and download it as a PDF. No sign-up and nothing stored.',
+      tag: 'Free tool · No sign-up',
+      h1a: 'Your media kit,', h1b: 'in a minute',
+      lead: 'Enter your real data, pick a colour and download it as a PDF. Everything happens in your browser: nothing is sent or stored.',
+      s1: 'You', s2: 'Platforms', s3: 'Audience', s4: 'Style and source',
+      name: 'Name', handle: 'Username (without @)', city: 'City', bio: 'Short intro', bioPh: 'What content you make and who it is for, in one or two sentences.',
+      topics: 'Topics (comma-separated)', topicsPh: 'Lifestyle, humour, fashion', email: 'Contact email', web: 'Website or link', photo: 'Photo (optional)',
+      followers: 'Followers', views: 'Views', likes: 'Likes', shares: 'Shares', period: 'Data period', periodPh: 'Last 28 days',
+      women: 'Women (%)', men: 'Men (%)', age: 'Main age group', agePh: '18–24', agePct: '% of that age group',
+      country: 'Country', pct: '%', highlight: 'A stat worth noting (optional)', highlightPh: 'E.g. 52% of my views come from search.',
+      color: 'Colour', source: 'Data source', sourcePh: 'TikTok Studio and Metricool', date: 'Data date',
+      download: 'Download PDF', reset: 'Clear', tip: 'In the print window choose "Save as PDF". Turn on "Background graphics" if you can\'t see the colours.',
+      honest: 'Only use real, dated data: a media kit with inflated numbers shows, and it costs you trust.',
+      privacy: 'Your data never leaves this device.',
+      k: { kit: 'Media kit', followers: 'total followers', views: 'views', platforms: 'platforms', audience: 'Audience', women: 'Women', men: 'Men', age: 'Main age group', countries: 'Countries', topics: 'Topics', highlight: 'A stat worth noting', contact: 'Contact', data: 'Data', asOf: 'as of', likes: 'likes', shares: 'shares', name: 'Your name', bio: 'Your intro will appear here.', made: 'Made with the iikerroque generator' },
+      about: 'How I made it', aboutText: 'I designed the tool (what data it asks for, how it is organised and how the result looks) based on my own media kit, and built it with Claude as a co-pilot.', aboutLink: 'See the project',
+    };
+
+const platforms = ['Instagram', 'TikTok', 'YouTube'];
+const palettes = [
+  { id: 'navy', a: '#172554', b: '#6955e8', label: es ? 'Azul' : 'Blue' },
+  { id: 'rose', a: '#831843', b: '#f472b6', label: es ? 'Rosa' : 'Pink' },
+  { id: 'green', a: '#14532d', b: '#4ade80', label: es ? 'Verde' : 'Green' },
+  { id: 'black', a: '#111111', b: '#f59e0b', label: es ? 'Negro' : 'Black' },
+];
+const today = new Date().toISOString().slice(0, 10);
+---
+<BaseLayout title={L.title} description={L.desc}>
+  <section class="container head no-print">
+    <p class="label" data-reveal><span class="dot" aria-hidden="true"></span>&nbsp; {L.tag}</p>
+    <h1 class="display" data-reveal style="--i:1">{L.h1a} <span class="serif accent">{L.h1b}</span></h1>
+    <p class="lead" data-reveal style="--i:2">{L.lead}</p>
+  </section>
+
+  <section class="container tool" data-mk data-lang={lang}>
+    <form class="form no-print" data-form autocomplete="off" onsubmit="return false">
+      <fieldset>
+        <legend class="label">01 · {L.s1}</legend>
+        <div class="row">
+          <label>{L.name}<input name="name" maxlength="40" /></label>
+          <label>{L.handle}<input name="handle" maxlength="30" /></label>
+        </div>
+        <div class="row">
+          <label>{L.city}<input name="city" maxlength="40" /></label>
+          <label>{L.topics}<input name="topics" maxlength="80" placeholder={L.topicsPh} /></label>
+        </div>
+        <label>{L.bio}<textarea name="bio" rows="3" maxlength="220" placeholder={L.bioPh}></textarea></label>
+        <div class="row">
+          <label>{L.email}<input name="email" type="email" maxlength="60" /></label>
+          <label>{L.web}<input name="web" maxlength="60" /></label>
+        </div>
+        <label>{L.photo}<input name="photo" type="file" accept="image/*" /></label>
+      </fieldset>
+
+      <fieldset>
+        <legend class="label">02 · {L.s2}</legend>
+        {platforms.map((p) => (
+          <div class="plat">
+            <p class="pname">{p}</p>
+            <div class="row four">
+              <label>{L.followers}<input name={`${p}-followers`} type="number" min="0" inputmode="numeric" /></label>
+              <label>{L.views}<input name={`${p}-views`} type="number" min="0" inputmode="numeric" /></label>
+              <label>{L.likes}<input name={`${p}-likes`} type="number" min="0" inputmode="numeric" /></label>
+              <label>{L.shares}<input name={`${p}-shares`} type="number" min="0" inputmode="numeric" /></label>
+            </div>
+            <label>{L.period}<input name={`${p}-period`} maxlength="40" placeholder={L.periodPh} /></label>
+          </div>
+        ))}
+      </fieldset>
+
+      <fieldset>
+        <legend class="label">03 · {L.s3}</legend>
+        <div class="row">
+          <label>{L.women}<input name="women" type="number" min="0" max="100" step="0.1" /></label>
+          <label>{L.men}<input name="men" type="number" min="0" max="100" step="0.1" /></label>
+        </div>
+        <div class="row">
+          <label>{L.age}<input name="age" maxlength="12" placeholder={L.agePh} /></label>
+          <label>{L.agePct}<input name="agePct" type="number" min="0" max="100" step="0.1" /></label>
+        </div>
+        {[1, 2, 3].map((n) => (
+          <div class="row">
+            <label>{L.country} {n}<input name={`c${n}`} maxlength="30" /></label>
+            <label>{L.pct}<input name={`c${n}p`} type="number" min="0" max="100" step="0.1" /></label>
+          </div>
+        ))}
+        <label>{L.highlight}<input name="highlight" maxlength="140" placeholder={L.highlightPh} /></label>
+      </fieldset>
+
+      <fieldset>
+        <legend class="label">04 · {L.s4}</legend>
+        <div class="swatches" role="radiogroup" aria-label={L.color}>
+          {palettes.map((p, i) => (
+            <label class="sw" title={p.label}>
+              <input type="radio" name="palette" value={p.id} data-a={p.a} data-b={p.b} checked={i === 0} />
+              <span style={`--a:${p.a};--b:${p.b}`}></span>
+              <span class="sr-only">{p.label}</span>
+            </label>
+          ))}
+        </div>
+        <div class="row">
+          <label>{L.source}<input name="source" maxlength="60" placeholder={L.sourcePh} /></label>
+          <label>{L.date}<input name="date" type="date" value={today} /></label>
+        </div>
+        <p class="hint">{L.honest}</p>
+      </fieldset>
+
+      <div class="actions">
+        <button type="button" class="btn btn-primary" data-print>{L.download} <span class="arrow">↓</span></button>
+        <button type="button" class="btn btn-ghost" data-reset>{L.reset}</button>
+      </div>
+      <p class="hint">{L.tip}</p>
+      <p class="label priv"><span class="dot" aria-hidden="true"></span>&nbsp; {L.privacy}</p>
+    </form>
+
+    <div class="preview">
+      <div class="kit-wrap">
+        <article class="kit" data-kit data-k={JSON.stringify(L.k)} style="--a:#172554;--b:#6955e8">
+          <header class="k-hero">
+            <div class="k-id">
+              <p class="k-lbl"><span>{L.k.kit}</span> · <span data-o="date"></span></p>
+              <h2 class="k-name" data-o="name">{L.k.name}</h2>
+              <p class="k-handle"><span data-o="handle"></span><span data-o="city"></span></p>
+              <p class="k-bio" data-o="bio">{L.k.bio}</p>
+            </div>
+            <div class="k-photo" data-o="photo" hidden></div>
+          </header>
+          <div class="k-big" data-o="big"></div>
+          <div class="k-plats" data-o="plats"></div>
+          <div class="k-cols">
+            <section data-o="aud-wrap" hidden>
+              <h3 class="k-h">{L.k.audience}</h3>
+              <div data-o="aud"></div>
+            </section>
+            <section data-o="cty-wrap" hidden>
+              <h3 class="k-h">{L.k.countries}</h3>
+              <div data-o="cty"></div>
+            </section>
+          </div>
+          <div class="k-cols">
+            <section data-o="top-wrap" hidden>
+              <h3 class="k-h">{L.k.topics}</h3>
+              <div class="k-tags" data-o="topics"></div>
+            </section>
+            <section data-o="hl-wrap" hidden>
+              <h3 class="k-h">{L.k.highlight}</h3>
+              <p class="k-hl" data-o="highlight"></p>
+            </section>
+          </div>
+          <footer class="k-foot">
+            <p data-o="contact"></p>
+            <p class="k-src" data-o="source"></p>
+          </footer>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="container about no-print">
+    <p class="label">{L.about}</p>
+    <p>{L.aboutText} <a class="link" href={`${r.projects}/generador-media-kit`}>{L.aboutLink} →</a></p>
+  </section>
+</BaseLayout>
+
+<script>
+  function initMediaKit() {
+    const root = document.querySelector<HTMLElement>('[data-mk]');
+    if (!root || root.dataset.ready) return;
+    root.dataset.ready = '1';
+    const form = root.querySelector<HTMLFormElement>('[data-form]')!;
+    const kit = root.querySelector<HTMLElement>('[data-kit]')!;
+    const K = JSON.parse(kit.dataset.k!);
+    const lang = root.dataset.lang === 'en' ? 'en-US' : 'es-ES';
+    const o = (k: string) => kit.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+    const nf = new Intl.NumberFormat(lang);
+    const fmt = (n: number) => (n >= 10000 ? new Intl.NumberFormat(lang, { notation: 'compact', maximumFractionDigits: 1 }).format(n) : nf.format(n));
+    const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
+    const pct = (v: string) => Math.max(0, Math.min(100, Number(v) || 0));
+    const pctTxt = (n: number) => `${new Intl.NumberFormat(lang, { maximumFractionDigits: 1 }).format(n)}${lang === 'es-ES' ? ' %' : '%'}`;
+    let photoUrl = '';
+
+    const bar = (label: string, v: number) =>
+      `<div class="k-bar"><div class="k-r"><span>${esc(label)}</span><span>${pctTxt(v)}</span></div><div class="k-t"><i style="width:${v}%"></i></div></div>`;
+
+    function render() {
+      const f = new FormData(form);
+      const g = (k: string) => String(f.get(k) ?? '').trim();
+      const sel = form.querySelector<HTMLInputElement>('input[name="palette"]:checked')!;
+      kit.style.setProperty('--a', sel.dataset.a!);
+      kit.style.setProperty('--b', sel.dataset.b!);
+
+      o('name').textContent = g('name') || K.name;
+      o('name').classList.toggle('ph', !g('name'));
+      o('handle').textContent = g('handle') ? `@${g('handle').replace(/^@/, '')}` : '';
+      o('city').textContent = g('city') ? `${g('handle') ? ' · ' : ''}${g('city')}` : '';
+      o('bio').textContent = g('bio') || K.bio;
+      o('bio').classList.toggle('ph', !g('bio'));
+      const d = g('date') ? new Date(g('date') + 'T12:00:00') : null;
+      const dTxt = d ? d.toLocaleDateString(lang, { day: 'numeric', month: 'short', year: 'numeric' }) : '';
+      o('date').textContent = d ? d.toLocaleDateString(lang, { month: 'long', year: 'numeric' }) : '';
+
+      const ph = o('photo');
+      ph.hidden = !photoUrl;
+      ph.style.backgroundImage = photoUrl ? `url(${photoUrl})` : '';
+
+      // Redes
+      const plats = ['Instagram', 'TikTok', 'YouTube']
+        .map((p) => ({ p, fo: Number(g(`${p}-followers`)) || 0, vi: Number(g(`${p}-views`)) || 0, li: Number(g(`${p}-likes`)) || 0, sh: Number(g(`${p}-shares`)) || 0, pe: g(`${p}-period`) }))
+        .filter((x) => x.fo > 0 || x.vi > 0);
+      const tf = plats.reduce((s, x) => s + x.fo, 0);
+      const tv = plats.reduce((s, x) => s + x.vi, 0);
+      const big = [];
+      if (tf) big.push(`<div><b>${fmt(tf)}</b><span>${K.followers}</span></div>`);
+      if (tv) big.push(`<div><b>${fmt(tv)}</b><span>${K.views}</span></div>`);
+      if (plats.length) big.push(`<div><b>${plats.length}</b><span>${K.platforms}</span></div>`);
+      o('big').innerHTML = big.join('');
+      o('big').hidden = !big.length;
+      o('plats').innerHTML = plats
+        .map((x) => {
+          const rows = [
+            x.fo && `<li><span>${form.querySelector(`[name="${x.p}-followers"]`)!.closest('label')!.firstChild!.textContent}</span><b>${nf.format(x.fo)}</b></li>`,
+            x.vi && `<li><span>${form.querySelector(`[name="${x.p}-views"]`)!.closest('label')!.firstChild!.textContent}</span><b>${nf.format(x.vi)}</b></li>`,
+            (x.li || x.sh) && `<li><span>${K.likes} · ${K.shares}</span><b>${nf.format(x.li)} · ${nf.format(x.sh)}</b></li>`,
+          ].filter(Boolean);
+          return `<div class="k-card"><p class="k-pn">${x.p}</p>${x.pe ? `<p class="k-pe">${esc(x.pe)}</p>` : ''}<ul>${rows.join('')}</ul></div>`;
+        })
+        .join('');
+      o('plats').style.setProperty('--n', String(Math.max(plats.length, 1)));
+
+      // Audiencia
+      const aud = [];
+      if (g('women')) aud.push(bar(K.women, pct(g('women'))));
+      if (g('men')) aud.push(bar(K.men, pct(g('men'))));
+      if (g('age') && g('agePct')) aud.push(bar(`${K.age}: ${g('age')}`, pct(g('agePct'))));
+      o('aud').innerHTML = aud.join('');
+      o('aud-wrap').hidden = !aud.length;
+      const cty = [1, 2, 3].filter((n) => g(`c${n}`) && g(`c${n}p`)).map((n) => bar(g(`c${n}`), pct(g(`c${n}p`))));
+      o('cty').innerHTML = cty.join('');
+      o('cty-wrap').hidden = !cty.length;
+
+      const tags = g('topics').split(',').map((s) => s.trim()).filter(Boolean).slice(0, 6);
+      o('topics').innerHTML = tags.map((t) => `<span>${esc(t)}</span>`).join('');
+      o('top-wrap').hidden = !tags.length;
+      o('highlight').textContent = g('highlight');
+      o('hl-wrap').hidden = !g('highlight');
+
+      const contact = [g('email'), g('web')].filter(Boolean).map(esc).join('<br>');
+      o('contact').innerHTML = contact ? `<span class="k-h">${K.contact}</span><br>${contact}` : '';
+      const src = [g('source') && `${K.data}: ${esc(g('source'))}`, dTxt && `${K.asOf} ${dTxt}`].filter(Boolean).join(' ');
+      o('source').innerHTML = `${src}${src ? '<br>' : ''}<span class="k-made">${K.made}</span>`;
+    }
+
+    form.addEventListener('input', render);
+    form.addEventListener('change', (e) => {
+      const t = e.target as HTMLInputElement;
+      if (t.name === 'photo') {
+        if (photoUrl) URL.revokeObjectURL(photoUrl);
+        photoUrl = t.files?.[0] ? URL.createObjectURL(t.files[0]) : '';
+      }
+      render();
+    });
+    root.querySelector<HTMLButtonElement>('[data-print]')!.onclick = () => window.print();
+    root.querySelector<HTMLButtonElement>('[data-reset]')!.onclick = () => {
+      const date = form.querySelector<HTMLInputElement>('[name="date"]')!.value;
+      form.reset();
+      form.querySelector<HTMLInputElement>('[name="date"]')!.value = date;
+      if (photoUrl) URL.revokeObjectURL(photoUrl);
+      photoUrl = '';
+      render();
+    };
+    render();
+  }
+  document.addEventListener('astro:page-load', initMediaKit);
+</script>
+
+<style>
+  .head { padding-top: clamp(2.5rem, 6vw, 5rem); padding-bottom: clamp(2rem, 4vw, 3rem); }
+  .head .lead { max-width: 52ch; margin-top: 1.5rem; }
+  .tool { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(2rem, 4vw, 4rem); align-items: start; padding-bottom: var(--section); }
+
+  .form { display: grid; gap: 1.5rem; }
+  fieldset { border: 0; border-top: 1px solid var(--line-strong); padding: 1.25rem 0 0; margin: 0; display: grid; gap: 0.9rem; }
+  legend { padding: 0; margin-bottom: 0.5rem; float: left; width: 100%; }
+  label { display: grid; gap: 0.35rem; font-size: 0.85rem; font-weight: 500; color: var(--muted); }
+  input, textarea {
+    font: inherit; font-size: 1rem; color: var(--ink); background: var(--white);
+    border: 1px solid var(--line); border-radius: 6px; padding: 0.65rem 0.75rem; width: 100%;
+  }
+  input:focus-visible, textarea:focus-visible { outline: 2px solid var(--violet); outline-offset: 1px; }
+  input[type='file'] { padding: 0.5rem; font-size: 0.9rem; }
+  textarea { resize: vertical; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+  .row.four { grid-template-columns: repeat(4, 1fr); }
+  .plat { display: grid; gap: 0.6rem; padding: 0.9rem; border: 1px solid var(--line); border-radius: 8px; background: var(--white); }
+  .pname { font-weight: 600; color: var(--navy); }
+  .swatches { display: flex; gap: 0.6rem; }
+  .sw { cursor: pointer; }
+  .sw input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .sw span:not(.sr-only) {
+    display: block; width: 2.4rem; height: 2.4rem; border-radius: 50%;
+    background: linear-gradient(135deg, var(--a) 55%, var(--b) 55%);
+    box-shadow: 0 0 0 2px var(--paper), 0 0 0 3px var(--line);
+  }
+  .sw input:checked + span { box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--violet); }
+  .sw input:focus-visible + span { outline: 2px solid var(--violet); outline-offset: 4px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  .hint { font-size: 0.85rem; color: var(--muted); }
+  .priv { color: var(--violet); }
+
+  .preview { position: sticky; top: 5.5rem; }
+  .kit-wrap { container-type: inline-size; border-radius: 6px; box-shadow: 0 20px 50px -20px rgb(23 37 84 / 0.35); overflow: hidden; }
+
+  /* ---------- El media kit (medidas relativas al ancho: se imprime en A4) ---------- */
+  .kit {
+    --ink-k: #111827; --muted-k: #4b5563; --line-k: rgb(17 24 39 / 0.14);
+    background: #fff; color: var(--ink-k); aspect-ratio: 210 / 297; display: flex; flex-direction: column;
+    font-size: 2.1cqw; line-height: 1.45; overflow: hidden;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .kit :global(.ph) { opacity: 0.45; }
+  .k-hero { background: var(--a); color: #fff; padding: 7cqw 7cqw 6cqw; display: grid; grid-template-columns: 1fr auto; gap: 5cqw; align-items: end; }
+  .k-lbl { font-family: var(--font-mono); font-size: 1.5cqw; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.75; }
+  .k-name { font-size: 9cqw; font-weight: 600; letter-spacing: -0.05em; line-height: 0.95; margin-top: 2.5cqw; overflow-wrap: anywhere; }
+  .k-handle { font-family: var(--font-mono); font-size: 1.8cqw; margin-top: 1.6cqw; color: rgb(255 255 255 / 0.72); }
+  .k-bio { font-size: 2.15cqw; margin-top: 2.6cqw; opacity: 0.88; max-width: 60ch; }
+  .k-photo { width: 21cqw; aspect-ratio: 4 / 5; border-radius: 1cqw; background: center / cover no-repeat; position: relative; }
+  .k-photo::after { content: ''; position: absolute; right: 1.4cqw; bottom: 1.4cqw; width: 2cqw; height: 2cqw; border-radius: 50%; background: var(--b); }
+  .k-photo[hidden] { display: none; }
+
+  .k-big { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; margin: 5cqw 7cqw 0; border-top: 0.25cqw solid var(--ink-k); border-bottom: 0.15cqw solid var(--line-k); }
+  .k-big :global(div) { padding: 2.6cqw 2cqw 2.6cqw 0; }
+  .k-big :global(div + div) { padding-left: 2.6cqw; border-left: 0.15cqw solid var(--line-k); }
+  .k-big :global(b) { display: block; font-size: 6cqw; font-weight: 600; letter-spacing: -0.04em; line-height: 1; color: var(--a); }
+  .k-big :global(span) { display: block; margin-top: 1cqw; font-size: 1.7cqw; color: var(--muted-k); }
+  .k-big[hidden] { display: none; }
+
+  .k-plats { display: grid; grid-template-columns: repeat(var(--n, 1), 1fr); gap: 2.6cqw; margin: 4cqw 7cqw 0; }
+  .k-plats :global(.k-card) { background: #f6f7fb; border: 0.15cqw solid var(--line-k); border-radius: 1cqw; padding: 2.8cqw; }
+  .k-plats :global(.k-pn) { font-size: 3cqw; font-weight: 600; letter-spacing: -0.02em; color: var(--a); }
+  .k-plats :global(.k-pe) { font-family: var(--font-mono); font-size: 1.35cqw; color: var(--muted-k); margin-top: 0.6cqw; }
+  .k-plats :global(ul) { list-style: none; padding: 0; margin-top: 1.8cqw; }
+  .k-plats :global(li) { display: flex; justify-content: space-between; gap: 1cqw; padding: 1cqw 0; border-top: 0.15cqw solid var(--line-k); font-size: 1.75cqw; }
+  .k-plats :global(li b) { color: var(--a); }
+
+  .k-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 5cqw; margin: 4cqw 7cqw 0; }
+  .k-cols section[hidden] { display: none; }
+  .k-h { font-family: var(--font-mono); font-weight: 500; font-size: 1.45cqw; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-k); margin-bottom: 1.6cqw; display: inline-flex; align-items: center; gap: 1cqw; }
+  .k-cols .k-h::before { content: ''; width: 1cqw; height: 1cqw; border-radius: 50%; background: var(--b); }
+  .kit :global(.k-bar) { margin-bottom: 1.5cqw; }
+  .kit :global(.k-r) { display: flex; justify-content: space-between; font-size: 1.75cqw; }
+  .kit :global(.k-r span:last-child) { font-family: var(--font-mono); font-size: 1.55cqw; color: var(--a); }
+  .kit :global(.k-t) { height: 1.1cqw; background: #eef0f6; border-radius: 1cqw; margin-top: 0.6cqw; overflow: hidden; }
+  .kit :global(.k-t i) { display: block; height: 100%; background: var(--b); border-radius: 1cqw; }
+  .k-tags { display: flex; flex-wrap: wrap; gap: 1cqw; }
+  .k-tags :global(span) { font-family: var(--font-mono); font-size: 1.5cqw; padding: 0.7cqw 1.6cqw; border-radius: 5cqw; background: #eef0f6; color: var(--a); }
+  .k-hl { font-size: 2cqw; }
+
+  .k-foot { margin: auto 7cqw 0; padding: 3cqw 0 4.5cqw; border-top: 0.25cqw solid var(--ink-k); display: flex; justify-content: space-between; gap: 4cqw; font-size: 1.7cqw; }
+  .k-foot .k-h { margin-bottom: 0.4cqw; }
+  .k-src { text-align: right; font-family: var(--font-mono); font-size: 1.35cqw; color: var(--muted-k); }
+  .k-src :global(.k-made) { opacity: 0.7; }
+
+  .about { padding-bottom: var(--section); max-width: 70ch; display: grid; gap: 0.75rem; }
+
+  @media (max-width: 960px) {
+    .tool { grid-template-columns: 1fr; }
+    .preview { position: static; order: -1; }
+    .row.four { grid-template-columns: 1fr 1fr; }
+  }
+
+  @media print {
+    @page { size: A4; margin: 0; }
+    :global(body) { background: #fff !important; }
+    :global(body *) { visibility: hidden !important; }
+    .kit-wrap, .kit-wrap :global(*) { visibility: visible !important; }
+    .kit-wrap { position: fixed; left: 0; top: 0; width: 210mm; box-shadow: none; border-radius: 0; }
+    .kit { height: 297mm; aspect-ratio: auto; }
+  }
+</style>

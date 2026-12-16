@@ -18,6 +18,7 @@ export const routes = {
     resources: '/recursos',
     contact: '/contacto',
     challenge: '/reto',
+    mediakit: '/generador-media-kit',
   },
   en: {
     home: '/en',
@@ -29,6 +30,7 @@ export const routes = {
     resources: '/en/resources',
     contact: '/en/contact',
     challenge: '/en/challenge',
+    mediakit: '/en/media-kit-generator',
   },
 } as const;
 
@@ -134,7 +136,7 @@ export function getLangFromUrl(url: URL): Lang {
 export function altPath(pathname: string, to: Lang): string {
   const path = pathname.replace(/\/$/, '') || '/';
   const from: Lang = to === 'es' ? 'en' : 'es';
-  const keys = ['about', 'projects', 'skills', 'cv', 'contact', 'challenge'] as const;
+  const keys = ['about', 'projects', 'skills', 'cv', 'contact', 'challenge', 'mediakit'] as const;
   if (path === routes[from].home) return routes[to].home;
   for (const k of keys) {
     const base = routes[from][k];
