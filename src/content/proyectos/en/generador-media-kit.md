@@ -12,7 +12,7 @@ scope:
   - Media kit design
   - Spanish and English versions
 tools: [Claude]
-challenge: Making my own media kit took time. I wanted a simple tool so other small creators can have theirs without designing anything, with a clean result and real, dated data.
+challenge: A media kit means deciding what data to include, how to order it and how to present it. I wanted a simple tool so other small creators can have theirs without designing anything, with a clean result and real, dated data.
 process:
   - title: Start from my own media kit
     text: I used the structure of mine as the base, with followers, views, audience, countries, topics and contact.

@@ -1,6 +1,6 @@
 ---
 title: Planificador semanal de contenido
-summary: La plantilla que uso para mi vlog semanal. Una idea central a la semana y un vídeo largo convertido en cinco piezas para cada red.
+summary: Una plantilla para organizar tu semana de contenido. Una idea central y un vídeo largo convertido en cinco piezas para cada red.
 kind: Plantilla
 format: PDF imprimible · A4
 price: 0
@@ -27,4 +27,4 @@ Para quien crea contenido en varias redes y siente que cada pieza le cuesta empe
 3. **Reparte:** convierte esos momentos en un Short, un TikTok, un reel, historias y un post. Para cada uno, piensa el gancho de los dos primeros segundos.
 4. **Al final de la semana:** revisa qué pieza funcionó mejor, por qué y qué cambias la semana siguiente.
 
-Es la misma lógica que sigo con mi vlog semanal de YouTube: una idea, varios formatos. Puedes imprimirla o rellenarla en el móvil o la tableta con cualquier app que edite PDF.
+Una idea, varios formatos. Puedes imprimirla o rellenarla en el móvil o la tableta con cualquier app que edite PDF.
