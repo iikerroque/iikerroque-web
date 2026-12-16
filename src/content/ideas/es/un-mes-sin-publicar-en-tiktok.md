@@ -5,7 +5,7 @@ date: 2026-12-16
 tags: [TikTok, Social media, Datos]
 cover: /uploads/ideas/tiktok-datos.jpg
 coverAlt: Resumen de mis estadísticas de TikTok en 28 días sin publicar
-draft: true
+draft: false
 ---
 
 Llevo más de un mes sin subir nada a TikTok, y aun así mis vídeos han seguido sumando. Estos son mis datos reales de los últimos 28 días (del 5 de noviembre al 2 de diciembre de 2026), sin publicar ningún vídeo nuevo.
