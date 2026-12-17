@@ -3,7 +3,7 @@ title: Uso la IA en mi trabajo, pero no le dejo decidir
 description: Para qué me sirve la inteligencia artificial en marketing, para qué no, y por qué digo siempre cuándo algo está hecho con IA.
 date: 2026-12-17
 tags: [IA, Marketing, Branding]
-draft: true
+draft: false
 ---
 
 La inteligencia artificial está en todas las conversaciones de marketing. Yo la uso, y en mi portfolio no escondo dónde. Creo que saber trabajar con ella también pasa por tener claro **para qué sirve y para qué no**.
