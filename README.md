@@ -1,7 +1,7 @@
 # Portfolio de Iker Roque
 
 Web personal hecha con [Astro](https://astro.build). Gratis, sin anuncios y con la identidad visual completa.
-Dirección: **https://iikerroque-web.ikroquesan.workers.dev** (Cloudflare).
+Dirección: **https://ikerroque.com** (Cloudflare).
 
 ## Publicación
 
@@ -34,7 +34,7 @@ Lo que aparece en la web resaltado en violeta está **pendiente de completar**: 
 1. En Pages CMS → **Páginas para agencias → Añadir** (o duplica `src/content/agencias/ejemplo.md`).
 2. Rellena el nombre de la agencia, un saludo, por qué te interesa y 2–3 ideas para ellos o para uno de sus clientes.
 3. Desmarca **Borrador** y guarda.
-4. Envía el enlace `https://iikerroque-web.ikroquesan.workers.dev/para/nombre-del-archivo` en tu correo o mensaje de LinkedIn.
+4. Envía el enlace `https://ikerroque.com/para/nombre-del-archivo` en tu correo o mensaje de LinkedIn.
 
 ## Estructura
 
