@@ -3,7 +3,7 @@ title: Lo que aprendí en tienda y me sirve en marketing
 description: Trabajar detrás de un mostrador no es algo aparte del marketing. Cuatro lecciones de Intimissimi Uomo y Primark que aplico al pensar en marcas y redes.
 date: 2026-12-18
 tags: [Marketing, Retail, Aprendizaje]
-draft: true
+draft: false
 ---
 
 Antes de llegar al marketing, he estado detrás de un mostrador, en Intimissimi Uomo y en Primark. A veces se ve como algo aparte, como «el trabajo mientras estudias». Yo no lo veo así: es donde se ve a las personas de verdad, no en un informe.
