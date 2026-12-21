@@ -5,7 +5,7 @@ date: 2026-12-21
 tags: [Branding, Restauración, Proyectos]
 cover: /uploads/farray/identidad.jpg
 coverAlt: Isotipo F, logotipo FARRAY con el descriptor Food, Drinks, Nightlife y paleta de color
-draft: true
+draft: false
 ---
 
 Farray es el apellido de mi abuela. También es el nombre de uno de mis proyectos académicos: el concepto de un local en el sur de Gran Canaria que de día es una hamburguesería casual-premium y de noche una discoteca.
