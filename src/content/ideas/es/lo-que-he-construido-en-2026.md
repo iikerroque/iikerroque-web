@@ -1,7 +1,7 @@
 ---
 title: Lo que he construido en 2026
 description: "Un repaso honesto a mi año: formación, primera experiencia en agencia, proyectos, mi web con dominio propio y una herramienta gratis para creadores."
-date: 2026-12-24
+date: 2026-12-28
 tags: [Marca personal, Aprendizaje, Resumen]
 draft: true
 ---
@@ -31,4 +31,4 @@ Monté mi portfolio con IA como copiloto y ahora tiene dominio propio: **ikerroq
 
 Empecé a analizar mis estadísticas de TikTok e Instagram para decidir qué contenido hacer. Uno de los datos que más me ha enseñado: estuve un mes sin publicar en TikTok y aun así mis vídeos siguieron sumando visualizaciones, sobre todo por búsqueda. Lo conté en [este artículo](/ideas/un-mes-sin-publicar-en-tiktok).
 
-En enero cuento qué viene en 2027. Feliz Navidad.
+El jueves cuento qué viene en 2027.
