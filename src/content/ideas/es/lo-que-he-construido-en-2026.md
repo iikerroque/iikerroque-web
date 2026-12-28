@@ -3,7 +3,7 @@ title: Lo que he construido en 2026
 description: "Un repaso honesto a mi año: formación, primera experiencia en agencia, proyectos, mi web con dominio propio y una herramienta gratis para creadores."
 date: 2026-12-28
 tags: [Marca personal, Aprendizaje, Resumen]
-draft: true
+draft: false
 ---
 
 Antes de cerrar el año, un repaso de lo que he construido en 2026. Sin cifras infladas: solo lo que hay.
