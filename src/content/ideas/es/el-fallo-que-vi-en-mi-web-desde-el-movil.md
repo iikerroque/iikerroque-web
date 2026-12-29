@@ -3,7 +3,7 @@ title: El fallo que vi en mi web desde el móvil
 description: Abrí mi propia web en el iPhone y el menú se veía mezclado con la página. Qué pasaba, cómo se arregló y qué me llevo.
 date: 2026-12-29
 tags: [Web, Aprendizaje, IA]
-draft: true
+draft: false
 ---
 
 Hace unos días abrí mi web, **ikerroque.com**, desde el móvil. Toqué el menú y el panel no tapaba la página: los enlaces (Sobre mí, Proyectos, Habilidades…) salían montados encima del texto y de las fotos. Ilegible.
