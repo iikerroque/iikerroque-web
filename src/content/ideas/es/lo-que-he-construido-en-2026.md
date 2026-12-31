@@ -31,4 +31,4 @@ Monté mi portfolio con IA como copiloto y ahora tiene dominio propio: **ikerroq
 
 Empecé a analizar mis estadísticas de TikTok e Instagram para decidir qué contenido hacer. Uno de los datos que más me ha enseñado: estuve un mes sin publicar en TikTok y aun así mis vídeos siguieron sumando visualizaciones, sobre todo por búsqueda. Lo conté en [este artículo](/ideas/un-mes-sin-publicar-en-tiktok).
 
-El jueves cuento qué viene en 2027.
+En enero cuento qué viene en 2027.
