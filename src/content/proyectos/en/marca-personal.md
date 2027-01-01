@@ -72,16 +72,16 @@ I measure what I post the same way I would for a brand. These are my real stats 
 - My audience is mostly in **Spain**, with **Las Palmas de Gran Canaria** as the top city (15.3%), and most are **between 18 and 34**; the largest group is 25 to 34.
 - I ended the period with **1,581 followers**: 43 joined and 132 left. Stories reach the people who already follow me well, but I'm not attracting new people.
 
-### TikTok · last 28 days (up to 12 Dec), without posting anything new
+### TikTok · last 28 days (3 to 30 December 2026)
 
-- My last video is from 25 October, and even so my videos added up to **around 9,000 views** and **around 6,400 viewers**, of whom **around 3,700 were new**.
-- **627 likes** and **70 shares**.
-- **52% of traffic comes from search** and 43.7% from my profile; only 1.7% comes from the For You feed.
-- My TikTok audience is different from my Instagram one: here **75% of my viewers are women** (63% of my followers) and almost half are **between 18 and 24 (48.2%)**. They are most active **in the afternoon and evening**.
-- More than half of my followers (**55.7%**) are in **Spain**.
+- My videos added up to **around 8,300 views** and **around 3,800 viewers**, almost all of them new.
+- **636 likes**, **77 shares** and 76 profile views.
+- **55.6% of traffic comes from search** and 39.8% from my profile; only 2.2% comes from the For You feed.
+- My TikTok audience is different from my Instagram one: here **75% of my viewers are women** (57% of my followers). My viewers are most active **in the afternoon and evening**, peaking between 8 pm and 10 pm.
+- I ended the period with **1,052 followers** (8 fewer than at the start).
 
 ### What I take from this
 
 - **On Instagram**, stories work very well with people who already follow me, but to reach new people I need formats that get shared more. That's why my plan adds reels.
-- **On TikTok**, my videos keep being found through search even when I don't post: the content lasts beyond the first day. When I start posting consistently again, the goal is to win back For You traffic, which is what brings new reach.
+- **On TikTok**, more than half of people find me through search: the content lasts beyond the first day. When I start posting consistently again, the goal is to win back For You traffic, which is what brings new reach.
 - **Each platform connects me with a different audience**, so I adapt the same idea to each one and post when that audience is most active.

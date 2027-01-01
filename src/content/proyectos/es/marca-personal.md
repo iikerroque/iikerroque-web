@@ -73,16 +73,16 @@ Mido lo que publico igual que lo haría con una marca. Estas son mis estadístic
 - Mi público está sobre todo en **España**, con **Las Palmas de Gran Canaria** como primera ciudad (15,3 %), y la mayoría tiene **entre 18 y 34 años**; el grupo más grande es el de 25 a 34.
 - En el periodo cerré con **1581 seguidores**: entraron 43 y salieron 132. Con historias llego bien a quien ya me sigue, pero no estoy captando gente nueva.
 
-### TikTok · últimos 28 días (hasta el 12 dic), sin publicar nada nuevo
+### TikTok · últimos 28 días (del 3 al 30 de diciembre de 2026)
 
-- Mi último vídeo es del 25 de octubre y aun así mis vídeos sumaron **unas 9000 visualizaciones** y **unos 6400 espectadores**, de los que **unos 3700 eran nuevos**.
-- **627 me gusta** y **70 veces compartido**.
-- El **52 % del tráfico llega desde la búsqueda** y el 43,7 % desde mi perfil; solo el 1,7 % viene de «Para ti».
-- Mi audiencia en TikTok es distinta a la de Instagram: aquí **el 75 % de quienes me ven son mujeres** (el 63 % de mis seguidores) y casi la mitad tiene **entre 18 y 24 años (48,2 %)**. Están más activos **por la tarde y por la noche**.
-- Más de la mitad de mis seguidores (**55,7 %**) están en **España**.
+- Mis vídeos sumaron **unas 8300 visualizaciones** y **unos 3800 espectadores**, casi todos nuevos.
+- **636 me gusta**, **77 veces compartido** y 76 visitas al perfil.
+- El **55,6 % del tráfico llega desde la búsqueda** y el 39,8 % desde mi perfil; solo el 2,2 % viene de «Para ti».
+- Mi audiencia en TikTok es distinta a la de Instagram: aquí **el 75 % de quienes me ven son mujeres** (el 57 % de mis seguidores). Quienes me ven están más activos **por la tarde y por la noche**, con el pico entre las 20:00 y las 22:00.
+- Cerré el periodo con **1052 seguidores** (8 menos que al empezar).
 
 ### Qué saco de esto
 
 - **En Instagram**, las historias funcionan muy bien con quien ya me sigue, pero para llegar a gente nueva me faltan formatos que se compartan más. Por eso mi plan suma reels.
-- **En TikTok**, mis vídeos se siguen encontrando por búsqueda aunque no publique: el contenido dura más allá del primer día. Al volver a publicar con constancia, el objetivo es recuperar el tráfico de «Para ti», que es el que trae alcance nuevo.
+- **En TikTok**, más de la mitad de la gente me encuentra buscando: el contenido dura más allá del primer día. Al volver a publicar con constancia, el objetivo es recuperar el tráfico de «Para ti», que es el que trae alcance nuevo.
 - **Cada red me conecta con un público distinto**, así que adapto la misma idea a cada una y publico cuando ese público está más activo.
