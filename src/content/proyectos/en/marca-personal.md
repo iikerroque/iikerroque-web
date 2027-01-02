@@ -64,13 +64,13 @@ I measure what I post the same way I would for a brand. These are my real stats 
 
 <p><a class="btn btn-primary" href="/uploads/mediakit/Media_kit_Iker_Roque_EN.pdf" download>Download media kit (PDF) <span class="arrow">↓</span></a></p>
 
-### Instagram · last 30 days (13 Nov – 12 Dec, Metricool data)
+### Instagram · last 30 days (2 – 31 Dec 2026, Instagram insights)
 
-- **12,860 views** and an **average reach of 152 accounts a day**.
-- **2,793 views from people who don't follow me**, compared with around 10,070 from followers.
-- **Stories** generate almost all interactions: 247, compared with 3 on posts. I haven't uploaded reels yet.
-- My audience is mostly in **Spain**, with **Las Palmas de Gran Canaria** as the top city (15.3%), and most are **between 18 and 34**; the largest group is 25 to 34.
-- I ended the period with **1,581 followers**: 43 joined and 132 left. Stories reach the people who already follow me well, but I'm not attracting new people.
+- **8,289 views** from **951 accounts**.
+- **1,543 views from people who don't follow me**, compared with 6,746 from followers.
+- **Stories** account for almost everything: 7,800 views and all 215 of the month's interactions, compared with 485 views and no interactions on posts. I haven't uploaded reels yet.
+- My audience is mostly in **Spain (73.6%)**. The largest group is **25 to 34 (42.5%)**, followed by 18 to 24 (37.8%), and almost 9 in 10 followers are men.
+- I ended the month with **1,515 followers**: 34 joined and 176 left. Stories reach the people who already follow me well, but I'm not attracting new people.
 
 ### TikTok · last 28 days (3 to 30 December 2026)
 

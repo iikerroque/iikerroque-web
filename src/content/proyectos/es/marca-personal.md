@@ -61,17 +61,17 @@ De una misma idea salen piezas para cada plataforma, adaptadas a su formato y a 
 
 ## Lo que dicen mis datos
 
-Mido lo que publico igual que lo haría con una marca. Estas son mis estadísticas reales de diciembre de 2026, y con ellas he preparado mi media kit: dos páginas con mis cifras y mi audiencia, como el dossier que una cuenta envía a una marca o una agencia.
+Mido lo que publico igual que lo haría con una marca. Estas son mis estadísticas reales de diciembre de 2026, y con ellas preparo mi media kit: dos páginas con mis cifras y mi audiencia, como el dossier que una cuenta envía a una marca o una agencia.
 
 <p><a class="btn btn-primary" href="/uploads/mediakit/Media_kit_Iker_Roque.pdf" download>Descargar media kit (PDF) <span class="arrow">↓</span></a></p>
 
-### Instagram · últimos 30 días (13 nov – 12 dic, datos de Metricool)
+### Instagram · últimos 30 días (2 – 31 dic 2026, panel de Instagram)
 
-- **12.860 visualizaciones** y un **alcance medio de 152 cuentas al día**.
-- **2793 visualizaciones de personas que no me siguen**, frente a unas 10.070 de seguidores.
-- Las **historias** generan casi todas las interacciones: 247, frente a 3 en publicaciones. Todavía no he subido reels.
-- Mi público está sobre todo en **España**, con **Las Palmas de Gran Canaria** como primera ciudad (15,3 %), y la mayoría tiene **entre 18 y 34 años**; el grupo más grande es el de 25 a 34.
-- En el periodo cerré con **1581 seguidores**: entraron 43 y salieron 132. Con historias llego bien a quien ya me sigue, pero no estoy captando gente nueva.
+- **8289 visualizaciones** de **951 cuentas**.
+- **1543 visualizaciones de personas que no me siguen**, frente a 6746 de seguidores.
+- Las **historias** se llevan casi todo: 7800 visualizaciones y las 215 interacciones del mes, frente a 485 visualizaciones y ninguna interacción en publicaciones. Todavía no he subido reels.
+- Mi público está sobre todo en **España (73,6 %)**. El grupo más grande tiene **entre 25 y 34 años (42,5 %)**, seguido del de 18 a 24 (37,8 %), y casi 9 de cada 10 seguidores son hombres.
+- Cerré el mes con **1515 seguidores**: entraron 34 y salieron 176. Con historias llego bien a quien ya me sigue, pero no estoy captando gente nueva.
 
 ### TikTok · últimos 28 días (del 3 al 30 de diciembre de 2026)
 
